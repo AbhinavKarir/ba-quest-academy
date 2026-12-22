@@ -143,6 +143,11 @@
   padding: 24px;
 }
 
+/* Spot the problem has no line between the title and its card. */
+.title + .card {
+  margin-top: 16px;
+}
+
 .story {
   margin: 0 0 16px;
   font-size: var(--text-body);
