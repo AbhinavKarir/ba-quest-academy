@@ -1,0 +1,108 @@
+{
+  "id": "too-big-to-ship",
+  "n": 6,
+  "title": "Too Big to Ship",
+  "skill": "Splitting epics into thin slices",
+  "scenario": "Mortgage pre-approval journey",
+  "jobAnchor": "Stretch skill",
+  "lesson": [
+    "An epic is a story too big to finish in one go. “As a home buyer, I want to get pre-approved for a mortgage” hides many pieces of work: entering income, uploading documents, checking credit, making a decision and sending a letter.",
+    "Splitting turns an epic into smaller stories. Good splits are usually thin vertical slices. Each slice cuts through every layer, from the screen to the stored data, and gives a customer something they can use from start to finish.",
+    "A horizontal split does the opposite. “Build the database” and then “build the screens” leaves the customer with nothing usable until every layer is done.",
+    "A slice can be thin in different ways. It might serve one kind of customer first, such as salaried buyers, or take the simplest path through the journey and leave the harder cases for later slices.",
+    "Each slice is still a full story with a role, a means and a reason. The coach hints when a story looks too big. In the task, you will write one thin slice of the pre-approval epic."
+  ],
+  "examples": {
+    "good": {
+      "story": "As a salaried first-time home buyer, I want to get a pre-approval amount online, so that I know my budget before I make an offer.",
+      "why": "It takes one kind of buyer from applying to seeing a result, so a real customer can use it. Later slices can add self-employed buyers, a co-applicant or a downloadable letter."
+    },
+    "bad": {
+      "story": "As a home buyer, I want to enter my income, upload my documents, pass a credit check, get a decision and download my pre-approval letter, so that I can buy a home.",
+      "why": "It is the whole epic in one sentence. The team cannot finish or test it in one go, so split it into thin slices that each work from start to finish.",
+      "expectRule": "too-big"
+    }
+  },
+  "research": {
+    "text": "In his 2003 INVEST article, Bill Wake compares a story to a layered cake. He suggests slicing down through every layer, so each piece gives the customer a little of the whole. One layer on its own, such as the database, has little value to the customer.",
+    "sourceId": "wake2003"
+  },
+  "tasks": [
+    {
+      "id": "write-preapproval-slice",
+      "prompt": "Marco is self-employed and wants to know how much he can borrow before he bids on a condo. The draft below is the whole pre-approval epic. Write one thin slice for Marco: a single story he could use from start to finish, with a reason.",
+      "kind": "story",
+      "starter": "As a home buyer, I want to apply for a mortgage pre-approval, upload my documents, get a credit check and receive my letter online.",
+      "mustClear": [
+        "too-big"
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "id": "vertical-slice",
+      "prompt": "Which is a thin vertical slice of the pre-approval epic?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Build all the database tables the mortgage team will need."
+        },
+        {
+          "id": "b",
+          "text": "Let salaried buyers apply online and see a pre-approval result."
+        },
+        {
+          "id": "c",
+          "text": "Design every screen in the journey before writing any code at all."
+        }
+      ],
+      "answer": "b",
+      "explain": "A vertical slice works from start to finish for a real customer, even if only for one kind of buyer. Tables or screens alone give the customer nothing to use yet."
+    },
+    {
+      "id": "layer-split",
+      "prompt": "A team splits the epic into “build the data layer”, “build the logic” and “build the screens”. Which INVEST property suffers most?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Valuable: no piece helps a customer on its own."
+        },
+        {
+          "id": "b",
+          "text": "Negotiable: the pieces leave nothing to discuss."
+        },
+        {
+          "id": "c",
+          "text": "Estimable: the pieces are too small to size well."
+        }
+      ],
+      "answer": "a",
+      "explain": "Each layer is real work, and the team can still discuss and size it. But none of them lets a customer do anything until all three are done. Vertical slices keep every story valuable."
+    },
+    {
+      "id": "cannot-estimate",
+      "prompt": "The team says the whole pre-approval epic is impossible to estimate. What does that usually suggest?",
+      "options": [
+        {
+          "id": "c",
+          "text": "It is ready to build, since estimates are only guesses."
+        },
+        {
+          "id": "b",
+          "text": "The team needs more people before it can estimate."
+        },
+        {
+          "id": "a",
+          "text": "It is too big or unclear to size, so split it first."
+        }
+      ],
+      "answer": "a",
+      "explain": "Big stories are hard to estimate because nobody can see everything inside them. Smaller slices are easier to size, and a spike can help when something is unknown."
+    }
+  ],
+  "badge": {
+    "id": "badge-too-big-to-ship",
+    "name": "Thin slicer",
+    "reason": "You cut a mortgage epic down to one thin slice."
+  }
+}

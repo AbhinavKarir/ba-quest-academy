@@ -1,0 +1,167 @@
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  min-width: 48px;
+  padding: 0 22px;
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: var(--text-small);
+  border: 2px solid var(--line);
+  text-decoration: none;
+  color: var(--ink);
+  background: var(--panel);
+  box-shadow: var(--shadow-btn);
+  cursor: pointer;
+  /* Transform only; the shadow swaps without a transition. */
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+
+/* B6: on devices that hover, a button lifts up and left a step, its shadow one step longer. */
+@media (hover: hover) {
+  .btn:not([aria-disabled='true']):hover {
+    transform: translate(-1px, -1px);
+    box-shadow: var(--shadow-btn-hover);
+  }
+}
+
+/* The press: as specific as the hover rule and after it, so a mouse press still pushes the button in. */
+.btn:not([aria-disabled='true']):active {
+  transform: translate(3px, 3px);
+  box-shadow: 2px 2px 0 var(--shadow);
+}
+
+.primary {
+  background: var(--action);
+  color: var(--on-action);
+}
+
+.disabled,
+.btn[aria-disabled='true'] {
+  background: var(--panel);
+  color: var(--ink-soft);
+  border-color: var(--ink-soft);
+  box-shadow: 2px 2px 0 var(--ink-soft);
+  cursor: not-allowed;
+}
+
+.btn[aria-disabled='true']:active {
+  transform: none;
+  box-shadow: 2px 2px 0 var(--ink-soft);
+}
+
+.panel {
+  background: var(--panel);
+  border: 2px solid var(--line);
+  box-shadow: var(--shadow-panel);
+}
+
+.card {
+  border: 2px solid var(--line);
+  background: var(--panel-2);
+  padding: 14px 16px;
+}
+
+.fix {
+  border-color: var(--fix);
+}
+
+.tag {
+  display: block;
+  font-size: var(--text-small);
+  font-weight: 700;
+  margin-bottom: 2px;
+}
+
+.fix .tag {
+  color: var(--fix);
+}
+
+.hint .tag {
+  color: var(--hint);
+}
+
+.criterion {
+  display: block;
+  font-size: 17px;
+}
+
+.card p {
+  margin: 2px 0 0;
+  font-size: 16px;
+  color: var(--ink-soft);
+}
+
+.card p strong {
+  color: var(--ink);
+}
+
+.more {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 2px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-family: var(--font-sans);
+  font-size: var(--text-small);
+  font-weight: 700;
+  color: var(--hint);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.src {
+  display: inline-block;
+  min-height: 44px;
+  line-height: 44px;
+  font-size: var(--text-small);
+  color: var(--hint);
+}
+
+.tile {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-pixel);
+  font-size: 18px;
+  border: 2px solid var(--line);
+  color: var(--ink-soft);
+  background: var(--panel);
+}
+
+.done {
+  background: var(--action);
+  border-color: var(--action);
+  color: var(--on-action);
+}
+
+.active {
+  border-color: var(--action);
+  color: var(--action);
+}
+
+.sm {
+  width: 40px;
+  height: 40px;
+}
+
+@media (max-width: 700px) {
+  .tile {
+    width: 40px;
+    height: 40px;
+  }
+}
+
+/* B16: a done level tile keeps its fill in forced-colours mode, in the system highlight. */
+@media (forced-colors: active) {
+  .done {
+    forced-color-adjust: none;
+    background: Highlight;
+    border-color: Highlight;
+    color: HighlightText;
+  }
+}

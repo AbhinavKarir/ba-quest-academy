@@ -1,0 +1,80 @@
+{
+  "id": "invest-gate",
+  "n": 4,
+  "title": "INVEST Gate",
+  "skill": "Six INVEST properties, spikes",
+  "scenario": "Opening a chequing account",
+  "jobAnchor": "INVEST interview question",
+  "lesson": [
+    "INVEST is a quick way to ask whether a story is ready to build. Each letter is one property: Independent, Negotiable, Valuable, Estimable, Small and Testable.",
+    "Independent stories can be built in any order. Negotiable stories leave room for the team and the customer to agree on details. Valuable stories deliver something the customer cares about. Estimable stories are clear enough for the team to size.",
+    "Small stories are usually no more than a few person-weeks of effort, and many teams aim smaller. Testable stories have a clear way to show they are done. The coach can only hint when a story looks too big. The others need human judgement. The quiz asks about some of them, and Testable comes back in Level 5.",
+    "If the team cannot size a story because something is unknown, they can run a spike: a short, time-boxed piece of research that answers the question. In the task, you will cut a big account-opening story down to one small story."
+  ],
+  "examples": {
+    "good": {
+      "story": "As a newcomer to Canada, I want to see which ID documents I need to open a chequing account, so that I can have them ready before I apply.",
+      "why": "It is one thin slice of account opening that the team can size, build and test on its own, and it still helps the customer."
+    },
+    "bad": {
+      "story": "As a new customer, I want to open a chequing account, order a debit card, set up direct deposit and transfer my savings, so that I can switch banks.",
+      "why": "It bundles four pieces of work into one story, so it is not Small and is hard to estimate.",
+      "expectRule": "too-big"
+    }
+  },
+  "research": {
+    "text": "Bill Wake introduced INVEST in a 2003 article as six qualities of a good story: Independent, Negotiable, Valuable, Estimable, Small and Testable. He suggested a small story takes at most a few person-weeks of work.",
+    "sourceId": "wake2003"
+  },
+  "tasks": [
+    {
+      "id": "write-account-story",
+      "prompt": "Jordan is a college student opening a first chequing account. The draft below is too big and has no reason. Rewrite it as one small story that is worth building on its own.",
+      "kind": "story",
+      "starter": "As a college student, I want to open a chequing account, get a debit card, set up direct deposit and turn on e-statements.",
+      "mustClear": [
+        "too-big"
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "id": "independent",
+      "prompt": "Two stories can only be built in one fixed order, because the second needs the first. Which INVEST property is at risk?",
+      "options": [
+        { "id": "a", "text": "Testable" },
+        { "id": "b", "text": "Independent" },
+        { "id": "c", "text": "Small" }
+      ],
+      "answer": "b",
+      "explain": "Independent stories can be built and delivered in any order. When two stories depend on each other, the team loses that freedom, so look for a way to remove the link."
+    },
+    {
+      "id": "negotiable",
+      "prompt": "Before anyone has talked to the customer, a story already fixes the exact screen layout and wording. Which property does this weaken?",
+      "options": [
+        { "id": "a", "text": "Negotiable" },
+        { "id": "b", "text": "Estimable" },
+        { "id": "c", "text": "Valuable" }
+      ],
+      "answer": "a",
+      "explain": "A negotiable story is a starting point for a conversation, not a fixed contract. Leaving the details open lets the team and the customer shape them together."
+    },
+    {
+      "id": "spike",
+      "prompt": "The team cannot estimate an account-opening story because nobody knows how online identity checks will work. What is a good next step?",
+      "options": [
+        { "id": "a", "text": "Give it a large rough estimate and start building it now." },
+        { "id": "b", "text": "Remove the story from the backlog, since it cannot be sized." },
+        { "id": "c", "text": "Run a short, time-boxed spike to learn enough to size it." }
+      ],
+      "answer": "c",
+      "explain": "A spike is a short piece of research with a fixed time limit. It answers the open question so the story becomes estimable."
+    }
+  ],
+  "badge": {
+    "id": "badge-invest-gate",
+    "name": "Gatekeeper",
+    "reason": "You cut a big story down to size and passed the INVEST quiz."
+  }
+}

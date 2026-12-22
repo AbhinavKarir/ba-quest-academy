@@ -1,0 +1,174 @@
+{
+  "intro": "Expert mode, for experienced BAs, shows eight stories from one fictional bank app’s backlog. Some have a defect, often one that only shows when you read them together, and some have none. The answers were written by hand, not by the coach.",
+  "items": [
+    {
+      "id": "statement",
+      "story": "As a chequing account holder, I want to download last month’s statement, so that I can give my landlord proof of address.",
+      "options": [
+        {
+          "id": "a",
+          "text": "No defect"
+        },
+        {
+          "id": "b",
+          "text": "Conflicts with another story in this backlog"
+        },
+        {
+          "id": "c",
+          "text": "Not independent: depends on another story"
+        }
+      ],
+      "answer": "a",
+      "explain": "The bank already produces statements, so this story needs nothing from the other stories, and none of them contradicts it. It can be built and tested on its own."
+    },
+    {
+      "id": "upload-id",
+      "story": "As a newcomer to Canada, I want to upload a photo of my ID, so that I can open an account without visiting a branch.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Not independent: depends on another story"
+        },
+        {
+          "id": "b",
+          "text": "No defect"
+        },
+        {
+          "id": "c",
+          "text": "Conflicts with another story in this backlog"
+        }
+      ],
+      "answer": "b",
+      "explain": "The story about checking the review status of an uploaded ID depends on this one, but this story does not depend on anything. It can be built and tested first."
+    },
+    {
+      "id": "id-status",
+      "story": "As a newcomer to Canada, I want to check the review status of the ID I uploaded, so that I know when I can start using my account.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Conflicts with another story in this backlog"
+        },
+        {
+          "id": "b",
+          "text": "Not independent: depends on another story"
+        },
+        {
+          "id": "c",
+          "text": "Not conceptually sound: the reason is really another feature"
+        }
+      ],
+      "answer": "b",
+      "explain": "There is no status to check until the story about uploading a photo of an ID is built, so this one cannot be built or tested alone. Make the link visible, or combine the two into one thin slice."
+    },
+    {
+      "id": "see-shared",
+      "story": "As a joint account holder, I want to see every transaction on our shared account, so that I can track our household spending.",
+      "options": [
+        {
+          "id": "a",
+          "text": "No defect"
+        },
+        {
+          "id": "b",
+          "text": "Incomplete: the backlog is missing a step"
+        },
+        {
+          "id": "c",
+          "text": "Conflicts with another story in this backlog"
+        },
+        {
+          "id": "d",
+          "text": "Not independent: depends on another story"
+        }
+      ],
+      "answer": "c",
+      "explain": "It clashes with the story about hiding one partner’s purchases on the shared account. Both cannot be true, so the team must decide which rule the product follows and change one of the stories."
+    },
+    {
+      "id": "hide-purchases",
+      "story": "As a joint account holder, I want to hide my own purchases on our shared account from my partner, so that I can buy a gift without spoiling the surprise.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Conflicts with another story in this backlog"
+        },
+        {
+          "id": "b",
+          "text": "Not conceptually sound: the reason is really another feature"
+        },
+        {
+          "id": "c",
+          "text": "No defect"
+        }
+      ],
+      "answer": "a",
+      "explain": "It contradicts the story that lets each joint account holder see every transaction on the shared account. Read alone it looks fine, which is why conflicts are easy to miss."
+    },
+    {
+      "id": "edit-payee",
+      "story": "As a customer, I want to correct the payee details the app read from a bill I scanned, so that my payment reaches the right company.",
+      "options": [
+        {
+          "id": "a",
+          "text": "No defect"
+        },
+        {
+          "id": "b",
+          "text": "Incomplete: the backlog is missing a step"
+        },
+        {
+          "id": "c",
+          "text": "Conflicts with another story in this backlog"
+        }
+      ],
+      "answer": "b",
+      "explain": "No story in this backlog lets a customer scan a bill, so there are no scanned details to correct. The backlog needs a story for scanning a bill first."
+    },
+    {
+      "id": "export-report",
+      "story": "As a small business owner, I want to export my transactions, so that the app shows my spending grouped by category in a monthly report.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Not conceptually sound: the reason is really another feature"
+        },
+        {
+          "id": "b",
+          "text": "Not independent: depends on another story"
+        },
+        {
+          "id": "c",
+          "text": "No defect"
+        }
+      ],
+      "answer": "a",
+      "explain": "The “so that” describes a feature, a monthly report by category, instead of a reason. Compare the story about downloading last month’s statement, whose reason says what the customer gains. Give the report its own story and give this one a real reason."
+    },
+    {
+      "id": "lock-card",
+      "story": "As a credit card holder, I want to lock my card from the app, so that no new purchases go through while I look for it.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Not independent: depends on another story"
+        },
+        {
+          "id": "b",
+          "text": "Incomplete: the backlog is missing a step"
+        },
+        {
+          "id": "c",
+          "text": "No defect"
+        }
+      ],
+      "answer": "b",
+      "explain": "The reason says the customer is still looking for the card, so they will want to use it again once it turns up. No story in this backlog lets them unlock it, so a step is missing."
+    }
+  ],
+  "badge": {
+    "id": "badge-expert",
+    "name": "Backlog detective",
+    "reason": "You reviewed a whole backlog and spotted its defects, including ones that only show across stories."
+  }
+}

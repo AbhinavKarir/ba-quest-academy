@@ -1,0 +1,109 @@
+{
+  "id": "regulated-sprint",
+  "n": 7,
+  "title": "Regulated Sprint",
+  "skill": "Non-functional and regulatory stories",
+  "scenario": "Withdrawing an app’s access to a bank account; keyboard-only bill payment",
+  "jobAnchor": "Spec-by-example, traceability",
+  "lesson": [
+    "This is the boss level. Most stories so far said what a customer can do. Non-functional requirements say how well the product must work, such as how accessible, secure or reliable it is.",
+    "You can still write them as stories with criteria a tester can check. Banks are federally regulated, so the Accessible Canada Act applies to them. In Ontario, the AODA requires covered organizations’ public websites to meet WCAG 2.0 Level AA, a set of accessibility guidelines, with some exceptions. A story can name one need, such as a keyboard-only customer, and its criteria say what must work.",
+    "Canada’s consumer-driven banking law, also known as open banking, is not in force yet, and its rules are still proposed. Once in force, consumers could withdraw consent without a charge. A consent story’s criteria should show what happens after the customer withdraws.",
+    "Traceability means linking each story to the rule or need behind it. The coach checks structure, not whether a story meets a law. In the task, you will write a consent story with criteria."
+  ],
+  "lessonSources": [
+    "canada-aca",
+    "canada2026cdb"
+  ],
+  "examples": {
+    "good": {
+      "story": "As a customer who uses only a keyboard, I want to reach every step of a bill payment without a mouse, so that I can pay my bills on my own.",
+      "criteria": "Given I am on the bill payment page, When I press the Tab key repeatedly, Then focus reaches the account, payee, amount, date and submit controls in that order.\nGiven I have filled in every field with the keyboard, When I press Enter on the submit control, Then the payment is sent.",
+      "why": "It names one real need, and each criterion is a check a tester can run with only a keyboard."
+    },
+    "bad": {
+      "story": "As a customer, I want the app to be accessible and user-friendly, so that it is easy for everyone.",
+      "why": "“User-friendly” and “easy” mean different things to different people, so nobody can test them. Name a specific need and write criteria a tester can check.",
+      "expectRule": "unambiguous"
+    }
+  },
+  "research": {
+    "text": "Ontario’s AODA requires covered organizations to make public websites and web content posted after 1 January 2012 meet WCAG 2.0 Level AA, with some exceptions. It covers designated public sector organizations, and businesses and non-profits with 50 or more employees.",
+    "sourceId": "ontario-aoda"
+  },
+  "tasks": [
+    {
+      "id": "withdraw-consent",
+      "prompt": "Dana connected a budgeting app to her bank account but no longer uses it. Write her story about withdrawing the app’s access, with a clear reason. Then add criteria that show what happens after she withdraws consent.",
+      "kind": "story+criteria",
+      "starter": "As a customer, I want to easily stop sharing my data with apps."
+    }
+  ],
+  "quiz": [
+    {
+      "id": "non-functional",
+      "prompt": "Which of these is a non-functional requirement?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A customer can withdraw an app’s access to their account."
+        },
+        {
+          "id": "b",
+          "text": "Every page of online banking meets WCAG 2.0 Level AA."
+        },
+        {
+          "id": "c",
+          "text": "A customer can see a list of the apps linked to their account."
+        }
+      ],
+      "answer": "b",
+      "explain": "A non-functional requirement says how well the product must work, here how accessible it is. The other two describe things a customer can do."
+    },
+    {
+      "id": "proposed-consent",
+      "prompt": "Once Canada’s consumer-driven banking framework is in force, what would it mean for withdrawing consent?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Consumers could withdraw consent, but only once each year."
+        },
+        {
+          "id": "c",
+          "text": "Consumers could withdraw consent for a fee each bank sets."
+        },
+        {
+          "id": "b",
+          "text": "Consumers could withdraw consent without being charged for it."
+        }
+      ],
+      "answer": "b",
+      "explain": "Canada’s consumer-driven banking law says participating entities could not charge consumers to give, renew or withdraw consent. It is not in force yet and its rules are still proposed, so check the final version before relying on them."
+    },
+    {
+      "id": "missing-step",
+      "prompt": "A consent backlog lets customers connect an app and see which apps are connected. No story lets them withdraw an app’s access. What is the problem?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The backlog is incomplete: a step in the journey is missing."
+        },
+        {
+          "id": "b",
+          "text": "The stories conflict: two of them say opposite things should happen."
+        },
+        {
+          "id": "c",
+          "text": "The stories are too big: each one needs to be split into slices."
+        }
+      ],
+      "answer": "a",
+      "explain": "A complete backlog covers every step a customer needs. Customers can connect an app but never disconnect it, so a story is missing."
+    }
+  ],
+  "badge": {
+    "id": "badge-regulated-sprint",
+    "name": "Boss cleared",
+    "reason": "You wrote a consent story with criteria and cleared the boss level."
+  }
+}

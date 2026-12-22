@@ -1,0 +1,51 @@
+{
+  "id": "open-banking-consent",
+  "title": "Open banking consent",
+  "scenario": "Connecting a budgeting app to a bank account and withdrawing its access",
+  "brief": [
+    "Northbank is a fictional bank preparing for consumer-driven banking, also known as open banking, where customers choose to share their banking data with other services, such as budgeting apps. The business goal is a consent journey customers trust: they know what they share before they connect an app, and they can stop sharing whenever they want.",
+    "Canada’s Consumer-Driven Banking Act received royal assent in March 2026, but it is not in force yet and its regulations are still proposed. Once it is in force, the steps for giving and withdrawing consent would have to be clear and not misleading, and consumers could withdraw consent without a charge. Check the final rules before relying on them.",
+    "The first release covers connecting an app, withdrawing its access and confirming that sharing has stopped."
+  ],
+  "stakeholders": [
+    {
+      "name": "Amir",
+      "role": "Customer",
+      "quote": "I want my budgeting app connected in a couple of taps. If I stop using it, I want it cut off, and I want proof that it really stopped."
+    },
+    {
+      "name": "Lena",
+      "role": "Compliance lead",
+      "quote": "Customers should see which data an app gets before they agree. Withdrawing must be as clear as connecting, and once the law is in force we can’t charge for it."
+    },
+    {
+      "name": "Raj",
+      "role": "Product owner",
+      "quote": "Every extra screen costs us customers. Keep the consent step to one short screen and let people connect in as few taps as possible."
+    }
+  ],
+  "task": {
+    "prompt": "Write 3 user stories with acceptance criteria for Northbank’s first consent release. Balance Amir’s wish for speed and proof, Lena’s clear consent and Raj’s short journey.",
+    "kind": "story+criteria",
+    "count": 3
+  },
+  "model": [
+    {
+      "story": "As a customer connecting a budgeting app, I want to see which of my account data the app will receive before I agree, so that I share only what I am comfortable sharing.",
+      "criteria": "Given I have chosen to connect a budgeting app, When the consent screen opens, Then one screen shows the app’s name and each type of account data it will receive.\n\nGiven the consent screen is showing, When I select Agree, Then the app is connected to my account.\n\nGiven the consent screen is showing, When I select Cancel, Then no data is shared with the app.",
+      "why": "Lena needs customers to see what they share before they agree, and keeping it to one screen with a single Agree step respects Raj’s short journey."
+    },
+    {
+      "story": "As a customer who no longer uses a budgeting app, I want to withdraw its access to my accounts, so that Northbank stops sharing my banking data with it.",
+      "criteria": "Given the budgeting app is listed on my connected apps page, When I choose Withdraw access and confirm, Then the app is no longer listed under Connected.\n\nGiven I have withdrawn the app’s access, When the app next requests my data, Then Northbank refuses the request.\n\nGiven the budgeting app is listed on my connected apps page, When I withdraw its access, Then no charge for withdrawing is added to my account.",
+      "why": "Answers Amir’s wish to cut an app off and Lena’s point that withdrawing must be clear and free of charge, as the Act would require once it is in force."
+    },
+    {
+      "story": "As a customer who has withdrawn an app’s access, I want to see a confirmation that sharing has stopped, so that I can trust Northbank no longer shares my data with it.",
+      "criteria": "Given I have just withdrawn an app’s access, When the confirmation screen opens, Then it names the app and says the app can no longer receive my data from Northbank.\n\nGiven I have withdrawn an app’s access, When I open my connected apps page, Then the app is listed under Withdrawn with the date I withdrew it.",
+      "why": "Gives Amir proof that sharing stopped without adding a step to the connect journey Raj wants kept short."
+    }
+  ],
+  "compareNote": "Story 3 depends on story 2, so it would be planned after it.",
+  "sources": ["canada2026cdb"]
+}

@@ -1,0 +1,204 @@
+{
+  "items": [
+    {
+      "id": "round-up",
+      "kind": "spot",
+      "title": "Round-up savings",
+      "story": "As a student, I want to move the spare change from each card purchase into my savings account so I can build savings without thinking about it.",
+      "options": [
+        {
+          "id": "a",
+          "text": "No defect"
+        },
+        {
+          "id": "b",
+          "text": "Missing the reason the person wants it"
+        },
+        {
+          "id": "c",
+          "text": "Says “so I can” instead of “so that”"
+        }
+      ],
+      "answer": "c",
+      "explain": "The reason is real, but it starts with “so I can”. Change it to “so that I can build savings without thinking about it” so every story in the backlog uses the same wording."
+    },
+    {
+      "id": "tax-slips",
+      "kind": "spot",
+      "title": "Tax slips",
+      "story": "The system shall let customers download their tax slips for the last three years.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Not written as a user story"
+        },
+        {
+          "id": "b",
+          "text": "Too big to estimate or finish in one go"
+        },
+        {
+          "id": "c",
+          "text": "No defect"
+        }
+      ],
+      "answer": "a",
+      "explain": "It is a “system shall” statement with no role and no reason. Rewrite it as a story, such as “As a customer, I want to download my tax slips, so that I can file my tax return on time.”"
+    },
+    {
+      "id": "paycheque-savings",
+      "kind": "spot",
+      "title": "Saving from each paycheque",
+      "story": "As a student with a part-time job, I want to move a set amount into my savings account each time my pay is deposited, so that I save from every paycheque and do not have to remember to do it.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Two features in one story"
+        },
+        {
+          "id": "b",
+          "text": "Uses a vague word nobody can test"
+        },
+        {
+          "id": "c",
+          "text": "Too big to estimate or finish in one go"
+        },
+        {
+          "id": "d",
+          "text": "No defect"
+        }
+      ],
+      "answer": "d",
+      "explain": "Nothing needs fixing. The “and” sits in the reason, not the means, so the story still asks for one feature, and the reason says what the student gains."
+    },
+    {
+      "id": "lost-card",
+      "kind": "spot",
+      "title": "Replacing a lost card",
+      "story": "As a chequing account holder, I want to replace a lost debit card from the app, so that I can keep paying by card without visiting a branch.",
+      "criteria": "Given my debit card is lost\nWhen I order a replacement\nThen my old card stops working\nAnd a new card is mailed to my address on file",
+      "options": [
+        {
+          "id": "a",
+          "text": "One criterion checks two results"
+        },
+        {
+          "id": "b",
+          "text": "Two features in one story"
+        },
+        {
+          "id": "c",
+          "text": "Too big to estimate or finish in one go"
+        },
+        {
+          "id": "d",
+          "text": "No defect"
+        }
+      ],
+      "answer": "a",
+      "explain": "The story is fine, but the criterion checks two results: the old card stops working and a new card is mailed. If only one happens, the test has no clear answer, so give each result its own Given/When/Then."
+    },
+    {
+      "id": "goal-progress",
+      "kind": "spot",
+      "title": "Savings goal progress",
+      "story": "As a saver, I want to set a savings goal with a target date, so that I can see whether I am on track for a trip.",
+      "criteria": "Given I have a savings goal with a target date, Then I see the amount saved so far and the amount still to go.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Criteria contradict the story"
+        },
+        {
+          "id": "b",
+          "text": "No defect"
+        },
+        {
+          "id": "c",
+          "text": "A criterion skips the When step"
+        },
+        {
+          "id": "d",
+          "text": "One criterion checks two results"
+        }
+      ],
+      "answer": "c",
+      "explain": "The criterion goes from the Given straight to the Then, so a tester does not know what action to take. Add the event, such as “When I open the goal”, between them."
+    },
+    {
+      "id": "teen-card",
+      "kind": "spot",
+      "title": "Freezing a teen’s card",
+      "story": "As a parent, I want to freeze my teenager’s debit card from my phone, so that no purchases go through until we talk about their spending.",
+      "criteria": "Given my teenager’s card is active, When I freeze it from my phone, Then I see the card marked as frozen.\nGiven my teenager’s card is frozen, When they try to pay at a store, Then the purchase is approved.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Uses a vague word nobody can test"
+        },
+        {
+          "id": "b",
+          "text": "Criteria contradict the story"
+        },
+        {
+          "id": "c",
+          "text": "No defect"
+        },
+        {
+          "id": "d",
+          "text": "Describes the screen, not the need"
+        }
+      ],
+      "answer": "b",
+      "explain": "The story says a frozen card stops purchases, but the second criterion approves one. Both cannot be true, so check the rule with the customer and change the criterion to decline the purchase."
+    },
+    {
+      "id": "remove-app",
+      "kind": "spot",
+      "title": "Removing an app’s access",
+      "story": "As a customer, I want to remove a budgeting app’s access to my accounts, so that the app no longer gets my transaction data.",
+      "criteria": "Given I have connected a budgeting app, When I open my list of connected apps, Then I see the budgeting app in the list.\nGiven I am viewing my connected apps, When I choose to remove the budgeting app, Then I am asked to confirm.",
+      "options": [
+        {
+          "id": "a",
+          "text": "No defect"
+        },
+        {
+          "id": "b",
+          "text": "One criterion checks two results"
+        },
+        {
+          "id": "c",
+          "text": "Criteria miss a key result"
+        }
+      ],
+      "answer": "c",
+      "explain": "No criterion checks what happens after the customer confirms, which is the result that matters. Add one such as “Given I have removed the budgeting app, When it next asks for my data, Then it receives none.”"
+    },
+    {
+      "id": "payee-storage",
+      "kind": "spot",
+      "title": "Saved payees",
+      "story": "As a developer, I want to build the storage for saved payees, so that the payments team can start on the screens next sprint.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Missing the reason the person wants it"
+        },
+        {
+          "id": "b",
+          "text": "Not valuable on its own"
+        },
+        {
+          "id": "c",
+          "text": "Too big to estimate or finish in one go"
+        },
+        {
+          "id": "d",
+          "text": "No defect"
+        }
+      ],
+      "answer": "b",
+      "explain": "Storage on its own lets no customer do anything, and the reason serves the team, not a customer. Write a thin vertical slice instead, such as a customer saving one payee and paying them, which includes the storage it needs."
+    }
+  ]
+}

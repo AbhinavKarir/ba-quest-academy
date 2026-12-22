@@ -1,0 +1,40 @@
+{
+  "templates": [
+    {
+      "id": "story",
+      "title": "User story",
+      "body": "As a <role>, I want to <action>, so that <benefit>.\n\nExample\nAs a student with a part-time job, I want to know the date of my next pay deposit, so that I can plan my rent payment.",
+      "note": "Swap each part in angle brackets for your own words and keep “so that”. Name a specific role and a real benefit, not a repeat of the want."
+    },
+    {
+      "id": "story-criteria",
+      "title": "Story with acceptance criteria",
+      "body": "As a <role>, I want to <action>, so that <benefit>.\n\nAcceptance criteria\n- <one result a tester can check>\n- <another result a tester can check>\n\nExample\nAs a credit card holder, I want to lock my card from my phone, so that I can stop new purchases right after I lose it.\n- A purchase on a locked card is declined.\n- My account shows the card as locked.\n- I get a confirmation that the card is now locked.",
+      "note": "List what must be true before the story is done, one result per line that a tester can mark pass or fail. A plain list works, and the practice zones check the Given/When/Then form shown next."
+    },
+    {
+      "id": "given-when-then",
+      "title": "Given/When/Then criteria",
+      "body": "Given <the starting situation>, When <the event>, Then <one result you can check>.\n\nExample\nGiven I have a bill payment scheduled for tomorrow, When my balance is lower than the payment amount, Then I get a low-balance warning.\nGiven I have received a low-balance warning, When I open it, Then I see the payee, the amount and the payment date.",
+      "note": "Start each criterion on a new line with Given. Keep one result in each Then, and swap vague words for something a tester can check."
+    },
+    {
+      "id": "spike",
+      "title": "Spike",
+      "body": "Question: <what the team needs to find out>\nTime box: <the most time the team will spend>\nBlocks: <the story the team cannot size yet>\nDone when: <the answer or decision the team will have>\n\nExample\nQuestion: Can we confirm a customer’s ID document online, without a branch visit?\nTime box: Two days\nBlocks: As a newcomer to Canada, I want to open a chequing account online, so that I can give my employer my banking details before my first day.\nDone when: The team knows whether online ID checks are possible and can size the story.",
+      "note": "Use a spike when the team cannot size a story because something is unknown. Agree the time box before you start, and stop when it runs out."
+    },
+    {
+      "id": "non-functional",
+      "title": "Non-functional story",
+      "body": "As a <person with a specific need>, I want to <action> <under a condition you can check>, so that <benefit>.\nGiven <the starting situation>, When <the event>, Then <a result a tester can measure>.\nLinked to: <the standard or rule behind this story>\n\nExample\nAs a customer who uses a screen reader, I want to hear the label of each field on the transfer form, so that I can send money without help.\nGiven I am on the transfer form with a screen reader on, When I move to a field, Then the screen reader reads out that field’s label.\nGiven I have left a required field empty, When I submit the transfer form, Then the screen reader reads out an error that names the field.\nLinked to: the accessibility standard the organization follows, such as WCAG 2.2",
+      "note": "Name one specific need and make each criterion something a tester can run. Link the story to the standard or rule behind it, so it stays traceable."
+    },
+    {
+      "id": "split-checklist",
+      "title": "Split checklist",
+      "body": "Signs a story is too big\n- It joins two actions with “and” or “or”.\n- The team cannot size it, or it would take more than a few person-weeks.\n- It hides several steps, such as apply, upload documents, check and decide.\n\nWays to slice it\n- One action per story: move each extra action into a story of its own.\n- One kind of customer first, such as salaried buyers before self-employed buyers.\n- The simplest path first, with harder cases in later slices.\n- An unknown first: run a spike, then split using what you learn.\n\nCheck each slice\n- It is a full story with a role, a means and a reason.\n- It cuts through every layer, from the screen to the stored data.\n- A customer can use it from start to finish.\n- The team can size, build and test it on its own.\n\nAvoid\n- Horizontal splits, such as “build the database” and then “build the screens”.",
+      "note": "Work through the list when a story looks too big to finish in one go. Every slice you write is still a full user story."
+    }
+  ]
+}

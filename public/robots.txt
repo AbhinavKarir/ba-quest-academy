@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://abhinavkarir.github.io/ba-quest-academy/sitemap.xml

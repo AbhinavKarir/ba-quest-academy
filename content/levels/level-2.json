@@ -1,0 +1,77 @@
+{
+  "id": "the-why",
+  "n": 2,
+  "title": "The Why",
+  "skill": "Writing a real “so that”",
+  "scenario": "Setting a low-balance alert",
+  "jobAnchor": "Common interview topic",
+  "lesson": [
+    "The “so that” part says why the person wants the feature. It is easy to skip, but it is the part that helps the team make good choices about how to build it.",
+    "A real reason names what the person gains or avoids. “So that I get an alert” only repeats the want. “So that I can add money before a purchase is declined” tells the team what matters.",
+    "Write it as “so that”, not “so I can”. Both read fine, but one standard wording keeps a backlog easy to scan. The coach checks the wording and that a reason is there. It can spot a reason that only repeats the want, but it cannot judge whether a reason is a good one, so that part is up to you.",
+    "In the task, you will write a low-balance alert story whose reason names a real benefit."
+  ],
+  "examples": {
+    "good": {
+      "story": "As a student with a chequing account, I want to get an alert when my balance falls below an amount I choose, so that I can add money before a purchase is declined.",
+      "why": "The reason names a problem the customer wants to avoid, which tells the team what the alert is really for."
+    },
+    "bad": {
+      "story": "As a chequing account holder, I want to set a low-balance alert so I can get alerts.",
+      "why": "It uses “so I can” instead of “so that”, and the reason only repeats the want instead of naming a benefit.",
+      "expectRule": "so-that-wording"
+    }
+  },
+  "research": {
+    "text": "In a survey of 182 practitioners, 59% used the full role, means and ends template, and another 10% used it without the “so that”. In follow-up interviews, practitioners stressed that the “why” part is essential to good requirements.",
+    "sourceId": "lucassen2016refsq"
+  },
+  "tasks": [
+    {
+      "id": "write-alert-story",
+      "prompt": "Raj pays his rent by pre-authorized debit from his chequing account. He wants a warning before his balance runs too low. Write his story with a reason that names what he gains.",
+      "kind": "story",
+      "starter": "As a renter, I want to set a low-balance alert so I can get an alert."
+    }
+  ],
+  "quiz": [
+    {
+      "id": "real-reason",
+      "prompt": "Which “so that” gives a real reason for a low-balance alert?",
+      "options": [
+        { "id": "a", "text": "so that I get a low-balance alert" },
+        { "id": "b", "text": "so that the low-balance alert feature works" },
+        { "id": "c", "text": "so that I can avoid a missed rent payment" }
+      ],
+      "answer": "c",
+      "explain": "A real reason names what the person gains or avoids. Repeating the feature, or describing the system, does not say why it matters."
+    },
+    {
+      "id": "why-so-that",
+      "prompt": "The coach suggests “so that” instead of “so I can”. Why?",
+      "options": [
+        { "id": "a", "text": "One standard wording makes stories easier to scan and compare." },
+        { "id": "b", "text": "“So I can” is not correct English in a written story." },
+        { "id": "c", "text": "Stories that use the word “can” are much too hard for testers to check." }
+      ],
+      "answer": "a",
+      "explain": "“So I can” is fine English. Using one wording across the backlog keeps stories uniform, which makes them easier to read and check."
+    },
+    {
+      "id": "which-part-decides",
+      "prompt": "A developer wonders whether a text message or an email alert would work better. Which part of the story helps most?",
+      "options": [
+        { "id": "a", "text": "The role" },
+        { "id": "c", "text": "The ends" },
+        { "id": "b", "text": "The means" }
+      ],
+      "answer": "c",
+      "explain": "The ends says what the customer is trying to achieve. Knowing that, the team can pick the option that serves the goal best."
+    }
+  ],
+  "badge": {
+    "id": "badge-the-why",
+    "name": "Reason finder",
+    "reason": "Your story gave a clear reason with “so that”."
+  }
+}

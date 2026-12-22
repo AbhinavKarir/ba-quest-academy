@@ -1,0 +1,112 @@
+.wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.trigger,
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 14px;
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 16px;
+  color: var(--ink);
+  background: var(--panel);
+  border: 2px solid var(--line);
+  box-shadow: var(--shadow-btn);
+  cursor: pointer;
+}
+
+.trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.icon {
+  flex: none;
+}
+
+/* On: the toggle sits pressed in (shape, not colour alone) and the icon shows sound waves. */
+.toggle[aria-pressed='true'] {
+  background: var(--panel-2);
+  transform: translate(3px, 3px);
+  box-shadow: 2px 2px 0 var(--shadow);
+}
+
+.panel {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  z-index: 10;
+  display: grid;
+  gap: 8px;
+  min-width: 260px;
+  padding: 16px;
+  background: var(--panel);
+  border: 2px solid var(--line);
+  box-shadow: var(--shadow-panel);
+  animation: pop var(--dur) var(--ease-out);
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 76px 1fr;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  font-size: var(--text-small);
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.row input {
+  width: 100%;
+  min-height: 44px;
+  accent-color: var(--action);
+}
+
+@media (max-width: 700px) {
+  /* Icon-only 44x44 button; the text stays as the accessible name. */
+  .trigger {
+    width: 44px;
+    padding: 0;
+  }
+
+  .label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  /* Anchor the panel to the bar, not the 44px button, so it never overflows. */
+  .wrap {
+    position: static;
+  }
+
+  .panel {
+    right: 20px;
+    left: 20px;
+    min-width: 0;
+  }
+}

@@ -1,0 +1,146 @@
+{
+  "terms": [
+    {
+      "term": "3 Cs",
+      "definition": "Card, conversation and confirmation: three parts of every user story. The card is the short written story, the conversation fills in the details, and the confirmation is the tests that show it is done.",
+      "sourceId": "jeffries2001"
+    },
+    {
+      "term": "Acceptance criteria",
+      "definition": "The conditions a story must meet before the team can call it done. Each one should be specific enough for a tester to read it and say pass or fail.",
+      "sourceId": "jeffries2001"
+    },
+    {
+      "term": "Atomic",
+      "definition": "A quality check: a story describes one feature only. If “and” or “or” joins two features, split them into two stories.",
+      "sourceId": "lucassen2016"
+    },
+    {
+      "term": "Backlog",
+      "definition": "An ordered list of the work a team plans to do on a product, such as user stories. The team keeps changing it as it learns more.",
+      "sourceId": "scrumguide2020"
+    },
+    {
+      "term": "Consumer-driven banking",
+      "definition": "Canada’s name for open banking, where customers choose to share their banking data with other services, such as budgeting apps. The law is not in force yet, and its regulations are still proposed.",
+      "sourceId": "canada2026cdb"
+    },
+    {
+      "term": "Definition of done",
+      "definition": "The team’s shared quality bar for finished work: work that does not meet it cannot be released or shown as done. It covers all work, unlike the acceptance criteria written for one story.",
+      "sourceId": "scrumguide2020"
+    },
+    {
+      "term": "Ends",
+      "definition": "The “so that” part of a story: why the person wants it. A real reason names what the person gains or avoids.",
+      "sourceId": "lucassen2016"
+    },
+    {
+      "term": "Epic",
+      "definition": "A story too big to finish in one go. The team splits it into smaller stories before building it."
+    },
+    {
+      "term": "Estimable",
+      "definition": "An INVEST property: the story is clear enough for the team to size. If something unknown blocks an estimate, a spike can answer it first.",
+      "sourceId": "wake2003"
+    },
+    {
+      "term": "Given/When/Then",
+      "definition": "A common way to write acceptance criteria. Given is the starting situation, When is the event, and Then is the result you expect.",
+      "sourceId": "north2006"
+    },
+    {
+      "term": "Independent",
+      "definition": "An INVEST property: the story can be built in any order, without waiting for another story.",
+      "sourceId": "wake2003"
+    },
+    {
+      "term": "INVEST",
+      "definition": "Six qualities of a good story, named by Bill Wake: Independent, Negotiable, Valuable, Estimable, Small and Testable. Use them as questions, not a score.",
+      "sourceId": "wake2003"
+    },
+    {
+      "term": "Means",
+      "definition": "The “I want” part of a story: what the person wants to do. It should describe the need, not a screen or a technology.",
+      "sourceId": "lucassen2016"
+    },
+    {
+      "term": "Minimal",
+      "definition": "A quality check: the story holds only the role, means and ends. Notes, examples in brackets and links to mockups belong in the criteria or a note.",
+      "sourceId": "lucassen2016"
+    },
+    {
+      "term": "MoSCoW",
+      "definition": "A way to prioritise work as Must have, Should have, Could have and Won’t have this time. The Musts are the minimum usable set of work the team commits to deliver.",
+      "sourceId": "agilebusiness-moscow"
+    },
+    {
+      "term": "Negotiable",
+      "definition": "An INVEST property: the story gives the gist of the need and leaves the details for the team and the customer to work out together.",
+      "sourceId": "wake2003"
+    },
+    {
+      "term": "Non-functional requirement",
+      "definition": "A requirement about how well a product must work, such as how accessible, secure or reliable it is. You can still write one as a story with criteria a tester can check."
+    },
+    {
+      "term": "Problem-oriented",
+      "definition": "A quality check: the story describes the need, not the solution. Words like button or database decide the design too early.",
+      "sourceId": "lucassen2016"
+    },
+    {
+      "term": "Role",
+      "definition": "The “As a” part of a story: who wants the feature. A specific role, such as a small business owner, tells the team more than “user”.",
+      "sourceId": "lucassen2016"
+    },
+    {
+      "term": "Small",
+      "definition": "An INVEST property: the story is at most a few person-weeks of work, and some teams keep stories to a few person-days.",
+      "sourceId": "wake2003"
+    },
+    {
+      "term": "Spike",
+      "definition": "A short, time-boxed piece of research that answers a question the team must settle before it can estimate a story.",
+      "sourceId": "wake2003"
+    },
+    {
+      "term": "Sprint",
+      "definition": "A fixed period of one month or less in which a Scrum team turns backlog items into finished work.",
+      "sourceId": "scrumguide2020"
+    },
+    {
+      "term": "Testable",
+      "definition": "An INVEST property: there is a clear way to show the story is done, usually through its acceptance criteria.",
+      "sourceId": "wake2003"
+    },
+    {
+      "term": "Traceability",
+      "definition": "Linking each story to the need, goal or rule behind it, and to the tests that confirm it. It shows why a story exists and whether every need is covered."
+    },
+    {
+      "term": "Unambiguous",
+      "definition": "A quality check: every reader understands the story the same way. Swap vague words like “fast” or “easy” for something you can check.",
+      "sourceId": "lucassen2016"
+    },
+    {
+      "term": "User story",
+      "definition": "One short sentence about something a person needs from a product, naming the role, the means and the ends. For example: As a customer, I want to check my balance, so that I know what I can spend.",
+      "sourceId": "lucassen2016"
+    },
+    {
+      "term": "Valuable",
+      "definition": "An INVEST property: the story gives the customer something they care about, not just a piece of technical work.",
+      "sourceId": "wake2003"
+    },
+    {
+      "term": "Vertical slice",
+      "definition": "A small story that cuts through every layer, from the screen to the stored data, so a customer can use it from start to finish. A horizontal split, such as building only the database, leaves nothing usable.",
+      "sourceId": "wake2003"
+    },
+    {
+      "term": "WCAG",
+      "definition": "The Web Content Accessibility Guidelines, a W3C standard for making web content usable by people with disabilities. Version 2.2 became a W3C Recommendation in October 2023.",
+      "sourceId": "w3c2023wcag22"
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+/* Daylight Arcade (light), the default. */
+:root {
+  color-scheme: light;
+  --ground: #F7F2E8;
+  --panel: #FFFFFF;
+  --panel-2: #FFF9EE;
+  --line: #1F1F27;
+  --ink: #17171E;
+  --ink-soft: #45454F;
+  --action: #C2410C;
+  --hint: #1D4ED8;
+  --fix: #B45309;
+  --shadow: #17171E;
+  --track: #E7DFD0;
+  --on-action: #FFFFFF;
+  --scrim: rgb(23 23 30 / 35%);
+
+  --font-sans: "Public Sans", system-ui, sans-serif;
+  --font-serif: "Source Serif 4", Georgia, serif;
+  --font-pixel: "Silkscreen", monospace;
+}
+
+/*
+ * After Hours (dark): the same arcade with the lights down. The day theme's cream paper becomes the ink,
+ * the room is a deep blue-slate (a nod to the first "Night Arcade" pick), outlines are light, and the hard
+ * shadows are a lifted slate so they still read on a dark page. The two blocks below must stay identical
+ * (contrast.test.ts checks it): one applies when Dark is chosen, the other when System is chosen and the
+ * device prefers dark.
+ */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --ground: #161A24;
+  --panel: #1E2330;
+  --panel-2: #252B3A;
+  --line: #BDB5A6;
+  --ink: #F2EBDD;
+  --ink-soft: #C9C2B4;
+  --action: #FB923C;
+  --hint: #8DB4FF;
+  --fix: #F2C14E;
+  --shadow: #4B5368;
+  --track: #343B4C;
+  --on-action: #161A24;
+  --scrim: rgb(8 10 16 / 72%);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    color-scheme: dark;
+    --ground: #161A24;
+    --panel: #1E2330;
+    --panel-2: #252B3A;
+    --line: #BDB5A6;
+    --ink: #F2EBDD;
+    --ink-soft: #C9C2B4;
+    --action: #FB923C;
+    --hint: #8DB4FF;
+    --fix: #F2C14E;
+    --shadow: #4B5368;
+    --track: #343B4C;
+    --on-action: #161A24;
+    --scrim: rgb(8 10 16 / 72%);
+  }
+}
+
+:root {
+  --text-body: 18px;
+  --text-small: 15px;
+  --text-lede: 21px;
+
+  --dur-fast: 150ms;
+  --dur: 250ms;
+  --ease-out: cubic-bezier(.2,.8,.2,1);
+
+  --shadow-btn: 5px 5px 0 var(--shadow);
+  --shadow-panel: 8px 8px 0 var(--shadow);
+  --shadow-btn-hover: 6px 6px 0 var(--shadow);
+}

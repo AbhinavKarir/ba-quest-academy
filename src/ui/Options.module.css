@@ -1,0 +1,78 @@
+/*
+ * Answer options shared by the level quiz, Expert mode and Spot the problem: a radio list where each
+ * option is a bordered label, tagged "Correct answer" or "Your answer" after a check. Markup:
+ * <label class="option [right|wrong]"><input class="radio" type="radio"><span>text</span>
+ * <span class="tag">...</span></label>. Prioritise uses .radio alone.
+ */
+
+.option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  padding: 10px 16px;
+  margin-bottom: 10px;
+  border: 2px solid var(--line);
+  background: var(--panel-2);
+  font-size: var(--text-body);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.option:has(.radio:checked) {
+  background: var(--panel);
+  box-shadow: var(--shadow-btn);
+}
+
+.option:has(.radio:focus-visible) {
+  outline: 3px solid var(--hint);
+  outline-offset: 2px;
+}
+
+.option:has(.radio:disabled) {
+  cursor: default;
+}
+
+.right {
+  border-color: var(--hint);
+}
+
+.wrong {
+  border-color: var(--fix);
+}
+
+.radio {
+  width: 24px;
+  height: 24px;
+  margin: 0;
+  flex: none;
+  accent-color: var(--action);
+}
+
+.tag {
+  margin-left: auto;
+  padding-left: 12px;
+  font-size: var(--text-small);
+  font-weight: 700;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+/* Phone width: the tag drops under the option text (aligned with it) instead of squeezing or overflowing it. */
+@media (max-width: 480px) {
+  .option {
+    flex-wrap: wrap;
+  }
+
+  .option > span:not(.tag) {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  .tag {
+    flex-basis: 100%;
+    margin-left: 0;
+    padding-left: 36px;
+    white-space: normal;
+  }
+}

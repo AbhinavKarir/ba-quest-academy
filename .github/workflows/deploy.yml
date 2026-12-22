@@ -1,0 +1,58 @@
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# Every job reads the code only. The deploy job alone gets Pages and OIDC write, so
+# the build job, which runs npm ci and third-party code, cannot mint a token or call the Pages API.
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+# Actions are pinned to full commit SHAs, with the tag in a comment; Dependabot
+# (.github/dependabot.yml) proposes updates.
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+          cache: npm
+      # Stops a Supabase secret key or service_role JWT from being built into the public site
+      #. The key is read through env, never written into the command, and it is a
+      # repository secret, so a mistaken secret key shows as *** in the log.
+      - name: Refuse a secret board key
+        env:
+          KEY: ${{ secrets.BOARD_KEY }}
+        run: node scripts/check-board-key.mjs
+      - run: npm ci
+      - run: npm test -- --run
+      # The online board's project URL (a repository variable) and publishable key (a repository
+      # secret, see supabase/README.md). Empty until set, so the published board stays switched off.
+      - run: npm run build
+        env:
+          VITE_BOARD_URL: ${{ vars.BOARD_URL }}
+          VITE_BOARD_KEY: ${{ secrets.BOARD_KEY }}
+      - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3.0.1
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4.0.5

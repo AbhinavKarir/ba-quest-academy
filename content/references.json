@@ -1,0 +1,107 @@
+[
+  {
+    "id": "lucassen2016",
+    "apa": "Lucassen, G., Dalpiaz, F., van der Werf, J. M. E. M., & Brinkkemper, S. (2016). Improving agile requirements: The Quality User Story framework and tool. Requirements Engineering, 21(3), 383–403.",
+    "url": "https://doi.org/10.1007/s00766-016-0250-x",
+    "openAccess": true,
+    "verified": true
+  },
+  {
+    "id": "lucassen2016refsq",
+    "apa": "Lucassen, G., Dalpiaz, F., van der Werf, J. M. E. M., & Brinkkemper, S. (2016). The use and effectiveness of user stories in practice. In M. Daneva & O. Pastor (Eds.), Requirements Engineering: Foundation for Software Quality (REFSQ 2016), LNCS 9619 (pp. 205–222). Springer.",
+    "url": "https://doi.org/10.1007/978-3-319-30282-9_14",
+    "openAccess": true,
+    "verified": true
+  },
+  {
+    "id": "wake2003",
+    "apa": "Wake, B. (2003, August 17). INVEST in good stories, and SMART tasks. XP123.",
+    "url": "https://xp123.com/invest-in-good-stories-and-smart-tasks/",
+    "openAccess": true,
+    "verified": true
+  },
+  {
+    "id": "jeffries2001",
+    "apa": "Jeffries, R. (2001, August 30). Essential XP: Card, conversation, confirmation.",
+    "url": "https://ronjeffries.com/xprog/articles/expcardconversationconfirmation",
+    "openAccess": true,
+    "verified": true
+  },
+  {
+    "id": "wisniewski2020",
+    "apa": "Wisniewski, B., Zierer, K., & Hattie, J. (2020). The power of feedback revisited: A meta-analysis of educational feedback research. Frontiers in Psychology, 10, 3087.",
+    "url": "https://doi.org/10.3389/fpsyg.2019.03087",
+    "openAccess": true,
+    "verified": true
+  },
+  {
+    "id": "brockenbrough2025",
+    "apa": "Brockenbrough, A., Feild, H., & Salinas, D. (2025). Exploring LLMs impact on student-created user stories and acceptance testing in software development. In Proceedings of the 56th ACM Technical Symposium on Computer Science Education V. 2 (SIGCSE TS 2025) (pp. 1401–1402). ACM.",
+    "url": "https://doi.org/10.1145/3641555.3705183",
+    "openAccess": false,
+    "verified": true
+  },
+  {
+    "id": "daun2023",
+    "apa": "Daun, M., Grubb, A. M., Stenkova, V., & Tenbergen, B. (2023). A systematic literature review of requirements engineering education. Requirements Engineering, 28(2), 145–175.",
+    "url": "https://doi.org/10.1007/s00766-022-00381-9",
+    "openAccess": true,
+    "verified": true
+  },
+  {
+    "id": "sailer2020",
+    "apa": "Sailer, M., & Homner, L. (2020). The gamification of learning: A meta-analysis. Educational Psychology Review, 32(1), 77–112.",
+    "url": "https://doi.org/10.1007/s10648-019-09498-w",
+    "openAccess": true,
+    "verified": true
+  },
+  {
+    "id": "w3c2023wcag22",
+    "apa": "W3C Web Accessibility Initiative. (2023, October 5). What’s new in WCAG 2.2. World Wide Web Consortium.",
+    "url": "https://www.w3.org/WAI/standards-guidelines/wcag/new-in-22/",
+    "openAccess": true,
+    "verified": true
+  },
+  {
+    "id": "ontario-aoda",
+    "apa": "Government of Ontario. (n.d.). How to make websites accessible. Ontario.ca.",
+    "url": "https://www.ontario.ca/page/how-make-websites-accessible",
+    "openAccess": true,
+    "verified": true
+  },
+  {
+    "id": "canada2026cdb",
+    "apa": "Department of Finance Canada. (2026, June 27). Consumer-Driven Banking Regulations (proposed). Canada Gazette, Part I, 160(26).",
+    "url": "https://gazette.gc.ca/rp-pr/p1/2026/2026-06-27/html/reg3-eng.html",
+    "openAccess": true,
+    "verified": true
+  },
+  {
+    "id": "canada-aca",
+    "apa": "Employment and Social Development Canada. (2026, November 10). Summary of the Accessible Canada Act. Government of Canada.",
+    "url": "https://www.canada.ca/en/employment-social-development/programs/accessible-canada/act-summary.html",
+    "openAccess": true,
+    "verified": true
+  },
+  {
+    "id": "north2006",
+    "apa": "Terhorst-North, D. (2006, September 20). Introducing BDD. Dan North & Associates. First published in Better Software, March 2006.",
+    "url": "https://dannorth.net/blog/introducing-bdd/",
+    "openAccess": true,
+    "verified": true
+  },
+  {
+    "id": "scrumguide2020",
+    "apa": "Schwaber, K., & Sutherland, J. (2020, November). The Scrum Guide: The definitive guide to Scrum: The rules of the game. Scrum.org and ScrumInc.",
+    "url": "https://scrumguides.org/scrum-guide.html",
+    "openAccess": true,
+    "verified": true
+  },
+  {
+    "id": "agilebusiness-moscow",
+    "apa": "Agile Business Consortium. (2026, May 28). What is MoSCoW prioritization? Agile Business Consortium.",
+    "url": "https://www.agilebusiness.org/resource/what-is-moscow-prioritization/",
+    "openAccess": true,
+    "verified": true
+  }
+]

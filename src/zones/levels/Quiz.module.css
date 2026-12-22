@@ -1,0 +1,71 @@
+.quiz {
+  padding: 24px;
+}
+
+.question {
+  border: 0;
+  margin: 0 0 28px;
+  padding: 0;
+  min-width: 0;
+}
+
+.legend {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: var(--text-lede);
+  color: var(--ink);
+  padding: 0;
+  margin-bottom: 12px;
+}
+
+.legend:focus-visible {
+  outline: 3px solid var(--hint);
+  outline-offset: 4px;
+}
+
+.feedback {
+  margin-top: 4px;
+}
+
+.feedback p {
+  margin: 4px 0 0;
+  font-size: var(--text-body);
+}
+
+.okText {
+  color: var(--hint);
+}
+
+.badText {
+  color: var(--fix);
+}
+
+.explain {
+  color: var(--ink-soft);
+}
+
+.status {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: var(--text-lede);
+  color: var(--ink);
+  margin-bottom: 12px;
+}
+
+.status:empty {
+  display: none;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+}
+
+.hint {
+  margin: 0;
+  font-size: var(--text-small);
+  color: var(--ink-soft);
+}
+

@@ -1,0 +1,375 @@
+/* Leaderboard: one column; every number has a text label; targets at least 44px. */
+
+.page {
+  width: 100%;
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 24px 0 48px;
+}
+
+.title {
+  font-family: var(--font-sans);
+  font-weight: 800;
+  font-size: 40px;
+  line-height: 1.1;
+  margin: 0;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 700px) {
+  .title {
+    font-size: 32px;
+  }
+}
+
+.lede {
+  margin: 10px 0 0;
+  font-size: var(--text-lede);
+  color: var(--ink-soft);
+}
+
+.switch {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.switchBtn {
+  min-height: 48px;
+  padding: 0 20px;
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 16px;
+  color: var(--ink);
+  background: var(--panel);
+  border: 2px solid var(--line);
+  box-shadow: var(--shadow-btn);
+  cursor: pointer;
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+
+/* The pressed state is a fill, a shift down and right, and a smaller shadow, not colour alone: it pushes in. */
+.switchBtn[aria-pressed='true'] {
+  color: var(--on-action);
+  background: var(--action);
+  transform: translate(3px, 3px);
+  box-shadow: 2px 2px 0 var(--shadow);
+}
+
+.switchBtn:focus-visible {
+  outline: 3px solid var(--hint);
+  outline-offset: 3px;
+}
+
+@media (hover: hover) {
+  .switchBtn[aria-pressed='false']:hover {
+    transform: translate(-1px, -1px);
+    box-shadow: var(--shadow-btn-hover);
+  }
+}
+
+.switchBtn:active {
+  transform: translate(3px, 3px);
+  box-shadow: 2px 2px 0 var(--shadow);
+}
+
+.view {
+  margin-top: 32px;
+}
+
+.h2 {
+  font-family: var(--font-sans);
+  font-weight: 800;
+  font-size: 28px;
+  line-height: 1.2;
+  margin: 0 0 12px;
+  color: var(--ink);
+}
+
+.h3 {
+  font-family: var(--font-sans);
+  font-weight: 800;
+  font-size: 21px;
+  line-height: 1.25;
+  margin: 32px 0 12px;
+  color: var(--ink);
+}
+
+.note {
+  margin: 0 0 12px;
+  font-size: var(--text-body);
+  color: var(--ink-soft);
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+  margin: 20px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 16px 20px;
+  background: var(--panel);
+  border: 2px solid var(--line);
+  box-shadow: var(--shadow-btn);
+}
+
+.statLabel {
+  font-size: var(--text-small);
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+
+.statValue {
+  font-size: 28px;
+  font-weight: 800;
+  line-height: 1.2;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 16px;
+  font-weight: 700;
+  font-size: var(--text-small);
+  color: var(--ink);
+  background: var(--panel-2);
+  border: 2px solid var(--line);
+}
+
+/* ---- Online board ---- */
+
+/* Status lines stay rendered so the first message is announced; empty, they take no space. */
+.statusLine {
+  margin: 0 0 12px;
+  font-size: var(--text-body);
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.statusLine:empty {
+  margin: 0;
+}
+
+.join {
+  margin-top: 8px;
+}
+
+.form {
+  margin-top: 8px;
+}
+
+.field {
+  margin-top: 16px;
+}
+
+.label {
+  display: block;
+  font-weight: 700;
+  font-size: 16px;
+  color: var(--ink);
+}
+
+.hint {
+  margin: 4px 0 6px;
+  font-size: var(--text-small);
+  color: var(--ink-soft);
+}
+
+.input {
+  display: block;
+  width: 100%;
+  max-width: 420px;
+  min-height: 48px;
+  padding: 0 14px;
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  color: var(--ink);
+  background: var(--panel);
+  border: 2px solid var(--line);
+  border-radius: 0;
+}
+
+.input[readonly] {
+  background: var(--panel-2);
+  color: var(--ink-soft);
+}
+
+/* An error is text first; the colour and the thicker border are extra cues. */
+.input[aria-invalid='true'] {
+  border-color: var(--fix);
+  border-width: 3px;
+}
+
+.error {
+  margin: 6px 0 0;
+  font-size: var(--text-small);
+  font-weight: 700;
+  color: var(--fix);
+}
+
+.formError {
+  margin: 12px 0 0;
+  font-size: var(--text-body);
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.formError:empty {
+  margin: 0;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.switches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 28px;
+  margin-bottom: 20px;
+}
+
+.switches .switch {
+  margin-top: 0;
+}
+
+.table {
+  width: 100%;
+  margin: 8px 0 16px;
+  border-collapse: collapse;
+  background: var(--panel);
+  border: 2px solid var(--line);
+  box-shadow: var(--shadow-btn);
+  font-size: var(--text-body);
+}
+
+.caption {
+  caption-side: top;
+  text-align: left;
+  padding: 0 0 8px;
+  font-weight: 800;
+  font-size: var(--text-body);
+  color: var(--ink);
+}
+
+.table th,
+.table td {
+  padding: 10px 12px;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 2px solid var(--track);
+  overflow-wrap: anywhere;
+}
+
+.table thead th {
+  font-size: var(--text-small);
+  font-weight: 800;
+  color: var(--ink-soft);
+  border-bottom: 2px solid var(--line);
+}
+
+.table .name {
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.table .num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.cls {
+  font-size: var(--text-small);
+  color: var(--ink-soft);
+}
+
+/* The learner's own row: the "(you)" text carries it; the fill and bold weight are extra cues. */
+.mine {
+  background: var(--panel-2);
+}
+
+.mine td {
+  font-weight: 800;
+}
+
+.you {
+  font-weight: 800;
+}
+
+.place {
+  margin: 0 0 16px;
+  font-size: var(--text-body);
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--hint);
+  font-weight: 700;
+  font-size: var(--text-body);
+}
+
+.entry {
+  margin-top: 32px;
+  padding-top: 8px;
+  border-top: 2px solid var(--track);
+}
+
+.entry .actions {
+  margin-top: 16px;
+}
+
+.confirm {
+  margin-top: 16px;
+  padding: 14px 18px;
+  border: 2px solid var(--line);
+  background: var(--panel-2);
+}
+
+.confirmText {
+  margin: 0 0 12px;
+  font-size: var(--text-body);
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.confirm .actions {
+  margin-top: 0;
+}
+
+@media (max-width: 480px) {
+  .table th,
+  .table td {
+    padding: 8px 6px;
+  }
+}

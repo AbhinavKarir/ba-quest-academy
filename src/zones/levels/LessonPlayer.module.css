@@ -1,0 +1,420 @@
+/* Lesson player: top bar (Exit, progress, step), one step per screen, sticky bottom bar. Per p-lesson.html. */
+
+.player {
+  display: flex;
+  flex-direction: column;
+  min-height: 70vh;
+}
+
+/* WCAG 2.4.11: keep a focused control clear of the sticky bottom bar (about 86px tall) while the player is on screen. */
+:global(html):has(.player) {
+  scroll-padding-bottom: 112px;
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 20px 0 8px;
+}
+
+.exit {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: var(--text-small);
+  font-weight: 700;
+  color: var(--ink-soft);
+  text-decoration: none;
+}
+
+.exit:hover {
+  text-decoration: underline;
+}
+
+.bar {
+  flex: 1;
+  height: 12px;
+  background: var(--track);
+  border: 2px solid var(--line);
+  overflow: hidden;
+}
+
+.bar i {
+  display: block;
+  height: 100%;
+  background: var(--action);
+  transform-origin: left center;
+  transition: transform var(--dur) var(--ease-out);
+}
+
+.stepLabel {
+  flex: none;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--text-small);
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+
+.content {
+  flex: 1;
+  width: 100%;
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 24px 0 32px;
+}
+
+.title {
+  font-size: 24px;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: var(--action);
+}
+
+.title:focus,
+.h2:focus {
+  outline: none;
+}
+
+.title:focus-visible,
+.h2:focus-visible {
+  outline: 3px solid var(--hint);
+  outline-offset: 4px;
+}
+
+.scenario {
+  margin: 4px 0 0;
+  font-size: var(--text-small);
+  color: var(--ink-soft);
+}
+
+.h2 {
+  font-size: 28px;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  margin: 24px 0 14px;
+}
+
+.reading {
+  font-family: var(--font-serif);
+  font-size: 20px;
+  line-height: 1.55;
+  margin: 0 0 18px;
+}
+
+.sources {
+  margin: 0;
+  font-size: var(--text-small);
+  color: var(--ink-soft);
+}
+
+.examples {
+  display: grid;
+  gap: 24px;
+}
+
+.example {
+  padding: 18px 20px;
+}
+
+.works,
+.needsWork {
+  display: block;
+  font-size: var(--text-small);
+  font-weight: 700;
+}
+
+.works {
+  color: var(--action);
+}
+
+.needsWork {
+  color: var(--fix);
+}
+
+.exampleStory {
+  font-family: var(--font-serif);
+  font-size: 20px;
+  line-height: 1.5;
+  margin: 6px 0 0;
+}
+
+.exampleCriteria {
+  font-family: var(--font-serif);
+  font-size: var(--text-body);
+  line-height: 1.5;
+  white-space: pre-line;
+  margin: 10px 0 0;
+  padding-left: 14px;
+  border-left: 2px solid var(--line);
+}
+
+.why {
+  margin: 10px 0 0;
+  font-size: 16px;
+  color: var(--ink-soft);
+}
+
+.research {
+  padding: 20px 22px 10px;
+}
+
+.research .reading {
+  margin-bottom: 4px;
+}
+
+.pending {
+  margin: 14px 0 0;
+  font-weight: 700;
+  color: var(--action);
+}
+
+/* Stays rendered (a live region) but takes no room while empty. */
+.pending:empty {
+  margin: 0;
+}
+
+.note {
+  margin: 14px 0 0;
+  font-size: var(--text-small);
+  color: var(--ink-soft);
+}
+
+.quizDone {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  margin-top: 20px;
+}
+
+/* The status line inside .quizDone: XP and "Quiz passed." on one row. */
+.quizDoneText {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 0;
+}
+
+.done {
+  padding: 4px 24px 24px;
+}
+
+.body {
+  margin: 0;
+  font-size: var(--text-body);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 22px;
+}
+
+/* Bottom bar: stays in view so Back and Continue are always one tap away. */
+.bottom {
+  position: sticky;
+  bottom: 0;
+  z-index: 5;
+  background: var(--ground);
+  border-top: 2px solid var(--line);
+}
+
+.bottomIn {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 16px 0 20px;
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+/* Task step */
+
+.task > * + * {
+  margin-top: 16px;
+}
+
+.prompt {
+  margin: 0;
+  font-weight: 700;
+}
+
+.input {
+  background: var(--panel);
+  border: 2px solid var(--action);
+  box-shadow: var(--shadow-btn);
+  padding: 14px 20px 10px;
+}
+
+.input:focus-within {
+  outline: 3px solid var(--hint);
+  outline-offset: 3px;
+}
+
+.inputLabel {
+  display: block;
+  font-size: var(--text-small);
+  font-weight: 700;
+  color: var(--hint);
+}
+
+.field {
+  display: block;
+  width: 100%;
+  margin-top: 4px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--font-serif);
+  font-size: var(--text-lede);
+  line-height: 1.45;
+  min-height: 96px;
+  /* Grows with the story where supported, so nothing scrolls out of sight on a phone. */
+  field-sizing: content;
+}
+
+.field:focus {
+  outline: none;
+}
+
+.crit {
+  min-height: 120px;
+}
+
+.task .note {
+  margin-top: 10px;
+}
+
+.checkRow {
+  display: flex;
+}
+
+/* The status slot stays rendered so its live region announces the pass; empty, it adds no space. */
+.task > .statusSlot:empty {
+  margin-top: 0;
+}
+
+.ok {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  border: 2px solid var(--line);
+  background: var(--panel-2);
+  padding: 14px 18px;
+}
+
+.ok p {
+  margin: 0;
+}
+
+.xp {
+  flex: none;
+  font-variant-numeric: tabular-nums;
+  font-family: var(--font-pixel);
+  font-size: 16px;
+  background: var(--action);
+  color: var(--on-action);
+  padding: 10px 12px;
+  border: 2px solid var(--line);
+}
+
+.okSmall {
+  font-size: var(--text-small);
+  color: var(--ink-soft);
+}
+
+.coach {
+  border-top: 2px solid var(--line);
+  padding-top: 14px;
+}
+
+/* Locked level */
+
+.lockedPage {
+  padding: 44px 0 64px;
+}
+
+.locked {
+  max-width: 680px;
+  padding: 24px;
+}
+
+.lockedTitle {
+  font-size: 40px;
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+}
+
+.lockedText {
+  margin: 10px 0 0;
+  font-size: var(--text-lede);
+  color: var(--ink-soft);
+}
+
+/* Short viewports (phone in landscape): a sticky bar would cover too much. */
+@media (max-height: 520px) {
+  .bottom {
+    position: static;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .xp {
+    animation: pop var(--dur) var(--ease-out);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bar i {
+    transition: none;
+  }
+}
+
+@keyframes pop {
+  from {
+    transform: scale(0.6);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@media (max-width: 700px) {
+  .top {
+    gap: 14px;
+    padding-top: 12px;
+  }
+
+  .content {
+    padding-top: 12px;
+  }
+
+  .reading {
+    font-size: 19px;
+  }
+
+  .h2 {
+    font-size: 26px;
+  }
+
+  .lockedTitle {
+    font-size: 32px;
+  }
+
+  .bottomIn {
+    padding: 14px 0 16px;
+  }
+}
+
+/* B16: in forced-colours mode a background fill is dropped; keep it, in the system highlight. */
+@media (forced-colors: active) {
+  .bar i {
+    forced-color-adjust: none;
+    background: Highlight;
+  }
+}

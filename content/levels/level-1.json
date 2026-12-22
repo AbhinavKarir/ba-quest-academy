@@ -1,0 +1,80 @@
+{
+  "id": "the-card",
+  "n": 1,
+  "title": "The Card",
+  "skill": "Connextra template, role / means / ends, 3 Cs",
+  "scenario": "Checking an account balance",
+  "jobAnchor": "Junior postings: user stories",
+  "lesson": [
+    "You write a user story as one short sentence about something a person needs from a product. It has three parts: the role (who wants it), the means (what they want) and the ends (why they want it).",
+    "A common way to write it: “As a chequing account holder, I want to check my balance, so that I know how much I can spend today.” In this game, every story needs all three parts, including the “so that”.",
+    "A story is not a full specification. A well-known way to see it is the 3 Cs. The card is the short written story. The conversation is where the team and the customer talk through the details. The confirmation is the tests that show the story is done.",
+    "In the task, you will write a balance story for a customer. The coach checks that all three parts are there."
+  ],
+  "lessonSources": [
+    "lucassen2016refsq"
+  ],
+  "examples": {
+    "good": {
+      "story": "As a chequing account holder, I want to check my current balance, so that I know how much I can spend today.",
+      "why": "It names who wants it, what they want and why, so the team knows what to build and what it is for."
+    },
+    "bad": {
+      "story": "As a chequing account holder, I want to see my balance.",
+      "why": "It has a role and a means but no reason, so the team cannot tell what the customer is trying to achieve.",
+      "expectRule": "so-that"
+    }
+  },
+  "research": {
+    "text": "Ron Jeffries described the 3 Cs in 2001. The card is a short reminder of the requirement, the conversation between the customer and the team fills in the details, and the confirmation is the acceptance tests that show the story is done.",
+    "sourceId": "jeffries2001"
+  },
+  "tasks": [
+    {
+      "id": "write-balance-story",
+      "prompt": "Priya runs a small bakery. Before she pays a supplier, she wants to know how much is in her business account. Write her story with a role, a means and a reason.",
+      "kind": "story",
+      "starter": "As a business owner, I want to see my account balance."
+    }
+  ],
+  "quiz": [
+    {
+      "id": "find-the-ends",
+      "prompt": "In “As a student, I want to check my account balance, so that I can plan my week”, which part is the ends?",
+      "options": [
+        { "id": "a", "text": "a student" },
+        { "id": "b", "text": "check my account balance" },
+        { "id": "c", "text": "I can plan my week" }
+      ],
+      "answer": "c",
+      "explain": "The ends is the reason, the part after “so that”. The role is who wants it, and the means is what they want."
+    },
+    {
+      "id": "which-c",
+      "prompt": "Which of the 3 Cs is where the team and the customer work out the details?",
+      "options": [
+        { "id": "b", "text": "The conversation" },
+        { "id": "a", "text": "The card" },
+        { "id": "c", "text": "The confirmation" }
+      ],
+      "answer": "b",
+      "explain": "The card is only a short reminder. The details come out in the conversation, and the confirmation is the tests that show the story is done."
+    },
+    {
+      "id": "all-three-parts",
+      "prompt": "Which story has a role, a means and an ends?",
+      "options": [
+        { "id": "a", "text": "As a saver, I want to see my current balance on the home screen of the app." },
+        { "id": "b", "text": "As a saver, I want to see my balance, so that I can plan my spending." },
+        { "id": "c", "text": "I want to see my balance, so that I can plan my spending." }
+      ],
+      "answer": "b",
+      "explain": "Only this one says who (a saver), what (see my balance) and why (plan my spending). The others are missing the reason or the role."
+    }
+  ],
+  "badge": {
+    "id": "badge-the-card",
+    "name": "Card carrier",
+    "reason": "Your story named a role, a means and a reason."
+  }
+}

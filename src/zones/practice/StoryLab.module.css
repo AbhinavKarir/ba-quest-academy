@@ -1,0 +1,260 @@
+.lede {
+  margin: 6px 0 0;
+  font-size: var(--text-lede);
+  color: var(--ink-soft);
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  /* DOM order is form, coach, backlog (phone reading order); on desktop the backlog sits under the form. */
+  grid-template-areas:
+    'form coach'
+    'backlog coach';
+  grid-template-rows: auto 1fr;
+  column-gap: 48px;
+  row-gap: 0;
+  padding-top: 16px;
+  padding-bottom: 40px;
+}
+
+.formCol {
+  grid-area: form;
+  min-width: 0;
+}
+
+.label {
+  display: block;
+  font-weight: 700;
+  font-size: 16px;
+  margin: 16px 0 6px;
+}
+
+.inlineLabel {
+  font-weight: 700;
+  font-size: 16px;
+}
+
+.field {
+  display: block;
+  width: 100%;
+  background: var(--panel);
+  color: var(--ink);
+  border: 2px solid var(--line);
+  border-radius: 0;
+  padding: 14px 16px;
+  font-family: var(--font-serif);
+  font-size: var(--text-lede);
+  line-height: 1.45;
+  min-height: 96px;
+  resize: vertical;
+}
+
+.crit {
+  min-height: 150px;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: center;
+  margin-top: 20px;
+}
+
+.roleRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 16px;
+  align-items: center;
+  margin-top: 16px;
+}
+
+.textInput {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  color: var(--ink);
+  border: 2px solid var(--line);
+  border-radius: 0;
+  background: var(--panel);
+  min-height: 48px;
+  padding: 0 12px;
+  min-width: 0;
+  flex: 1 1 12ch;
+}
+
+.invest {
+  margin: 20px 0 0;
+  padding: 16px 18px 18px;
+  border: 2px solid var(--line);
+  background: var(--panel);
+  min-width: 0;
+}
+
+.legend {
+  padding: 0 8px;
+  font-weight: 800;
+  font-size: 16px;
+}
+
+.investList {
+  list-style: none;
+  margin: 12px 0 14px;
+  padding: 0;
+  display: grid;
+  gap: 4px;
+}
+
+.investItem {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  min-height: 44px;
+  padding: 6px 0;
+  font-size: 16px;
+  line-height: 1.4;
+  cursor: pointer;
+}
+
+.checkbox {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  margin: 2px 0 0;
+  accent-color: var(--action);
+}
+
+.hint {
+  color: var(--ink-soft);
+}
+
+.spacer {
+  flex: 1;
+}
+
+.select {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 16px;
+  color: var(--ink);
+  border: 2px solid var(--line);
+  border-radius: 0;
+  background: var(--panel);
+  min-height: 48px;
+  padding: 0 12px;
+}
+
+.note {
+  font-size: var(--text-small);
+  color: var(--ink-soft);
+  margin: 14px 0 0;
+}
+
+.added {
+  margin: 8px 0 0;
+  font-weight: 700;
+  font-size: var(--text-small);
+  color: var(--action);
+}
+
+.added:empty {
+  margin: 0;
+}
+
+/* Role messages sit right under the role row; no height while empty. */
+.roleStatus {
+  margin: 8px 0 0;
+  font-weight: 700;
+  font-size: var(--text-small);
+  color: var(--action);
+}
+
+.roleStatus:empty {
+  margin: 0;
+}
+
+.backlog {
+  grid-area: backlog;
+  min-width: 0;
+  margin-top: 20px;
+}
+
+.h2 {
+  font-size: 28px;
+}
+
+.empty {
+  margin: 8px 0 0;
+  color: var(--ink-soft);
+}
+
+.items {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+}
+
+.item {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+  border-top: 2px solid var(--line);
+  padding: 10px 0;
+  font-size: 16px;
+}
+
+.pill {
+  flex: none;
+  font-weight: 700;
+  font-size: var(--text-small);
+  color: var(--action);
+}
+
+.storyText {
+  font-family: var(--font-serif);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.coach {
+  grid-area: coach;
+  padding: 20px 22px;
+  align-self: start;
+  min-width: 0;
+}
+
+.coachHeading {
+  font-size: var(--text-small);
+  font-weight: 800;
+  color: var(--hint);
+  line-height: 1.3;
+  letter-spacing: 0;
+}
+
+.cards {
+  display: grid;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+@media (max-width: 700px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      'form'
+      'coach'
+      'backlog';
+    grid-template-rows: auto;
+    row-gap: 32px;
+  }
+
+  .backlog {
+    margin-top: 0;
+  }
+}
+
+.title {
+  font-size: 40px;
+  line-height: 1.1;
+  margin-top: 24px;
+}

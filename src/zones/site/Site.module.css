@@ -1,0 +1,150 @@
+/* Credibility pages: one readable column, tokens only, targets at least 44px. */
+
+.page {
+  width: 100%;
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 24px 0 48px;
+}
+
+.title {
+  font-family: var(--font-sans);
+  font-weight: 800;
+  font-size: 40px;
+  line-height: 1.1;
+  margin: 0;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 700px) {
+  .title {
+    font-size: 32px;
+  }
+}
+
+.lede {
+  margin: 10px 0 0;
+  font-size: var(--text-lede);
+  color: var(--ink-soft);
+}
+
+.section {
+  margin-top: 32px;
+}
+
+.h2 {
+  font-family: var(--font-sans);
+  font-weight: 800;
+  font-size: 28px;
+  line-height: 1.2;
+  margin: 32px 0 12px;
+  color: var(--ink);
+}
+
+.section .h2 {
+  margin-top: 0;
+}
+
+.p {
+  margin: 0 0 14px;
+  font-size: var(--text-body);
+  line-height: 1.55;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.list {
+  margin: 0;
+  padding-left: 22px;
+  display: grid;
+  gap: 8px;
+  font-size: var(--text-body);
+  line-height: 1.55;
+  color: var(--ink);
+}
+
+.linkList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 24px;
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--hint);
+  font-weight: 700;
+  font-size: var(--text-body);
+  overflow-wrap: anywhere;
+}
+
+/* About */
+.aboutRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  align-items: flex-start;
+  margin-top: 24px;
+}
+
+.photo {
+  width: 160px;
+  height: 160px;
+  object-fit: cover;
+  border: 2px solid var(--line);
+  box-shadow: var(--shadow-btn);
+}
+
+.aboutText {
+  flex: 1 1 280px;
+  min-width: 0;
+}
+
+/* References */
+.count {
+  margin: 20px 0 8px;
+  font-size: var(--text-small);
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+
+.refList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 12px;
+}
+
+.refItem {
+  padding: 12px 14px;
+  background: var(--panel);
+  border: 2px solid var(--line);
+  min-width: 0;
+}
+
+.tag {
+  display: inline-block;
+  margin-bottom: 6px;
+  padding: 2px 8px;
+  font-size: var(--text-small);
+  font-weight: 700;
+  color: var(--ink);
+  background: var(--panel-2);
+  border: 2px solid var(--line);
+}
+
+.refLink {
+  display: block;
+  min-height: 44px;
+  padding: 6px 0;
+  color: var(--hint);
+  font-size: var(--text-small);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}

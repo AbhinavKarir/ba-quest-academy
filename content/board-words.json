@@ -1,0 +1,56 @@
+{
+  "blocked": [
+    "asshole",
+    "bastard",
+    "bitch",
+    "bollocks",
+    "fuck",
+    "hitler",
+    "tranny",
+    "whore"
+  ],
+  "wholeOnly": [
+    "chink",
+    "cock",
+    "cum",
+    "cunt",
+    "dick",
+    "dildo",
+    "dyke",
+    "fag",
+    "faggot",
+    "kike",
+    "nigga",
+    "nigger",
+    "penis",
+    "porn",
+    "pussy",
+    "retard",
+    "shit",
+    "slut",
+    "twat",
+    "vagina",
+    "wank"
+  ],
+  "reserved": [
+    "abhinavkarir",
+    "administrator",
+    "anthropic",
+    "babok",
+    "cbap",
+    "ccba",
+    "ecba",
+    "mod",
+    "null",
+    "staff",
+    "support",
+    "system",
+    "undefined"
+  ],
+  "reservedPrefixes": [
+    "abhinav",
+    "admin",
+    "iiba",
+    "moderator"
+  ]
+}

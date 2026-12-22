@@ -1,0 +1,13 @@
+{
+  "name": "Abhinav Karir",
+  "linkedin": "https://www.linkedin.com/in/abhinav-karir",
+  "portfolio": "https://abhinavkarir.github.io",
+  "email": "abhinavkarir11@gmail.com",
+  "photo": "images/abhinav-karir.jpg",
+  "bio": [
+    "I’m an aspiring business analyst in the Greater Toronto Area, and I recently finished a Bachelor of Business Administration with a specialization in project management.",
+    "Writing clear user stories is one of the core skills of a business analyst, but I couldn’t find a place to study it and practise it with real feedback. So I built one: BA Quest Academy, where you learn by writing stories and a coach checks every one."
+  ],
+  "scope": "BA Quest Academy is a practice game, not a certification course.",
+  "lastUpdated": "2026-12-22"
+}

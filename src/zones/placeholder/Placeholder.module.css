@@ -1,0 +1,23 @@
+.page {
+  padding-top: 24px;
+  padding-bottom: 64px;
+}
+
+.title {
+  font-size: 40px;
+  line-height: 1.1;
+}
+
+.lede {
+  margin: 6px 0 0;
+  font-size: var(--text-lede);
+  color: var(--ink-soft);
+  max-width: 36em;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 28px;
+}

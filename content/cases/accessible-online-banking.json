@@ -1,0 +1,50 @@
+{
+  "id": "accessible-online-banking",
+  "title": "Accessible online banking",
+  "scenario": "Rearranging account tiles on a redesigned online banking dashboard",
+  "brief": [
+    "Northbank is a fictional bank redesigning its online banking dashboard so customers can put the accounts they use most at the top. The bank has set itself a goal of meeting WCAG 2.2 Level AA, a set of web accessibility guidelines, and the redesign must launch with a spring campaign.",
+    "Banks are federally regulated, so the Accessible Canada Act applies to them. In Ontario, the AODA requires covered organizations’ public websites to meet WCAG 2.0 Level AA, with some exceptions. WCAG 2.2, a W3C Recommendation since October 2023, adds newer success criteria, including Dragging Movements, Target Size (Minimum) and Focus Not Obscured (Minimum).",
+    "In testing, tiles moved only by dragging, the move icons were small, and a campaign banner pinned to the bottom of the screen could cover the control with keyboard focus."
+  ],
+  "stakeholders": [
+    {
+      "name": "Priya",
+      "role": "Customer",
+      "quote": "My hands shake, so dragging is hard and tiny icons are worse. On bad days I use the keyboard. I just want my savings account at the top."
+    },
+    {
+      "name": "Grace",
+      "role": "Accessibility lead",
+      "quote": "We set our goal at WCAG 2.2 Level AA. Dragging can’t be the only way to move a tile, small icons are hard to hit, and the banner must not hide keyboard focus."
+    },
+    {
+      "name": "Marc",
+      "role": "Product owner",
+      "quote": "The dashboard launches with the spring campaign, and the date won’t move. Drag to reorder tested well, and marketing needs the campaign banner pinned to the bottom of the screen."
+    }
+  ],
+  "task": {
+    "prompt": "Write 3 user stories with acceptance criteria for the new dashboard. Balance Priya’s needs, Grace’s accessibility goal and Marc’s launch plans.",
+    "kind": "story+criteria",
+    "count": 3
+  },
+  "model": [
+    {
+      "story": "As a customer with a hand tremor, I want to reorder my account tiles without dragging them, so that I can put my savings account first.",
+      "criteria": "Given my savings account tile is second on my dashboard, When I select Move up on that tile, Then it becomes the first tile.\n\nGiven I am using only a keyboard, When I press Enter on a tile’s Move down control, Then the tile moves down one place.\n\nGiven I have dragged a tile above another tile with a mouse, When I next sign in, Then the tile is still in its new place.",
+      "why": "Gives Priya a way to move tiles without dragging, as Grace asks: WCAG 2.2 criterion 2.5.7 says anything done by dragging must also be possible with a single pointer without dragging, such as a tap or click, with some exceptions. Drag to reorder stays for customers who liked it, as Marc wants."
+    },
+    {
+      "story": "As a customer with a hand tremor, I want to tap each control on my dashboard without hitting the one beside it, so that I do not move the wrong tile or open the wrong account by mistake.",
+      "criteria": "Given my dashboard is open on a phone, When a tester measures each tile’s Move up and Move down controls, Then every control is at least 24 by 24 CSS pixels.\n\nGiven my dashboard is open on a phone, When a tester measures the link that opens each account, Then every link is at least 24 by 24 CSS pixels.",
+      "why": "Turns Priya’s worry about tiny icons into a size a tester can measure. WCAG 2.2 criterion 2.5.8 sets 24 by 24 CSS pixels as the minimum target size, with some exceptions."
+    },
+    {
+      "story": "As a customer who uses a keyboard, I want to see which control has focus while the campaign banner is showing, so that I know where I am on the page.",
+      "criteria": "Given the campaign banner is pinned to the bottom of the screen, When I press Tab to move through every control on my dashboard, Then each focused control is fully visible above the banner.\n\nGiven the campaign banner is showing, When I press Enter on the banner’s close control, Then the banner stays hidden for the rest of my session.",
+      "why": "Keeps Marc’s pinned banner and adds a close control, a trade-off to agree with him, while meeting Grace’s concern. WCAG 2.2 criterion 2.4.11 says a focused control must not be entirely hidden by content the site adds; these criteria go further and ask for it to be fully visible."
+    }
+  ],
+  "sources": ["canada-aca", "w3c2023wcag22", "ontario-aoda"]
+}

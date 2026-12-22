@@ -1,0 +1,92 @@
+{
+  "questions": [
+    {
+      "id": "good-story",
+      "question": "What makes a good user story?",
+      "answer": [
+        "A good story is one short sentence that says who needs something, what they need and why. For example: As a small business owner, I want to see this week’s deposits in one list, so that I can match them to my invoices.",
+        "I pay the most attention to the “so that”, because it tells the team what the feature is for. I also check that the story holds one feature, describes the problem rather than a screen, and has no vague words. The details then go into acceptance criteria."
+      ],
+      "sourceId": "lucassen2016"
+    },
+    {
+      "id": "invest",
+      "question": "What is INVEST, and how would you use it?",
+      "answer": [
+        "INVEST is a checklist Bill Wake suggested for checking whether a story is a good one. It stands for Independent, Negotiable, Valuable, Estimable, Small and Testable.",
+        "I would use it as a set of questions before a story is built. Can it be built on its own? Is there room to agree on the details? Does a customer get something from it? Can the team size it? Is it small enough? Can a tester show it is done? If the team cannot size it because something is unknown, I would suggest a short, time-boxed spike first."
+      ],
+      "sourceId": "wake2003"
+    },
+    {
+      "id": "acceptance-criteria",
+      "question": "How do you write acceptance criteria?",
+      "answer": [
+        "Acceptance criteria say what must be true before the team can call a story done, so I write each one for a tester who has to say pass or fail.",
+        "I often use Given/When/Then. Given is the starting situation, When is the event, and Then is the one result I expect. For a card alert, one criterion could be: Given my card is active, When a purchase is flagged as unusual, Then I get an alert. I keep one result in each criterion and swap vague words for something I can check."
+      ],
+      "sourceId": "north2006"
+    },
+    {
+      "id": "split-story",
+      "question": "How would you split a story that is too big?",
+      "answer": [
+        "I would look for thin vertical slices. Each slice cuts through every layer, from the screen to the stored data, so a customer can use it from start to finish.",
+        "For a mortgage pre-approval epic, I might start with salaried buyers on the simplest path, and leave self-employed buyers or a co-applicant for later slices. I would avoid horizontal splits like “build the database” and then “build the screens”, because nobody can use the first piece on its own. Each slice still needs a role, a means and a reason."
+      ],
+      "sourceId": "wake2003"
+    },
+    {
+      "id": "vague-requirement",
+      "question": "What would you do with a vague requirement from a stakeholder?",
+      "answer": [
+        "I would treat it as the start of a conversation, not a finished requirement. I would ask who needs it, what they are trying to get done and why it matters, then write that back as a story and check it with them.",
+        "If someone asked for a faster transfer page, I would ask what faster means to them and turn the answer into a criterion a tester could check. If there is a real unknown, I would suggest a short spike instead of guessing."
+      ],
+      "sourceId": "jeffries2001"
+    },
+    {
+      "id": "traceability",
+      "question": "What is traceability, and why does it matter?",
+      "answer": [
+        "Traceability means linking each story to the need, goal or rule behind it, and to the tests that confirm it.",
+        "It helps me answer two questions: why does this story exist, and is every need covered by at least one story? In a regulated area like banking, I would expect that link to matter even more, because the team may need to show how each rule was handled. On a sample open banking case, I would note which stakeholder or part of the brief each of my stories answers."
+      ]
+    },
+    {
+      "id": "prioritise",
+      "question": "How would you prioritise a backlog when there is not enough time for everything?",
+      "answer": [
+        "I would start from the goal and the time the team has. MoSCoW is one method I know: Must have, Should have, Could have and Won’t have this time.",
+        "I would check that the Musts fit in the time available. If they do not, the plan cannot work, and I would raise it with the product owner early rather than hope. I would also leave some room for Shoulds and Coulds, so there is slack if estimates turn out wrong. I would also write down why each item is a Must, so the order is easy to explain and easy to challenge."
+      ],
+      "sourceId": "agilebusiness-moscow"
+    },
+    {
+      "id": "done-vs-criteria",
+      "question": "What is the difference between acceptance criteria and the definition of done?",
+      "answer": [
+        "Acceptance criteria belong to one story. They describe what that story must do, such as showing the store and the amount in a fraud alert.",
+        "The definition of done is the team’s shared quality bar. In Scrum, work that does not meet it cannot be released or shown as done. So I would see a story as finished only when it meets both its own criteria and the definition of done."
+      ],
+      "sourceId": "scrumguide2020"
+    },
+    {
+      "id": "non-functional",
+      "question": "How would you write a story for accessibility or another non-functional requirement?",
+      "answer": [
+        "I would still write it so a tester can check it. A non-functional requirement says how well the product must work, such as how accessible or secure it is.",
+        "I would name one specific need, for example: As a customer who uses only a keyboard, I want to reach every step of a bill payment without a mouse, so that I can pay my bills on my own. Then I would add criteria a tester can run with only a keyboard. For accessibility, I would ask which standard the organization follows, such as WCAG, rather than guess."
+      ],
+      "sourceId": "w3c2023wcag22"
+    },
+    {
+      "id": "how-practised",
+      "question": "You have not worked as a BA yet, so how have you practised writing user stories?",
+      "answer": [
+        "I have practised on my own. I worked through short lessons and exercises, writing stories and Given/When/Then criteria, and fixing them when a rule-based coach flagged a problem. I also turned stakeholder quotes from sample case studies into stories.",
+        "The coach only checks structure, not business value, so I learned to ask myself whether each reason was a real benefit. I would be glad to walk you through one of my stories and how I improved it."
+      ]
+    }
+  ]
+}

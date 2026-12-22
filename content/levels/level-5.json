@@ -1,0 +1,121 @@
+{
+  "id": "confirmation",
+  "n": 5,
+  "title": "Confirmation",
+  "skill": "Acceptance criteria, then Given/When/Then",
+  "scenario": "Fraud alert on a card transaction",
+  "jobAnchor": "Postings: acceptance criteria",
+  "lesson": [
+    "Acceptance criteria are the confirmation from the 3 Cs. They list what must be true before the team can call a story done. A plain checklist works, such as “The customer gets an alert for a flagged purchase” and “The alert shows the store and the amount”.",
+    "Good criteria are specific enough to test. Each one checks one result, and none relies on a vague word like “quickly”. A tester should be able to read a criterion and say pass or fail.",
+    "Given/When/Then is one common way to write them. Given is the starting situation, When is the event, and Then is the one result you expect: “Given my card is active, When a purchase is flagged as unusual, Then I get an alert.” A clear checklist is fine too, but the coach reads Given/When/Then, and its criteria messages are hints.",
+    "In the three tasks, you will write stories and criteria for a card fraud alert. Practise Given/When/Then here: start each criterion on a new line with Given."
+  ],
+  "lessonSources": [
+    "jeffries2001"
+  ],
+  "examples": {
+    "good": {
+      "story": "As a small business owner, I want to get an alert when an employee’s company card is used outside Canada, so that I can check the purchase with them before I pay the bill.",
+      "criteria": "Given an employee’s company card is active, When it is used for a purchase outside Canada, Then I receive an alert within 5 minutes.\nGiven I have received an alert for an employee’s card, When I open it, Then I see the employee’s name, the store and the amount.",
+      "why": "The story is clear, and each criterion has one starting situation, one event and one result a tester can check."
+    },
+    "bad": {
+      "story": "As a credit card holder, I want to know about unusual purchases on my card, so that I can report fraud before more purchases go through.",
+      "criteria": "Given a purchase on my card looks unusual\nWhen the bank flags it\nThen I get a text alert\nAnd my card is locked\nAnd the purchase is declined",
+      "why": "The story is fine, but one criterion checks three results. If the text arrives but the card is not locked, it is hard to say whether the test passed. Give each result its own criterion.",
+      "expectRule": "ac-one-outcome"
+    }
+  },
+  "research": {
+    "text": "In a small classroom study, researchers scored students’ user stories against INVEST. Testable, which acceptance criteria show, was the weakest of the six qualities.",
+    "sourceId": "brockenbrough2025"
+  },
+  "tasks": [
+    {
+      "id": "alert-sent",
+      "prompt": "Mei is on vacation and uses her credit card abroad. Write her story about getting an alert when a purchase looks unusual, with a reason. Then add at least one Given/When/Then criterion a tester could check.",
+      "kind": "story+criteria",
+      "starter": "As a credit card holder, I want an alert when a purchase looks unusual."
+    },
+    {
+      "id": "confirm-it-was-me",
+      "prompt": "Mei gets an alert for a purchase she did make. Write a story about telling the bank the purchase was hers, with a reason. Then add criteria for what should happen next.",
+      "kind": "story+criteria",
+      "starter": "As a credit card holder, I want to confirm that a flagged purchase was mine."
+    },
+    {
+      "id": "report-fraud",
+      "prompt": "A week later, Mei gets an alert for a purchase she did not make. Write a story about reporting it as fraud, with a reason. Then add criteria, keeping one result in each criterion.",
+      "kind": "story+criteria",
+      "starter": "As a credit card holder, I want to report a flagged purchase as fraud."
+    }
+  ],
+  "quiz": [
+    {
+      "id": "what-criteria-are",
+      "prompt": "Which statement about acceptance criteria is true?",
+      "options": [
+        {
+          "id": "a",
+          "text": "They must always be written as Given/When/Then."
+        },
+        {
+          "id": "b",
+          "text": "They say what must be true for the story to be done."
+        },
+        {
+          "id": "c",
+          "text": "They describe how developers will build the feature."
+        }
+      ],
+      "answer": "b",
+      "explain": "Acceptance criteria describe what must be true, not how to build it. Given/When/Then is one common way to write them, and a clear checklist also works."
+    },
+    {
+      "id": "testable-criterion",
+      "prompt": "Which result can a tester check with a clear pass or fail?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Then the alert arrives quickly"
+        },
+        {
+          "id": "c",
+          "text": "Then the alert works the way people expect"
+        },
+        {
+          "id": "b",
+          "text": "Then the alert arrives within 1 minute"
+        }
+      ],
+      "answer": "b",
+      "explain": "“Within 1 minute” can be measured. “Quickly” and “the way people expect” mean different things to different readers, so two testers could disagree."
+    },
+    {
+      "id": "conflicting-stories",
+      "prompt": "One fraud story says the card is locked as soon as an alert is sent. Another says the customer can keep using the card until they reply. What is the problem?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The two stories conflict, so the team must agree on one rule."
+        },
+        {
+          "id": "b",
+          "text": "Both stories are too big, so each one needs to be split in two."
+        },
+        {
+          "id": "c",
+          "text": "Neither story has a reason, so the team cannot test either one."
+        }
+      ],
+      "answer": "a",
+      "explain": "Stories in one backlog should not contradict each other. Both cannot be true here, so the team and the customer need to choose the behaviour they want and change one story."
+    }
+  ],
+  "badge": {
+    "id": "badge-confirmation",
+    "name": "Confirmed",
+    "reason": "You wrote stories with criteria a tester could check."
+  }
+}

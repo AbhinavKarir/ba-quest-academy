@@ -1,0 +1,83 @@
+{
+  "id": "clean-stories",
+  "n": 3,
+  "title": "Clean Stories",
+  "skill": "Atomic, minimal, problem-oriented, unambiguous",
+  "scenario": "Sending money to another person",
+  "jobAnchor": "Jira story quality",
+  "lesson": [
+    "A clean story is easy to read, build and test. Four quality checks help you get there.",
+    "Atomic means one feature per story. When “and” or “or” joins two features, split them into two stories. Minimal means the story holds only the role, means and ends. Notes, examples in brackets and links to mockups belong somewhere else.",
+    "Problem-oriented means you describe the need, not the solution. Words like button, dropdown or database decide the design too early. Unambiguous means every reader understands it the same way, so swap vague words like “quickly” or “easy” for something you can check.",
+    "The coach spots these with simple word checks, so it can be wrong. Treat its hints as questions. In the task, you will clean up a cluttered draft about sending money to a friend."
+  ],
+  "examples": {
+    "good": {
+      "story": "As a customer, I want to send money to someone using their email address, so that I can pay a friend back without using cash.",
+      "why": "It holds one feature, describes the need rather than a screen, and uses no vague words."
+    },
+    "bad": {
+      "story": "As a customer, I want to send money and add a note to the payment, so that my friend knows what it is for.",
+      "why": "The word “and” joins two features, sending money and adding a note, so each one should get its own story.",
+      "expectRule": "atomic"
+    }
+  },
+  "research": {
+    "text": "Researchers proposed a set of quality criteria for user stories, including atomic, minimal, problem-oriented and unambiguous. They also built a tool, AQUSA, that flags some of these defects automatically. Its automatic checks sometimes flag stories that are fine, which is why many coach messages here are hints.",
+    "sourceId": "lucassen2016"
+  },
+  "tasks": [
+    {
+      "id": "clean-payment-story",
+      "prompt": "Sam wants to pay a friend back for concert tickets. The draft below describes screen steps, points to a mockup and uses a vague word. Rewrite it as one clean story about what Sam needs.",
+      "kind": "story",
+      "starter": "As a customer, I want to click the Send button and pick a contact from the dropdown (see mockup), so that I can pay people quickly.",
+      "mustClear": [
+        "atomic",
+        "minimal",
+        "problem-oriented",
+        "unambiguous"
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "id": "two-features",
+      "prompt": "“As a customer, I want to send money and schedule future payments, so that I stay on top of my bills.” What is the main problem?",
+      "options": [
+        { "id": "a", "text": "It holds two features, so it should be two stories." },
+        { "id": "b", "text": "It is missing the role of the person who wants the feature." },
+        { "id": "c", "text": "Its reason is too long to fit on a single card." }
+      ],
+      "answer": "a",
+      "explain": "The “and” joins two separate features. Splitting them lets the team build, test and deliver each one on its own."
+    },
+    {
+      "id": "problem-oriented",
+      "prompt": "Which means is problem-oriented?",
+      "options": [
+        { "id": "a", "text": "to click a green Send button at the bottom of the screen" },
+        { "id": "b", "text": "to send money to someone using only their email address" },
+        { "id": "c", "text": "to save the payee’s email address in the payments database" }
+      ],
+      "answer": "b",
+      "explain": "A problem-oriented story describes the need, not the screen or the technology. Leave buttons and databases for the team to decide."
+    },
+    {
+      "id": "vague-word",
+      "prompt": "Why does the coach flag the word “quickly” in a story?",
+      "options": [
+        { "id": "a", "text": "It makes the whole story too long to fit on a single card." },
+        { "id": "c", "text": "Story rules do not allow any adverbs in the means." },
+        { "id": "b", "text": "Readers can take it differently, and it is hard to test." }
+      ],
+      "answer": "b",
+      "explain": "Vague words mean different things to different readers. Replace them with something you can check, such as a clear outcome."
+    }
+  ],
+  "badge": {
+    "id": "badge-clean-stories",
+    "name": "Clean sweep",
+    "reason": "You turned a cluttered draft into one clean story."
+  }
+}

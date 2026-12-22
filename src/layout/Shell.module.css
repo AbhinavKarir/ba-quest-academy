@@ -1,0 +1,348 @@
+.shell {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* off screen until it has keyboard focus, then above the header's top-left corner. */
+.skip {
+  position: absolute;
+  top: 8px;
+  left: 16px;
+  z-index: 30;
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 20px;
+  font-weight: 700;
+  font-size: 16px;
+  color: var(--ink);
+  background: var(--panel);
+  border: 2px solid var(--line);
+  box-shadow: var(--shadow-btn);
+  transform: translateY(-200%);
+}
+
+.skip:focus {
+  transform: none;
+}
+
+.header {
+  background: var(--ground);
+}
+
+.bar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0 28px;
+  min-height: 76px;
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 0 40px;
+}
+
+/* The nav rule spans the content column, not the full viewport. */
+.bar::after {
+  content: '';
+  position: absolute;
+  left: 40px;
+  right: 40px;
+  bottom: 0;
+  height: 2px;
+  background: var(--line);
+}
+
+.mark {
+  font-family: var(--font-pixel);
+  font-weight: 700;
+  font-size: 20px;
+  color: var(--ink);
+  text-decoration: none;
+  margin-right: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+  min-height: 44px;
+}
+
+.mark b {
+  color: var(--action);
+}
+
+/* Silkscreen collapses word spaces, so the gaps are explicit (.mark gap). */
+.word {
+  display: inline-block;
+}
+
+.list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0 28px;
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--ink-soft);
+  text-decoration: none;
+  font-size: 16px;
+  white-space: nowrap;
+}
+
+.link[aria-current='page'] {
+  color: var(--action);
+  font-weight: 700;
+}
+
+/* B6: hover underlines a nav link (shape, not colour alone); the footer links' underline thickens. */
+@media (hover: hover) {
+  .link:hover {
+    color: var(--ink);
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 6px;
+  }
+
+  .link[aria-current='page']:hover {
+    color: var(--action);
+  }
+
+  .mark:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 6px;
+  }
+
+  .footerLink:hover {
+    text-decoration-thickness: 3px;
+  }
+
+  .menuButton:hover {
+    transform: translate(-1px, -1px);
+    box-shadow: var(--shadow-btn-hover);
+  }
+}
+
+/* The press, after the hover rule so it wins: the Menu button pushes in like every button. */
+.menuButton:active {
+  transform: translate(3px, 3px);
+  box-shadow: 2px 2px 0 var(--shadow);
+}
+
+.cta {
+  display: inline-flex;
+  white-space: nowrap;
+}
+
+/* Six links, Sound and the CTA share one row from 1140px: tighter gaps and a smaller
+   wordmark at every desktop width, because the bar content tops out at 1080px. */
+@media (min-width: 1140px) {
+  .bar {
+    column-gap: 14px;
+  }
+
+  .mark {
+    font-size: 17px;
+  }
+
+  .list {
+    column-gap: 14px;
+  }
+}
+
+@media (min-width: 1140px) and (max-width: 1160px) {
+  .bar {
+    padding: 0 24px;
+  }
+
+  .bar::after {
+    left: 24px;
+    right: 24px;
+  }
+}
+
+.menuButton {
+  display: none;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 16px;
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 16px;
+  color: var(--ink);
+  background: var(--panel);
+  border: 2px solid var(--line);
+  box-shadow: var(--shadow-btn);
+  cursor: pointer;
+}
+
+.main:focus {
+  outline: none;
+}
+
+.main {
+  flex: 1;
+  width: 100%;
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 0 40px;
+}
+
+.footer {
+  width: calc(100% - 80px);
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 24px 0 40px;
+  border-top: 2px solid var(--line);
+  font-size: var(--text-small);
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+
+.footer p {
+  margin: 0 0 8px;
+}
+
+/* A wrapping row of links; the separators are drawn by CSS, not text. */
+.footerLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 20px;
+  margin: 0 0 8px;
+  padding: 0;
+  list-style: none;
+}
+
+.footerLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--ink);
+  font-weight: 700;
+  text-underline-offset: 3px;
+}
+
+/* Appearance (System, Light, Dark): the legend and the three choices on one wrapping row. */
+.appearance {
+  margin: 0 0 12px;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.appearanceLegend {
+  float: left;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-right: 20px;
+  padding: 0;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.appearanceOptions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 20px;
+}
+
+.appearanceOption {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.appearanceRadio {
+  width: 24px;
+  height: 24px;
+  margin: 0;
+  flex: none;
+  accent-color: var(--action);
+}
+
+/* Below 1140px the six links, Sound and the CTA no longer fit one row: they move into the Menu. */
+@media (max-width: 1139px) {
+  .menuButton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .list {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 8px 20px 16px;
+    background: var(--ground);
+    border-bottom: 2px solid var(--line);
+    /* Above page content (and the Hero figure) while open. */
+    z-index: 20;
+  }
+
+  .list[data-open='true'] {
+    display: flex;
+  }
+
+  .cta {
+    display: flex;
+    flex-direction: column;
+    margin-top: 8px;
+  }
+}
+
+@media (max-width: 700px) {
+  .bar::after {
+    left: 20px;
+    right: 20px;
+  }
+
+  .bar {
+    min-height: 64px;
+    gap: 0 10px;
+    padding: 0 20px;
+  }
+
+  .mark {
+    font-size: 16px;
+  }
+
+  .main {
+    padding: 0 20px;
+  }
+
+  .footer {
+    width: calc(100% - 40px);
+    padding: 20px 0 32px;
+  }
+}
+
+/* Phone width: the legend takes its own line, so the three choices stay together on the next. */
+@media (max-width: 480px) {
+  .appearanceLegend {
+    float: none;
+    min-height: 0;
+    margin: 0 0 2px;
+  }
+}
+
+/* Narrowest phones: keep wordmark + Sound + Menu on one row. */
+@media (max-width: 400px) {
+  .mark {
+    font-size: 15px;
+  }
+}

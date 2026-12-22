@@ -1,0 +1,136 @@
+{
+  "items": [
+    {
+      "id": "first-account",
+      "kind": "split",
+      "title": "A first chequing account",
+      "epic": "As a student, I want to open my first chequing account online, so that I can get paid by my part-time employer without visiting a branch.",
+      "cards": [
+        {
+          "id": "form",
+          "text": "Online form for name, address and date of birth"
+        },
+        {
+          "id": "card-address",
+          "text": "Screen to confirm where to mail the student’s tap-to-pay card"
+        },
+        {
+          "id": "deposit-form",
+          "text": "Prepare a form with the account’s transit and account numbers for an employer’s payroll"
+        },
+        {
+          "id": "id-check",
+          "text": "Check the uploaded passport or driver’s licence, then approve or decline the application"
+        },
+        {
+          "id": "card-order",
+          "text": "Log the request and pass it to the company that prints and mails the cards"
+        },
+        {
+          "id": "deposit-page",
+          "text": "Page where the student downloads the form for an employer"
+        },
+        {
+          "id": "account",
+          "text": "Create the account and show the student its number"
+        }
+      ],
+      "slices": [
+        {
+          "id": "open",
+          "label": "Slice 1: Open an account with one photo ID"
+        },
+        {
+          "id": "deposit",
+          "label": "Slice 2: Get set up for direct deposit"
+        },
+        {
+          "id": "card",
+          "label": "Slice 3: Order a debit card"
+        }
+      ],
+      "answer": {
+        "open": [
+          "form",
+          "id-check",
+          "account"
+        ],
+        "deposit": [
+          "deposit-form",
+          "deposit-page"
+        ],
+        "card": [
+          "card-address",
+          "card-order"
+        ]
+      },
+      "explain": "Each slice gives the student something they can use from start to finish: an open account, then a way to get paid into it, then a card. Grouping by layer instead, with all the screens in one slice and all the checks and records in another, is a horizontal split: nothing works for the student until every layer is done."
+    },
+    {
+      "id": "payroll-deposits",
+      "kind": "split",
+      "title": "Payroll by direct deposit",
+      "epic": "As a small business owner, I want to pay my employees by direct deposit from my business account, so that I can stop printing paycheques.",
+      "cards": [
+        {
+          "id": "pick-schedule",
+          "text": "Choose how often pay goes out, such as every two weeks"
+        },
+        {
+          "id": "add-employee",
+          "text": "Form to add a worker’s name and bank details"
+        },
+        {
+          "id": "check-file",
+          "text": "Check the file for missing or repeated names, then send every deposit in it"
+        },
+        {
+          "id": "single-deposit",
+          "text": "Send a single deposit to that worker and record it"
+        },
+        {
+          "id": "run-schedule",
+          "text": "On each pay date, send that period’s deposits automatically and tell the owner"
+        },
+        {
+          "id": "upload-file",
+          "text": "Upload a spreadsheet listing every employee and their pay"
+        },
+        {
+          "id": "confirm-sent",
+          "text": "Show the owner that this worker’s deposit went through"
+        }
+      ],
+      "slices": [
+        {
+          "id": "one",
+          "label": "Slice 1: Pay one employee once"
+        },
+        {
+          "id": "team",
+          "label": "Slice 2: Pay the whole team in one batch"
+        },
+        {
+          "id": "repeat",
+          "label": "Slice 3: Repeat payroll on a schedule"
+        }
+      ],
+      "answer": {
+        "one": [
+          "add-employee",
+          "single-deposit",
+          "confirm-sent"
+        ],
+        "team": [
+          "upload-file",
+          "check-file"
+        ],
+        "repeat": [
+          "pick-schedule",
+          "run-schedule"
+        ]
+      },
+      "explain": "Slice 1 already lets an owner with one employee stop printing a paycheque, and each later slice adds another path that works from start to finish. Putting every form in one slice and all the payment processing in another would be a horizontal split: the owner could fill in forms that pay nobody until every layer is finished."
+    }
+  ]
+}

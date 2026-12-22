@@ -1,0 +1,106 @@
+.dialog {
+  width: min(520px, 92vw);
+  max-height: 92vh;
+  overflow: auto;
+  /* On touch, scrolling inside the dialog does not move the page behind it. */
+  overscroll-behavior: contain;
+  margin: auto;
+  padding: 32px;
+  text-align: left;
+  color: var(--ink);
+  background: var(--panel);
+  border: 2px solid var(--line);
+  box-shadow: var(--shadow-panel);
+}
+
+.dialog::backdrop {
+  background: var(--scrim);
+}
+
+.heading {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-weight: 800;
+  font-size: 32px;
+  line-height: 1.15;
+}
+
+.heading:focus {
+  outline: none;
+}
+
+/* B15: the same ring as every other focused heading, when the browser shows focus. */
+.heading:focus-visible {
+  outline: 3px solid var(--hint);
+  outline-offset: 4px;
+}
+
+.body {
+  margin: 6px 0 0;
+  color: var(--ink-soft);
+}
+
+.tiles {
+  display: flex;
+  /* Seven 40px tiles need 304px: at 320 and 360 wide the row wraps instead of scrolling (WCAG 1.4.10). */
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 18px 0;
+}
+
+.tiles > span {
+  display: inline-flex;
+}
+
+.pop {
+  animation: pop var(--dur) var(--ease-out) both;
+}
+
+@keyframes pop {
+  from {
+    transform: scale(0.6);
+    opacity: 0;
+  }
+}
+
+.badge {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  border: 2px solid var(--line);
+  background: var(--panel-2);
+  padding: 12px 14px;
+  margin: 6px 0 22px;
+}
+
+.badge p {
+  margin: 0;
+  font-size: var(--text-small);
+  color: var(--ink-soft);
+}
+
+.check {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border: 2px solid var(--line);
+  background: var(--action);
+  color: var(--on-action);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+@media (max-width: 700px) {
+  .dialog {
+    padding: 22px;
+  }
+  .tiles {
+    gap: 4px;
+  }
+}

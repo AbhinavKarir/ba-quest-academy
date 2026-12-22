@@ -1,0 +1,15 @@
+export type BoardKind = 'task' | 'quiz' | 'expert' | 'challenge' | 'case';
+export declare const BOARD_POINTS: Readonly<Record<BoardKind, number>>;
+export declare const BOARD_KINDS: readonly BoardKind[];
+export declare function taskItemId(levelId: string, taskId: string): string;
+export declare function itemKey(kind: string, id: string): string;
+export declare const NICKNAME_PATTERN: RegExp;
+export declare const CLASS_PATTERN: RegExp;
+export declare function normaliseNickname(s: string): string;
+export declare function hasBlockedWord(key: string): boolean;
+export declare function strictKey(key: string): string;
+export declare function isReservedKey(key: string): boolean;
+export declare function isBlockedKey(key: string): boolean;
+export declare function checkNickname(s: unknown): 'ok' | 'nickname-format' | 'nickname-blocked';
+export declare function normaliseClass(s: unknown): string | null;
+export declare function checkClass(s: unknown): 'ok' | 'class-format' | 'class-blocked';

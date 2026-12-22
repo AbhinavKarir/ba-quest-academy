@@ -1,0 +1,96 @@
+{
+  "items": [
+    {
+      "id": "accessible-bills",
+      "kind": "prioritise",
+      "title": "Bill payment for everyone",
+      "brief": "Your team has 13 points this sprint to improve bill payment in a fictional bank’s online banking. The bank has committed to meeting the WCAG accessibility guidelines, and a review found that customers cannot finish a payment with a keyboard alone and that screen readers do not announce the names of the form’s fields. Marketing would love bill scanning in time for a spring campaign. Sort the backlog with MoSCoW: Must have, Should have, Could have and Won’t have this time, where the Musts are what the sprint cannot go without. Your Musts have to fit in 13 points.",
+      "capacity": 13,
+      "items": [
+        {
+          "id": "keyboard",
+          "text": "Customers can finish every step of a bill payment with a keyboard alone",
+          "points": 5,
+          "mustReason": "The review found that keyboard-only customers cannot finish a payment, and keyboard access is part of the WCAG guidelines the bank has committed to meet."
+        },
+        {
+          "id": "scan",
+          "text": "Pay a bill by scanning it with the phone camera",
+          "points": 8
+        },
+        {
+          "id": "labels",
+          "text": "Screen readers announce the name of every field on the payment form",
+          "points": 3,
+          "mustReason": "Without announced field names, screen reader users cannot tell what to enter. The review found this gap, and fixing it is part of meeting WCAG."
+        },
+        {
+          "id": "reminder",
+          "text": "Remind customers before a saved bill is due",
+          "points": 3
+        },
+        {
+          "id": "nickname",
+          "text": "Let customers give a payee a nickname",
+          "points": 2
+        },
+        {
+          "id": "export",
+          "text": "Export bill payment history to a spreadsheet",
+          "points": 3
+        }
+      ],
+      "requiredMust": [
+        "keyboard",
+        "labels"
+      ],
+      "explain": "Keyboard access and announced field names are Musts: the review found both gaps, and both are part of the guidelines the bank committed to. Together they use 8 of the 13 points. Bill scanning is exciting, but at 8 points it would break the sprint as a Must, so it is a Could or a Won’t have this time, while a reminder or payee nicknames can use the 5 points left."
+    },
+    {
+      "id": "consent-release",
+      "kind": "prioritise",
+      "title": "A connected apps page",
+      "brief": "Your team has 10 points this sprint for the first release of a connected apps page, where customers manage the budgeting and other apps that can read their bank data. The bank’s compliance team wants this release to let customers withdraw an app’s access at any time, without a charge. An executive has asked for a way to connect new apps from inside online banking. Sort the backlog with MoSCoW: Must have, Should have, Could have and Won’t have this time, where the Musts are what the release cannot go without. Your Musts have to fit in 10 points.",
+      "capacity": 10,
+      "items": [
+        {
+          "id": "connect",
+          "text": "Connect new apps from inside online banking",
+          "points": 8
+        },
+        {
+          "id": "list",
+          "text": "Show every app connected to the customer’s accounts",
+          "points": 3,
+          "mustReason": "Customers cannot withdraw access from an app they cannot find, so the list is part of the withdrawal journey the compliance team asked for."
+        },
+        {
+          "id": "last-used",
+          "text": "Show the date each app last read the customer’s data",
+          "points": 2
+        },
+        {
+          "id": "withdraw",
+          "text": "Let customers withdraw an app’s access, with no charge",
+          "points": 3,
+          "mustReason": "The compliance team wants this release to let customers withdraw an app’s access at any time, without a charge."
+        },
+        {
+          "id": "new-app-email",
+          "text": "Email the customer when a new app is connected",
+          "points": 2
+        },
+        {
+          "id": "search",
+          "text": "Search connected apps by name",
+          "points": 1
+        }
+      ],
+      "requiredMust": [
+        "list",
+        "withdraw"
+      ],
+      "explain": "Seeing connected apps and withdrawing access are Musts: the compliance team asked for withdrawal, and customers need the list to do it. Together they use 6 of the 10 points. Connecting new apps needs 8 points, so marking it Must would break the release even though an executive asked for it; the last-used date or the new-app email make good Shoulds for the 4 points left."
+    }
+  ]
+}

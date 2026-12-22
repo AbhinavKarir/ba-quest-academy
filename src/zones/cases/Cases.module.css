@@ -1,0 +1,393 @@
+/* Case studies: list and case page. One column; editors full width; targets at least 44px. */
+
+.page {
+  width: 100%;
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 24px 0 48px;
+}
+
+.title {
+  font-family: var(--font-sans);
+  font-weight: 800;
+  font-size: 40px;
+  line-height: 1.1;
+  margin: 0;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 700px) {
+  .title {
+    font-size: 32px;
+  }
+}
+
+.lede {
+  margin: 10px 0 0;
+  font-size: var(--text-lede);
+  color: var(--ink-soft);
+}
+
+.scenario {
+  margin: 10px 0 0;
+  font-size: var(--text-body);
+  color: var(--ink-soft);
+}
+
+/* List */
+
+.list {
+  list-style: none;
+  margin: 24px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+
+.itemBox {
+  border: 2px solid var(--line);
+  background: var(--panel);
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 48px;
+  padding: 14px 16px;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.item:hover .itemTitle {
+  text-decoration: underline;
+}
+
+.item:focus-visible {
+  outline: 3px solid var(--hint);
+  outline-offset: 2px;
+}
+
+.itemText {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+.itemTitle {
+  font-size: var(--text-lede);
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.itemScenario {
+  font-size: var(--text-body);
+  font-weight: 400;
+  color: var(--ink-soft);
+  overflow-wrap: anywhere;
+}
+
+.doneTag {
+  flex: none;
+  padding: 0 8px;
+  border: 2px solid var(--hint);
+  font-size: var(--text-small);
+  font-weight: 700;
+  color: var(--ink);
+}
+
+/* Case page */
+
+.section {
+  margin-top: 32px;
+}
+
+.h2 {
+  font-family: var(--font-sans);
+  font-size: var(--text-lede);
+  color: var(--ink);
+  margin: 0 0 12px;
+}
+
+.reading {
+  margin: 0 0 12px;
+  font-size: var(--text-body);
+  line-height: 1.55;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.note {
+  margin: 0 0 12px;
+  font-size: var(--text-small);
+  color: var(--ink-soft);
+}
+
+.people {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+
+.person {
+  margin: 0;
+  padding: 14px 18px;
+  border: 2px solid var(--line);
+  background: var(--panel);
+}
+
+.quote {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: var(--text-lede);
+  line-height: 1.45;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.who {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin-top: 8px;
+  font-size: var(--text-small);
+  color: var(--ink-soft);
+}
+
+.who strong {
+  color: var(--ink);
+}
+
+/* Editors */
+
+.editors {
+  display: grid;
+  gap: 28px;
+  margin-top: 16px;
+}
+
+.editor {
+  display: grid;
+  gap: 14px;
+}
+
+.editorTitle {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: var(--text-lede);
+  color: var(--ink);
+}
+
+.input {
+  background: var(--panel);
+  border: 2px solid var(--action);
+  box-shadow: var(--shadow-btn);
+  padding: 14px 20px 10px;
+}
+
+.input:focus-within {
+  outline: 3px solid var(--hint);
+  outline-offset: 3px;
+}
+
+.inputLabel {
+  display: block;
+  font-size: var(--text-small);
+  font-weight: 700;
+  color: var(--hint);
+}
+
+.field {
+  display: block;
+  width: 100%;
+  margin-top: 4px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--font-serif);
+  font-size: var(--text-lede);
+  line-height: 1.45;
+  min-height: 96px;
+  field-sizing: content;
+}
+
+.field:focus {
+  outline: none;
+}
+
+.crit {
+  min-height: 120px;
+}
+
+.coach {
+  border-top: 2px solid var(--line);
+  padding-top: 14px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.confirm {
+  margin-top: 16px;
+  padding: 14px 18px;
+  border: 2px solid var(--line);
+  background: var(--panel-2);
+}
+
+.confirmText {
+  margin: 0;
+  font-size: var(--text-body);
+  color: var(--ink);
+}
+
+.confirm .actions {
+  margin-top: 12px;
+}
+
+/* Status regions stay rendered so the first announcement is not lost; empty, they add no space. */
+.statusSlot {
+  margin-top: 16px;
+}
+
+.statusSlot:focus-visible {
+  outline: 3px solid var(--hint);
+  outline-offset: 3px;
+}
+
+.statusSlot:empty,
+.badgeSlot:empty {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.ok {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  border: 2px solid var(--line);
+  background: var(--panel-2);
+  padding: 14px 18px;
+  color: var(--ink);
+}
+
+.ok p {
+  margin: 0;
+}
+
+.okSmall {
+  font-size: var(--text-small);
+  color: var(--ink-soft);
+}
+
+.xp {
+  flex: none;
+  font-family: var(--font-pixel);
+  font-size: 16px;
+  background: var(--action);
+  color: var(--on-action);
+  padding: 10px 12px;
+  border: 2px solid var(--line);
+}
+
+.badge {
+  margin: 16px 0 0;
+  font-size: var(--text-body);
+  color: var(--ink);
+}
+
+/* Model answer */
+
+.model {
+  padding: 20px 24px;
+}
+
+.modelList {
+  list-style: none;
+  margin: 20px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 24px;
+}
+
+.modelItem {
+  display: grid;
+  gap: 10px;
+}
+
+.modelTitle {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  color: var(--hint);
+}
+
+.modelStory {
+  margin: 0;
+  font-weight: 700;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.criteria {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.criterion {
+  padding-left: 14px;
+  border-left: 2px solid var(--line);
+  font-family: var(--font-serif);
+  font-size: var(--text-body);
+  line-height: 1.5;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.why {
+  margin: 0;
+  font-size: var(--text-body);
+  color: var(--ink-soft);
+  overflow-wrap: anywhere;
+}
+
+/* Sources */
+
+.sources {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .xp {
+    animation: pop var(--dur) var(--ease-out);
+  }
+}
+
+@keyframes pop {
+  from {
+    transform: scale(0.6);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}

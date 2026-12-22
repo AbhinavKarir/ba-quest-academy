@@ -1,0 +1,235 @@
+/* Challenges: hub, Fix the story and Spot the problem. Answer options come from src/ui/Options.module.css. */
+
+.page {
+  width: 100%;
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 24px 0 48px;
+}
+
+.title {
+  font-family: var(--font-sans);
+  font-weight: 800;
+  font-size: 40px;
+  line-height: 1.1;
+  margin: 0;
+  color: var(--ink);
+}
+
+@media (max-width: 700px) {
+  .title {
+    font-size: 32px;
+  }
+}
+
+.lede {
+  margin: 10px 0 0;
+  font-size: var(--text-lede);
+  color: var(--ink-soft);
+}
+
+.progress {
+  margin: 8px 0 0;
+  font-size: var(--text-small);
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.label {
+  margin: 0 0 6px;
+  font-size: var(--text-small);
+  font-weight: 700;
+  color: var(--hint);
+}
+
+.sample {
+  margin-left: 8px;
+  font-weight: 400;
+  color: var(--ink-soft);
+}
+
+.instruction {
+  margin: 10px 0 16px;
+  font-size: var(--text-body);
+  color: var(--ink-soft);
+}
+
+.group {
+  margin-top: 28px;
+}
+
+.h2 {
+  font-family: var(--font-sans);
+  font-size: var(--text-lede);
+  color: var(--ink);
+  margin: 0 0 12px;
+}
+
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+
+.itemBox {
+  border: 2px solid var(--line);
+  background: var(--panel);
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 48px;
+  padding: 10px 16px;
+  color: var(--ink);
+  font-size: var(--text-body);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.item:hover .itemTitle {
+  text-decoration: underline;
+}
+
+.item:focus-visible {
+  outline: 3px solid var(--hint);
+  outline-offset: 2px;
+}
+
+.itemTitle {
+  overflow-wrap: anywhere;
+}
+
+.doneTag {
+  flex: none;
+  padding: 0 8px;
+  border: 2px solid var(--hint);
+  font-size: var(--text-small);
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.badge {
+  margin: 16px 0 0;
+  font-size: var(--text-body);
+  color: var(--ink);
+}
+
+.explainBox {
+  margin-top: 20px;
+  padding: 20px 24px;
+}
+
+.explain {
+  margin: 0;
+  font-size: var(--text-body);
+  color: var(--ink-soft);
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 28px;
+}
+
+/* Spot the problem */
+
+.card {
+  padding: 24px;
+}
+
+.story {
+  margin: 0 0 16px;
+  font-size: var(--text-body);
+  font-weight: 700;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.criteria {
+  margin: 0 0 16px;
+  padding-left: 14px;
+  border-left: 2px solid var(--line);
+  font-family: var(--font-serif);
+  font-size: var(--text-body);
+  line-height: 1.5;
+  white-space: pre-line;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.group > .legend,
+.legend {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: var(--text-lede);
+  color: var(--ink);
+  padding: 0;
+  margin-bottom: 12px;
+}
+
+fieldset.group {
+  border: 0;
+  margin: 0 0 16px;
+  padding: 0;
+  min-width: 0;
+}
+
+.status:focus {
+  outline: none;
+}
+
+.status:focus-visible {
+  outline: 3px solid var(--hint);
+  outline-offset: 4px;
+}
+
+/* Live regions stay rendered when empty so the first announcement is not lost. */
+.status:empty {
+  margin: 0;
+}
+
+.status p {
+  margin: 0 0 8px;
+  font-size: var(--text-body);
+}
+
+.okText {
+  color: var(--hint);
+}
+
+.badText {
+  color: var(--fix);
+}
+
+.xp {
+  font-variant-numeric: tabular-nums;
+  margin-left: 12px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  margin-top: 8px;
+}
+
+.hint {
+  margin: 0;
+  font-size: var(--text-small);
+  color: var(--ink-soft);
+}
+
+.badgeSlot:empty {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}

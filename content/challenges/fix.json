@@ -1,0 +1,65 @@
+{
+  "items": [
+    {
+      "id": "stub-reason",
+      "kind": "fix",
+      "title": "A reason that isn’t a reason",
+      "prompt": "Lena is a self-employed tutor whose clients often pay her by cheque. She wants to deposit those cheques without taking time off to visit a branch.",
+      "starter": "As a self-employed tutor, I want to deposit a cheque by taking a photo of it, so that I can.",
+      "explain": "Finish the reason with what Lena gains, such as not having to leave work for a branch visit, rather than repeating what she wants. “So that I can” with nothing after it is a reason that has not been written yet."
+    },
+    {
+      "id": "two-in-one",
+      "kind": "fix",
+      "title": "Two features, one card",
+      "prompt": "Omar and his partner share a chequing account and are trying to stick to a monthly household budget.",
+      "starter": "As a joint account holder, I want to rename our shared account and set a monthly spending limit, so that we can manage our household budget together.",
+      "mustClear": [
+        "atomic"
+      ],
+      "explain": "Keep one feature, such as the spending limit, and give renaming the account its own story. Joining them with a comma or “then” still leaves two features that cannot be built, tested and released on their own."
+    },
+    {
+      "id": "notes-in-story",
+      "kind": "fix",
+      "title": "Notes that belong elsewhere",
+      "prompt": "Grace is moving to a new apartment in Halifax and wants her bank mail to follow her.",
+      "starter": "As a chequing account holder, I want to update my mailing address in the app (see wireframe 4), so that my statements and new cards reach my new home.",
+      "explain": "Keep only the role, the means and the reason. Move the wireframe link to the story’s notes, where the team can still find it."
+    },
+    {
+      "id": "screen-not-need",
+      "kind": "fix",
+      "title": "Describes the screen, not the need",
+      "prompt": "Tom travels for work and wants his credit card to keep working while he is abroad.",
+      "starter": "As a credit card holder, I want to pick my travel dates from a dropdown, so that my card keeps working while I am abroad.",
+      "mustClear": [
+        "problem-oriented"
+      ],
+      "explain": "Say what Tom needs, such as telling the bank when he will be away. Swapping the dropdown for a calendar or a list still describes a screen, so leave that choice to the team."
+    },
+    {
+      "id": "vague-dispute",
+      "kind": "fix",
+      "title": "Words nobody can test",
+      "prompt": "Aisha is a nurse who found a charge on her credit card that she does not remember making. She only has short breaks during her shift to deal with it.",
+      "starter": "As a credit card holder, I want to dispute a charge easily, so that I get my money back quickly.",
+      "mustClear": [
+        "unambiguous"
+      ],
+      "explain": "Swap “easily” and “quickly” for something a tester can check, such as disputing the charge from her phone without calling the bank."
+    },
+    {
+      "id": "whole-journey",
+      "kind": "fix",
+      "title": "The whole journey in one card",
+      "prompt": "Kofi runs a small landscaping company and wants to stop paying his suppliers by cheque.",
+      "starter": "As a small business owner, I want to add a supplier, schedule a payment to them, track its status, then download a receipt, so that I can stop writing cheques.",
+      "mustClear": [
+        "too-big",
+        "atomic"
+      ],
+      "explain": "Pick one thin slice Kofi can use from start to finish, such as paying one supplier, and leave tracking and receipts for later stories."
+    }
+  ]
+}
