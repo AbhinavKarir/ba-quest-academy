@@ -25,8 +25,8 @@ jobs:
         with:
           node-version: 22
           cache: npm
-      # Stops a Supabase secret key or service_role JWT from being built into the public site
-      #. The key is read through env, never written into the command, and it is a
+      # Stops a Supabase secret key or service_role JWT from being built into the public
+      # site. The key is read through env, never written into the command, and it is a
       # repository secret, so a mistaken secret key shows as *** in the log.
       - name: Refuse a secret board key
         env:

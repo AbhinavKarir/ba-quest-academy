@@ -40,7 +40,7 @@ const SITE_LINKS = [
   ['Credits', '/credits'],
 ] as const
 
-/** Spec §9 (Abhinav's decision): no open-source licence; the notice is the footer's last line. */
+/** No open-source licence; the copyright notice is the footer's last line. */
 const COPYRIGHT = '© 2026 Abhinav Karir. All rights reserved.'
 
 export function Footer({ site = loadSite() }: { site?: SiteInfo }) {
