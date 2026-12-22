@@ -1,3 +1,4 @@
+import { useSound } from '../sound/sound'
 import { useId, useState } from 'react'
 import type { Finding } from '../coach/types'
 import type { Reference } from '../content/schema'
@@ -28,6 +29,7 @@ export function CoachCard({
   more?: boolean
 }) {
   const uid = useId()
+  const { play } = useSound()
   const [open, setOpen] = useState(false)
   const severity = blocking ? 'firm' : finding.severity
   const label = severity === 'firm' && firmLabel ? firmLabel : LABELS[severity]
@@ -61,7 +63,10 @@ export function CoachCard({
               aria-expanded={open}
               aria-controls={moreId}
               aria-describedby={criterionId}
-              onClick={() => setOpen((o) => !o)}
+              onClick={() => {
+                if (!open) play('hint')
+                setOpen(!open)
+              }}
             >
               More
             </button>

@@ -46,8 +46,8 @@ export function SpotChallenge({ challenge }: { challenge: SpotChallengeData }) {
     let xpGained = 0
     if (correct && !revealed) {
       xpGained = pass(challenge.id).xpGained
-      if (xpGained > 0) play('correct')
     }
+    play(correct ? 'correct' : 'try-again')
     if (!correct) setRevealed(true)
     setResult({ correct, xpGained, afterReveal: correct && revealed })
   }

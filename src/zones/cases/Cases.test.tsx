@@ -149,7 +149,7 @@ describe('Check my stories', () => {
     expect(within(editor(3)).getByRole('textbox', { name: /Your story/ })).toHaveFocus()
     expect(loadProgress().xp).toBe(0)
     expect(screen.queryByRole('heading', { name: 'Model answer' })).toBeNull()
-    expect(play).not.toHaveBeenCalled()
+    expect(play).toHaveBeenCalledExactlyOnceWith('try-again')
   })
 
   it('names several stories', () => {
@@ -406,7 +406,7 @@ describe('Model answer', () => {
     expect(screen.getByTestId('case-status')).toHaveTextContent('Checked. No XP because the model answer was shown.')
     expect(loadProgress().xp).toBe(0)
     expect(loadProgress().casesDone).toEqual([])
-    expect(play).not.toHaveBeenCalledWith('correct')
+    expect(play).toHaveBeenCalledWith('correct')
   })
 
   it('still reports which stories need work after an early reveal', () => {

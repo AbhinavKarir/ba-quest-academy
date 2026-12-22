@@ -276,7 +276,7 @@ describe('LessonPlayer: task steps', () => {
     fireEvent.change(screen.getByLabelText('Your story'), { target: { value: PASSING_L1_B } })
     fireEvent.click(checkBtn())
     expect(loadProgress().xp).toBe(20)
-    expect(play).toHaveBeenCalledTimes(1)
+    expect(play).toHaveBeenCalledTimes(2)
 
     first.unmount()
     renderAt('/levels/the-card')
@@ -291,7 +291,7 @@ describe('LessonPlayer: task steps', () => {
     settle()
     expect(screen.getByTestId('coach-summary')).toHaveTextContent('Coach: nothing to fix')
     expect(loadProgress().xp).toBe(20)
-    expect(play).toHaveBeenCalledTimes(1)
+    expect(play).toHaveBeenCalledTimes(2)
   })
 
   it('compact coach cards in a task offer a More disclosure', () => {
@@ -326,7 +326,7 @@ describe('LessonPlayer: task steps', () => {
     expect(loadProgress().xp).toBe(0)
     expect(screen.queryByText('Task passed.')).toBeNull()
     expectDisabled(continueBtn())
-    expect(play).not.toHaveBeenCalled()
+    expect(play).toHaveBeenCalledExactlyOnceWith('try-again')
   })
 
   it('when hints remain, the success line says nothing blocks and points at the hints', () => {
@@ -734,7 +734,7 @@ describe('LessonPlayer: quiz and completion', () => {
     expect(screen.queryByRole('dialog')).toBeNull()
     expect(screen.getByRole('heading', { level: 1, name: 'Your quest' })).toBeInTheDocument()
     expect(loadProgress().xp).toBe(50)
-    expect(play).not.toHaveBeenCalled()
+    expect(play).toHaveBeenCalledExactlyOnceWith('correct')
   })
 })
 

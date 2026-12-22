@@ -108,6 +108,7 @@ export function TaskStep({
     const critFails = withCriteria && !passes(critFindings, blocking)
     setInvalid({ story: storyFails, criteria: critFails })
     if (storyFails || critFails) {
+      play('try-again')
       setPassed(null)
       // B12: start the learner at the first box that needs work; the coach summary describes it.
       const box = storyFails ? storyRef.current : critRef.current
@@ -116,7 +117,7 @@ export function TaskStep({
     }
     const outcome = onPass(task.id) // idempotent: a repeat earns nothing
     setPassed({ gained: outcome.xpGained, hints: live.length > 0 })
-    if (outcome.xpGained > 0) play('correct')
+    play('correct')
   }
 
   const storyId = `${uid}-story`

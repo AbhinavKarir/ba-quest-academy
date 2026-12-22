@@ -179,7 +179,7 @@ function Player({ levels, level, progress, update }: PlayerProps) {
   const onQuizPass = () => {
     const outcome = award((p) => passQuiz(levels, p, level.id, new Date()))
     setQuizOutcome(outcome)
-    if (outcome.xpGained > 0) play('correct')
+    play('correct')
   }
 
   const finish = () => {
@@ -329,7 +329,7 @@ function Player({ levels, level, progress, update }: PlayerProps) {
                 {quizDone && quizOutcome === null && (
                   <p className={styles.note}>You passed this quiz earlier.</p>
                 )}
-                <Quiz key={level.id} questions={level.quiz} onPass={onQuizPass} />
+                <Quiz key={level.id} questions={level.quiz} onPass={onQuizPass} onFail={() => play('try-again')} />
                 {/* Rendered empty first, then filled, so the result is announced (B14). */}
                 <div className={quizOutcome !== null ? styles.quizDone : undefined}>
                   <p role="status" data-testid="quiz-done" className={styles.quizDoneText}>

@@ -309,7 +309,7 @@ describe('Credits', () => {
     )
   })
 
-  it('credits fonts, Hairline and the code, and says sound effects are none yet', () => {
+  it('credits fonts, Hairline and the code, and says where the music and sound effects come from', () => {
     renderAt(<Credits />)
     for (const name of ['Public Sans', 'Source Serif 4', 'Silkscreen', 'Hairline', 'React', 'Vite', 'Zod']) {
       expect(screen.getAllByText(new RegExp(name)).length).toBeGreaterThan(0)
@@ -323,7 +323,8 @@ describe('Credits', () => {
     expect(document.body.textContent).toContain('Source Serif 4 (copyright Adobe)')
     expect(document.body.textContent).not.toContain('Google')
     expect(document.body.textContent).toMatch(/React Router/)
-    expect(screen.getByText('Sound effects: none yet.')).toBeInTheDocument()
+    expect(screen.getByText(/“Dusk Study Loop”, was made in Veena Studio/)).toBeInTheDocument()
+    expect(screen.getByText(/The sound effects are original/)).toBeInTheDocument()
     const hairline = screen.getByRole('link', { name: /Hairline.*opens in a new tab/ })
     expect(hairline).toHaveAttribute('href', 'https://github.com/lucasmarkes/hairline')
   })

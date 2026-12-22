@@ -1,10 +1,15 @@
 import { createContext, useContext } from 'react'
 
-export type Effect = 'correct' | 'unlock' | 'badge' | 'hint'
+export type Effect = 'correct' | 'try-again' | 'unlock' | 'badge' | 'hint' | 'click'
 
 export type SoundApi = {
   on: boolean
   setOn(on: boolean): void
+  /** Separate switches; each matters only while `on` is true. */
+  musicOn: boolean
+  effectsOn: boolean
+  setMusicOn(on: boolean): void
+  setEffectsOn(on: boolean): void
   music: number
   effects: number
   setMusic(v: number): void
@@ -16,6 +21,10 @@ export type SoundApi = {
 const INERT: SoundApi = {
   on: false,
   setOn() {},
+  musicOn: true,
+  effectsOn: true,
+  setMusicOn() {},
+  setEffectsOn() {},
   music: 0.4,
   effects: 0.6,
   setMusic() {},
@@ -45,11 +54,98 @@ function swallow(a: HTMLAudioElement): Promise<boolean> {
 }
 
 /**
+ * ambient.mp3 is a 64 s loop with half a second of the loop's own end before it and of its start
+ * after it. Playing between these two points hides the silence MP3 encoders add, so there is no gap.
+ */
+export const LOOP_START = 0.5
+export const LOOP_END = 64.5
+const FADE_S = 1.5
+
+type Ambient = { play(): Promise<boolean>; pause(): void; setVolume(v: number): void }
+
+/** Gapless music through Web Audio. Null where the browser has none (the caller falls back). */
+function webAudioLoop(url: string, volume: number): Ambient | null {
+  if (typeof AudioContext === 'undefined') return null
+  let ctx: AudioContext
+  let gain: GainNode
+  try {
+    ctx = new AudioContext()
+    gain = ctx.createGain()
+    gain.gain.value = 0
+    gain.connect(ctx.destination)
+  } catch {
+    return null
+  }
+  let level = volume
+  let wanted = false
+  let loading: Promise<boolean> | null = null
+  const fadeTo = (v: number, seconds: number) => {
+    const now = ctx.currentTime
+    gain.gain.cancelScheduledValues(now)
+    gain.gain.setValueAtTime(gain.gain.value, now)
+    gain.gain.linearRampToValueAtTime(v, now + seconds)
+  }
+  const load = async () => {
+    try {
+      const res = await fetch(url)
+      if (!res.ok) return false
+      const buffer = await ctx.decodeAudioData(await res.arrayBuffer())
+      const source = ctx.createBufferSource()
+      source.buffer = buffer
+      source.loop = true
+      source.loopStart = LOOP_START
+      source.loopEnd = Math.min(LOOP_END, buffer.duration)
+      source.connect(gain)
+      source.start(0, LOOP_START)
+      return true
+    } catch {
+      return false
+    }
+  }
+  return {
+    async play() {
+      wanted = true
+      try {
+        // Inside the visitor's click: browsers only let sound start then.
+        const resumed = ctx.resume().catch(() => {})
+        loading ??= load()
+        if (!(await loading)) {
+          loading = null // a failed download may be retried on a later click
+          return false
+        }
+        // Waking up takes a moment. A blocked context never answers, so do not wait for ever.
+        await Promise.race([resumed, new Promise((done) => setTimeout(done, 1000))])
+        if (!wanted) {
+          void ctx.suspend()
+          return true
+        }
+        if (ctx.state !== 'running') return false
+        fadeTo(level, FADE_S)
+        return true
+      } catch {
+        return false
+      }
+    },
+    pause() {
+      wanted = false
+      gain.gain.cancelScheduledValues(ctx.currentTime)
+      gain.gain.value = 0
+      ctx.suspend().catch(() => {})
+    },
+    setVolume(v) {
+      level = v
+      if (wanted) fadeTo(v, 0.05)
+    },
+  }
+}
+
+/**
  * Lazy audio engine. Nothing is constructed (so nothing is requested) until
  * startAmbient() or play() is called, and every failure is swallowed.
  */
 export function createEngine() {
-  let ambient: HTMLAudioElement | null = null
+  let ambient: Ambient | null = null
+  let lastEffectAt = -Infinity
   const effectCache = new Map<Effect, HTMLAudioElement>()
 
   function make(name: string, volume: number): HTMLAudioElement | null {
@@ -66,12 +162,22 @@ export function createEngine() {
     /** Resolves true once ambient is really playing, false if it was blocked or failed (the caller may retry on a later gesture). */
     startAmbient(volume: number): Promise<boolean> {
       if (!ambient) {
-        ambient = make('ambient', volume)
-        if (!ambient) return Promise.resolve(false)
-        ambient.loop = true
+        ambient = webAudioLoop(soundUrl('ambient'), volume)
+        if (!ambient) {
+          const el = make('ambient', volume)
+          if (!el) return Promise.resolve(false)
+          el.loop = true
+          ambient = {
+            play: () => swallow(el),
+            pause: () => el.pause(),
+            setVolume: (v) => {
+              el.volume = v
+            },
+          }
+        }
       }
-      ambient.volume = volume
-      return swallow(ambient)
+      ambient.setVolume(volume)
+      return ambient.play()
     },
     stopAmbient() {
       try {
@@ -81,6 +187,10 @@ export function createEngine() {
       }
     },
     playEffect(effect: Effect, volume: number) {
+      // One press, one sound: a button's click gives way to the result it just caused.
+      const now = Date.now()
+      if (effect === 'click' && now - lastEffectAt < 80) return
+      lastEffectAt = now
       let a = effectCache.get(effect)
       if (!a) {
         const made = make(effect, volume)
@@ -97,7 +207,7 @@ export function createEngine() {
       swallow(a)
     },
     setMusicVolume(v: number) {
-      if (ambient) ambient.volume = v
+      ambient?.setVolume(v)
     },
     setEffectsVolume(v: number) {
       for (const a of effectCache.values()) a.volume = v

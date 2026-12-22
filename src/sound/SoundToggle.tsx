@@ -26,7 +26,7 @@ function SpeakerIcon({ muted }: { muted: boolean }) {
 }
 
 export function SoundToggle() {
-  const { on, setOn, music, effects, setMusic, setEffects } = useSound()
+  const { on, setOn, musicOn, effectsOn, setMusicOn, setEffectsOn, music, effects, setMusic, setEffects } = useSound()
   const [open, setOpen] = useState(false)
   const buttonRef = useRef<HTMLButtonElement>(null)
   const wrapRef = useRef<HTMLDivElement>(null)
@@ -86,7 +86,11 @@ export function SoundToggle() {
           {on && (
             <>
               <div className={styles.row}>
-                <label htmlFor={musicId}>Music</label>
+                <label className={styles.check}>
+                  <input type="checkbox" name="music-on" checked={musicOn} onChange={(e) => setMusicOn(e.target.checked)} />
+                  Music
+                </label>
+                <label htmlFor={musicId} className={styles.hidden}>Music volume</label>
                 <input
                   id={musicId}
                   name="music"
@@ -94,12 +98,17 @@ export function SoundToggle() {
                   min={0}
                   max={100}
                   step={5}
+                  disabled={!musicOn}
                   value={Math.round(music * 100)}
                   onChange={(e) => setMusic(Number(e.target.value) / 100)}
                 />
               </div>
               <div className={styles.row}>
-                <label htmlFor={effectsId}>Effects</label>
+                <label className={styles.check}>
+                  <input type="checkbox" name="effects-on" checked={effectsOn} onChange={(e) => setEffectsOn(e.target.checked)} />
+                  Effects
+                </label>
+                <label htmlFor={effectsId} className={styles.hidden}>Effects volume</label>
                 <input
                   id={effectsId}
                   name="effects"
@@ -107,6 +116,7 @@ export function SoundToggle() {
                   min={0}
                   max={100}
                   step={5}
+                  disabled={!effectsOn}
                   value={Math.round(effects * 100)}
                   onChange={(e) => setEffects(Number(e.target.value) / 100)}
                 />

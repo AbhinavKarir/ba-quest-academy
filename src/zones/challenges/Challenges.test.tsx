@@ -165,7 +165,7 @@ describe('FixChallenge', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Check my story' }))
     expect(loadProgress().xp).toBe(15)
     expect(screen.getByText(stub.explain)).toBeInTheDocument()
-    expect(play).not.toHaveBeenCalledWith('correct')
+    expect(play).toHaveBeenCalledWith('correct')
   })
 
   it('does not award under StrictMode twice', () => {
@@ -303,7 +303,7 @@ describe('SpotChallenge', () => {
     expect(loadProgress().challengesDone).toEqual([])
     expect(screen.getAllByRole('status')[0]).toHaveTextContent('Correct. No XP because the answer was shown.')
     expect(screen.getAllByRole('status')[0]).not.toHaveTextContent('+15')
-    expect(play).not.toHaveBeenCalledWith('correct')
+    expect(play.mock.calls.map((c) => c[0])).toEqual(['try-again', 'correct'])
   })
 
   it('after a reveal, the answer stays shown-for-this-visit; a new visit can still award', () => {

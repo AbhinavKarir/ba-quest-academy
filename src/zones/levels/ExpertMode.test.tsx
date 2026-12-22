@@ -121,7 +121,7 @@ describe('ExpertMode', () => {
     expect(status).not.toHaveTextContent('+10')
     expect(screen.getByText(optText(0, false)).closest('label')).toHaveTextContent('Your answer')
     expect(screen.getByText(optText(0, true)).closest('label')).toHaveTextContent('Correct answer')
-    expect(play).not.toHaveBeenCalled()
+    expect(play).toHaveBeenCalledExactlyOnceWith('try-again')
     expect(loadProgress().xp).toBe(0)
     expect(loadProgress().expertDone).toEqual([])
   })
@@ -149,7 +149,7 @@ describe('ExpertMode', () => {
     expect(screen.getByText('Done earlier.')).toBeInTheDocument()
     answer(0, true)
     expect(screen.getByRole('status')).not.toHaveTextContent('+10')
-    expect(play).not.toHaveBeenCalledWith('correct')
+    expect(play).toHaveBeenCalledWith('correct')
     expect(loadProgress().xp).toBe(10)
   })
 

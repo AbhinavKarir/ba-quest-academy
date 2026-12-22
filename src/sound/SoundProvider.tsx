@@ -26,15 +26,36 @@ export function SoundProvider({ children }: { children: ReactNode }) {
       const cur = stateRef.current
       if (cur.on === on) return
       commit({ ...cur, on })
-      if (on) {
+      if (on && cur.musicOn) {
         // Turning sound on is itself a user gesture: ambient may start now.
         startedRef.current = true
         engine().startAmbient(cur.music)
-      } else {
+      } else if (!on) {
         startedRef.current = false
         engineRef.current?.stopAmbient()
       }
     },
+    [commit],
+  )
+
+  const setMusicOn = useCallback(
+    (musicOn: boolean) => {
+      const cur = stateRef.current
+      if (cur.musicOn === musicOn) return
+      commit({ ...cur, musicOn })
+      if (musicOn && cur.on) {
+        startedRef.current = true
+        engine().startAmbient(cur.music)
+      } else if (!musicOn) {
+        startedRef.current = false
+        engineRef.current?.stopAmbient()
+      }
+    },
+    [commit],
+  )
+
+  const setEffectsOn = useCallback(
+    (effectsOn: boolean) => commit({ ...stateRef.current, effectsOn }),
     [commit],
   )
 
@@ -58,7 +79,7 @@ export function SoundProvider({ children }: { children: ReactNode }) {
 
   const play = useCallback((effect: Effect) => {
     const cur = stateRef.current
-    if (!cur.on) return
+    if (!cur.on || !cur.effectsOn) return
     engine().playEffect(effect, cur.effects)
   }, [])
 
@@ -66,14 +87,14 @@ export function SoundProvider({ children }: { children: ReactNode }) {
   // gestures browsers accept for audio), then start ambient. "Started" is only recorded once
   // play() resolves; if the browser refuses, the listeners stay armed for the next gesture.
   useEffect(() => {
-    if (!state.on || startedRef.current) return
+    if (!state.on || !state.musicOn || startedRef.current) return
     let pending = false
     let active = true
     const start = (e: Event) => {
       // A press on the sound control itself (e.g. turning sound off) is not the "next action".
       if ((e.target as Element | null)?.closest?.('[data-sound-control]')) return
       if (pending) return
-      if (!stateRef.current.on || startedRef.current) {
+      if (!stateRef.current.on || !stateRef.current.musicOn || startedRef.current) {
         remove()
         return
       }
@@ -84,7 +105,7 @@ export function SoundProvider({ children }: { children: ReactNode }) {
           pending = false
           if (!active) return
           if (!ok) return // blocked: stay armed
-          if (!stateRef.current.on) {
+          if (!stateRef.current.on || !stateRef.current.musicOn) {
             engineRef.current?.stopAmbient()
             return
           }
@@ -102,7 +123,39 @@ export function SoundProvider({ children }: { children: ReactNode }) {
       active = false
       remove()
     }
-  }, [state.on])
+  }, [state.on, state.musicOn])
+
+  // Main buttons (src/ui/Button) make a soft tick.
+  useEffect(() => {
+    // Decided before the button's own handler runs, because the press may disable the button;
+    // played after it, so a result sound can take the tick's place.
+    let live = false
+    const before = (e: Event) => {
+      const el = (e.target as Element | null)?.closest?.('[data-click-sound]')
+      live = !!el && el.getAttribute('aria-disabled') !== 'true'
+    }
+    const after = () => {
+      if (live) play('click')
+      live = false
+    }
+    window.addEventListener('click', before, true)
+    window.addEventListener('click', after)
+    return () => {
+      window.removeEventListener('click', before, true)
+      window.removeEventListener('click', after)
+    }
+  }, [play])
+
+  // Music stops while the tab is in the background and comes back with it.
+  useEffect(() => {
+    const onVisibility = () => {
+      if (!startedRef.current) return
+      if (document.hidden) engineRef.current?.stopAmbient()
+      else void engineRef.current?.startAmbient(stateRef.current.music)
+    }
+    document.addEventListener('visibilitychange', onVisibility)
+    return () => document.removeEventListener('visibilitychange', onVisibility)
+  }, [])
 
   // Release the ambient track if the provider unmounts.
   useEffect(
@@ -114,8 +167,8 @@ export function SoundProvider({ children }: { children: ReactNode }) {
   )
 
   const value = useMemo<SoundApi>(
-    () => ({ on: state.on, music: state.music, effects: state.effects, setOn, setMusic, setEffects, play }),
-    [state, setOn, setMusic, setEffects, play],
+    () => ({ ...state, setOn, setMusicOn, setEffectsOn, setMusic, setEffects, play }),
+    [state, setOn, setMusicOn, setEffectsOn, setMusic, setEffects, play],
   )
 
   return <SoundContext.Provider value={value}>{children}</SoundContext.Provider>

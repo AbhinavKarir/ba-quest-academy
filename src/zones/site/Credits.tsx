@@ -35,7 +35,8 @@ export function Credits() {
         </p>
       </Section>
       <Section title="Sound">
-        <p className={styles.p}>Sound effects: none yet.</p>
+        <p className={styles.p}>The background music, “Dusk Study Loop”, was made in Veena Studio for this site.</p>
+        <p className={styles.p}>The sound effects are original and were made for this site.</p>
       </Section>
       <Section title="Research">
         <p className={styles.p}>

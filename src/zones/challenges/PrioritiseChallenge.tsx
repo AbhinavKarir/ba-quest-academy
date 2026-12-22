@@ -64,9 +64,10 @@ export function PrioritiseChallenge({ challenge }: { challenge: PrioritiseChalle
     const r = checkPriorities(challenge, choices)
     if (r.kind === 'pass') {
       const xp = pass(challenge.id).xpGained
-      if (xp > 0) play('correct')
+      play('correct')
       setResult({ kind: 'passed', xp })
     } else {
+      play('try-again')
       setResult({ ...r, attempt: attempts + 1 })
       setAttempts(attempts + 1)
     }

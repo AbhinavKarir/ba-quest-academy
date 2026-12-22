@@ -99,6 +99,7 @@ function CasePage({ data }: { data: CaseData }) {
     }))
     setInvalid(marks)
     if (bad.length > 0 || repeats.length > 0) {
+      play('try-again')
       setStatus({ kind: 'fail', bad, repeats })
       // B12: start the learner at the first box that needs work; its coach summary describes it.
       const first = marks.findIndex((m) => m.story || m.criteria)
@@ -107,13 +108,13 @@ function CasePage({ data }: { data: CaseData }) {
     }
     clearDrafts(keys)
     setRevealed(true)
+    play('correct')
     if (forfeit) {
       setStatus({ kind: 'noxp' })
       return
     }
     const outcome = pass(data.id) // idempotent: a repeat earns nothing
     if (outcome.xpGained > 0) {
-      play('correct')
       setStatus({ kind: 'pass', gained: outcome.xpGained })
     } else {
       setStatus({ kind: 'again' })

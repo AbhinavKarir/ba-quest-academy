@@ -63,7 +63,7 @@ export function ExpertMode() {
     })
     const outcome = box.outcome!
     setChecked((c) => ({ ...c, [item.id]: { correct, xpGained: outcome.xpGained } }))
-    if (outcome.xpGained > 0) play('correct')
+    play(correct ? 'correct' : 'try-again')
     if (outcome.badgeEarned) {
       setBadge(outcome.badgeEarned)
       play('badge')

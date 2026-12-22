@@ -1,3 +1,4 @@
+import { existsSync } from 'node:fs'
 import { useEffect } from 'react'
 import { act, fireEvent, render, screen } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
@@ -6,6 +7,15 @@ import { Nav } from '../layout/Nav'
 import { __resetProgressMemoryForTests, defaultProgress, loadProgress, PROGRESS_KEY } from '../progress/store'
 import { SoundProvider } from './SoundProvider'
 import { useSound } from './sound'
+import { DEFAULT_SOUND } from '../progress/store'
+
+/** A visitor who turned sound off on an earlier visit. */
+function saveOff() {
+  localStorage.setItem(
+    PROGRESS_KEY,
+    JSON.stringify({ ...defaultProgress(), sound: { ...DEFAULT_SOUND, on: false } }),
+  )
+}
 
 class FakeAudio {
   static instances: FakeAudio[] = []
@@ -46,19 +56,31 @@ beforeEach(() => {
 afterEach(() => vi.unstubAllGlobals())
 
 describe('sound state', () => {
-  it('is off by default and constructs no Audio or fetch', () => {
+  it('is on for a new visitor, but requests nothing before their first click or key press', () => {
+    const fetchSpy = vi.fn()
+    vi.stubGlobal('fetch', fetchSpy)
+    renderSound()
+    expect(ctrl).toMatchObject({ on: true, musicOn: true, effectsOn: true, music: 0.4, effects: 0.6 })
+    expect(FakeAudio.instances).toHaveLength(0)
+    expect(fetchSpy).not.toHaveBeenCalled()
+  })
+
+  it('a saved off choice stays off and constructs no Audio or fetch', () => {
+    saveOff()
     const fetchSpy = vi.fn()
     vi.stubGlobal('fetch', fetchSpy)
     renderSound()
     expect(ctrl.on).toBe(false)
-    expect(ctrl.music).toBe(0.4)
-    expect(ctrl.effects).toBe(0.6)
+    act(() => {
+      window.dispatchEvent(new Event('click'))
+    })
     act(() => ctrl.play('correct'))
     expect(FakeAudio.instances).toHaveLength(0)
     expect(fetchSpy).not.toHaveBeenCalled()
   })
 
   it('turning on starts looped ambient at the music volume from the base URL', () => {
+    saveOff()
     renderSound()
     act(() => ctrl.setOn(true))
     expect(FakeAudio.instances).toHaveLength(1)
@@ -70,6 +92,7 @@ describe('sound state', () => {
   })
 
   it('play() does nothing while off and constructs one cached Audio per effect while on', () => {
+    saveOff()
     renderSound()
     act(() => ctrl.play('badge'))
     expect(FakeAudio.instances).toHaveLength(0)
@@ -83,6 +106,7 @@ describe('sound state', () => {
   })
 
   it('volume changes apply immediately to existing audio', () => {
+    saveOff()
     renderSound()
     act(() => ctrl.setOn(true))
     act(() => ctrl.play('hint'))
@@ -95,6 +119,7 @@ describe('sound state', () => {
   })
 
   it('turning off pauses ambient and later play() does nothing', () => {
+    saveOff()
     renderSound()
     act(() => ctrl.setOn(true))
     const ambient = FakeAudio.instances[0]
@@ -128,14 +153,23 @@ describe('sound state', () => {
     renderSound()
     act(() => ctrl.setOn(true))
     act(() => ctrl.setMusic(0.25))
-    expect(loadProgress().sound).toEqual({ on: true, music: 0.25, effects: 0.6 })
+    expect(loadProgress().sound).toEqual({ ...DEFAULT_SOUND, music: 0.25 })
     expect(Object.keys(localStorage)).toEqual([PROGRESS_KEY])
   })
 
   it('old saved progress without sound loads with the default', () => {
     const { sound: _sound, ...old } = defaultProgress()
     localStorage.setItem(PROGRESS_KEY, JSON.stringify(old))
-    expect(loadProgress().sound).toEqual({ on: false, music: 0.4, effects: 0.6 })
+    expect(loadProgress().sound).toEqual(DEFAULT_SOUND)
+  })
+
+  it('a save from before the separate switches gets the default: there was no sound to turn off then', () => {
+    localStorage.setItem(
+      PROGRESS_KEY,
+      JSON.stringify({ ...defaultProgress(), xp: 20, sound: { on: false, music: 0.3, effects: 0.6 } }),
+    )
+    expect(loadProgress().sound).toEqual({ ...DEFAULT_SOUND, music: 0.3 })
+    expect(loadProgress().xp).toBe(20)
   })
 
   it('clamps saved volumes to 0-1', () => {
@@ -143,7 +177,7 @@ describe('sound state', () => {
       PROGRESS_KEY,
       JSON.stringify({ ...defaultProgress(), sound: { on: true, music: 7, effects: -2 } }),
     )
-    expect(loadProgress().sound).toEqual({ on: true, music: 1, effects: 0 })
+    expect(loadProgress().sound).toEqual({ ...DEFAULT_SOUND, music: 1, effects: 0 })
   })
 })
 
@@ -220,7 +254,108 @@ describe('restoring a saved ON choice', () => {
   })
 })
 
+describe('separate switches', () => {
+  it('music off keeps the effects, and starts again when switched back on', () => {
+    saveOff()
+    renderSound()
+    act(() => ctrl.setOn(true))
+    const ambient = FakeAudio.instances[0]
+    act(() => ctrl.setMusicOn(false))
+    expect(ambient.pause).toHaveBeenCalledTimes(1)
+    act(() => ctrl.play('correct'))
+    expect(FakeAudio.instances.some((a) => a.src.endsWith('correct.mp3'))).toBe(true)
+    act(() => ctrl.setMusicOn(true))
+    expect(ambient.play).toHaveBeenCalledTimes(2)
+  })
+
+  it('effects off keeps the music', () => {
+    saveOff()
+    renderSound()
+    act(() => ctrl.setOn(true))
+    act(() => ctrl.setEffectsOn(false))
+    act(() => ctrl.play('correct'))
+    expect(FakeAudio.instances).toHaveLength(1)
+    expect(FakeAudio.instances[0].pause).not.toHaveBeenCalled()
+  })
+
+  it('with music switched off, a first click starts no music, and turning sound on does not either', () => {
+    localStorage.setItem(
+      PROGRESS_KEY,
+      JSON.stringify({ ...defaultProgress(), sound: { ...DEFAULT_SOUND, musicOn: false } }),
+    )
+    renderSound()
+    act(() => {
+      window.dispatchEvent(new Event('click'))
+    })
+    act(() => ctrl.setOn(false))
+    act(() => ctrl.setOn(true))
+    expect(FakeAudio.instances).toHaveLength(0)
+  })
+})
+
+describe('button tick', () => {
+  function renderButton(extra: object = {}) {
+    render(
+      <SoundProvider>
+        <Probe />
+        <button data-click-sound {...extra}>go</button>
+        <button>plain</button>
+      </SoundProvider>,
+    )
+  }
+  const ticks = () => FakeAudio.instances.filter((a) => a.src.endsWith('click.mp3'))
+
+  it('main buttons tick; other buttons and disabled ones do not', () => {
+    renderButton()
+    fireEvent.click(screen.getByText('plain'))
+    expect(ticks()).toHaveLength(0)
+    fireEvent.click(screen.getByText('go'))
+    expect(ticks()).toHaveLength(1)
+  })
+
+  it('a disabled button is silent', () => {
+    renderButton({ 'aria-disabled': true })
+    fireEvent.click(screen.getByText('go'))
+    expect(ticks()).toHaveLength(0)
+  })
+
+  it('gives way to the result the same press caused', () => {
+    renderButton({ onClick: () => ctrl.play('correct') })
+    fireEvent.click(screen.getByText('go'))
+    expect(ticks()).toHaveLength(0)
+  })
+})
+
+describe('background tab', () => {
+  it('pauses the music while hidden and resumes it after', () => {
+    saveOff()
+    renderSound()
+    act(() => ctrl.setOn(true))
+    const a = FakeAudio.instances[0]
+    const hidden = vi.spyOn(document, 'hidden', 'get').mockReturnValue(true)
+    act(() => {
+      document.dispatchEvent(new Event('visibilitychange'))
+    })
+    expect(a.pause).toHaveBeenCalledTimes(1)
+    hidden.mockReturnValue(false)
+    act(() => {
+      document.dispatchEvent(new Event('visibilitychange'))
+    })
+    expect(a.play).toHaveBeenCalledTimes(2)
+    hidden.mockRestore()
+  })
+})
+
+describe('sound files', () => {
+  it('has every file the code asks for', () => {
+    for (const f of ['ambient', 'correct', 'try-again', 'unlock', 'badge', 'hint', 'click']) {
+      expect(existsSync(`public/sounds/${f}.mp3`), f).toBe(true)
+    }
+  })
+})
+
 describe('SoundToggle in the nav', () => {
+  beforeEach(saveOff)
   function renderNav() {
     return render(
       <MemoryRouter>
@@ -238,7 +373,7 @@ describe('SoundToggle in the nav', () => {
     expect(btn).toHaveAttribute('aria-expanded', 'false')
     expect(btn.querySelector('svg')).toHaveAttribute('aria-hidden', 'true')
     expect(document.getElementById('main-nav-list')!.contains(btn)).toBe(false)
-    expect(screen.queryByLabelText('Music')).toBeNull()
+    expect(screen.queryByLabelText('Music volume')).toBeNull()
   })
 
   it('the trigger is named "Sound settings" and describes the state as text', () => {
@@ -255,11 +390,11 @@ describe('SoundToggle in the nav', () => {
     renderNav()
     fireEvent.click(trigger('Sound settings'))
     const toggle = screen.getByRole('button', { name: 'Sound', pressed: false })
-    expect(screen.queryByLabelText('Music')).toBeNull()
+    expect(screen.queryByLabelText('Music volume')).toBeNull()
     fireEvent.click(toggle)
     expect(screen.getByRole('button', { name: 'Sound', pressed: true })).toBeInTheDocument()
-    const music = screen.getByLabelText('Music') as HTMLInputElement
-    const effects = screen.getByLabelText('Effects') as HTMLInputElement
+    const music = screen.getByLabelText('Music volume') as HTMLInputElement
+    const effects = screen.getByLabelText('Effects volume') as HTMLInputElement
     expect(music).toHaveAttribute('name', 'music') // L1
     expect(effects).toHaveAttribute('name', 'effects')
     for (const el of [music, effects]) {
@@ -270,10 +405,16 @@ describe('SoundToggle in the nav', () => {
     }
     expect(music.value).toBe('40')
     expect(effects.value).toBe('60')
+    fireEvent.click(screen.getByRole('checkbox', { name: 'Music' }))
+    expect(music).toBeDisabled()
+    expect(loadProgress().sound).toMatchObject({ on: true, musicOn: false, effectsOn: true })
+    fireEvent.click(screen.getByRole('checkbox', { name: 'Music' }))
+    fireEvent.click(screen.getByRole('checkbox', { name: 'Effects' }))
+    expect(loadProgress().sound).toMatchObject({ musicOn: true, effectsOn: false })
     fireEvent.change(music, { target: { value: '15' } })
     expect(loadProgress().sound.music).toBe(0.15)
     fireEvent.click(screen.getByRole('button', { name: 'Sound', pressed: true }))
-    expect(screen.queryByLabelText('Music')).toBeNull()
+    expect(screen.queryByLabelText('Music volume')).toBeNull()
   })
 
   it('the toggle keeps one visible name, "Sound"; aria-pressed and the icon show the state (B9)', () => {
@@ -293,10 +434,10 @@ describe('SoundToggle in the nav', () => {
     const btn = trigger('Sound settings')
     fireEvent.click(btn)
     fireEvent.click(screen.getByRole('button', { name: 'Sound', pressed: false }))
-    const music = screen.getByLabelText('Music')
+    const music = screen.getByLabelText('Music volume')
     music.focus()
     fireEvent.keyDown(music, { key: 'Escape' })
-    expect(screen.queryByLabelText('Music')).toBeNull()
+    expect(screen.queryByLabelText('Music volume')).toBeNull()
     const closed = screen.getByRole('button', { name: 'Sound settings', expanded: false })
     expect(closed).toHaveFocus()
   })
@@ -330,6 +471,7 @@ describe('SoundToggle in the nav', () => {
 
 describe('provider lifecycle', () => {
   it('pauses ambient on unmount', () => {
+    saveOff()
     const { unmount } = renderSound()
     act(() => ctrl.setOn(true))
     const ambient = FakeAudio.instances[0]

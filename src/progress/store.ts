@@ -10,7 +10,8 @@ export type Progress = {
   streak: { count: number; lastDay: string | null };
   labBacklog: string[];
   labStories: LabStory[];
-  sound: { on: boolean; music: number; effects: number };
+  /** `on` is the master switch; music and effects each have their own switch and volume. */
+  sound: { on: boolean; musicOn: boolean; effectsOn: boolean; music: number; effects: number };
   /** Per-level progress by level id. */
   levels: Record<string, { tasksDone: string[]; quizPassed: boolean }>;
   /** Expert mode item ids answered correctly. */
@@ -24,6 +25,9 @@ export type Progress = {
 };
 
 export const PROGRESS_KEY = 'bqa.progress.v1';
+
+/** Sound is on for a new visitor (it starts on their first click or key press). */
+export const DEFAULT_SOUND: Progress['sound'] = { on: true, musicOn: true, effectsOn: true, music: 0.4, effects: 0.6 };
 
 const ProgressSchema = z.object({
   version: z.literal(1),
@@ -48,12 +52,22 @@ const ProgressSchema = z.object({
   sound: z
     .object({
       on: z.boolean(),
+      musicOn: z.boolean().optional(),
+      effectsOn: z.boolean().optional(),
       music: z.number().finite().transform((v) => Math.min(1, Math.max(0, v))),
       effects: z.number().finite().transform((v) => Math.min(1, Math.max(0, v))),
     })
-    .default({ on: false, music: 0.4, effects: 0.6 })
+    // Saves without the separate switches were made before the site had any sound files, so their
+    // `on` was never a real choice: they get the default.
+    .transform((s) => ({
+      ...s,
+      on: s.musicOn === undefined ? DEFAULT_SOUND.on : s.on,
+      musicOn: s.musicOn ?? true,
+      effectsOn: s.effectsOn ?? true,
+    }))
+    .default(DEFAULT_SOUND)
     // a malformed value (null, wrong shape) must not wipe the rest of the save
-    .catch({ on: false, music: 0.4, effects: 0.6 }),
+    .catch(DEFAULT_SOUND),
   // default keeps older saved v1 data loadable; a malformed value must not wipe the save
   levels: z
     .record(z.string(), z.object({ tasksDone: z.array(z.string()), quizPassed: z.boolean() }))
@@ -78,7 +92,7 @@ export function defaultProgress(): Progress {
     streak: { count: 0, lastDay: null },
     labBacklog: [],
     labStories: [],
-    sound: { on: false, music: 0.4, effects: 0.6 },
+    sound: { ...DEFAULT_SOUND },
     levels: {},
     expertDone: [],
     challengesDone: [],

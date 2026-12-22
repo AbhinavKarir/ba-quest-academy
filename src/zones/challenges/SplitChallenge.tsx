@@ -110,11 +110,12 @@ export function SplitChallenge({ challenge }: { challenge: SplitChallengeData })
     const w = wrongSlices(challenge, placement)
     if (w.length === 0) {
       const xp = pass(challenge.id).xpGained
-      if (xp > 0) play('correct')
+      play('correct')
       setWrong([])
       setMessage({ kind: 'pass', xp })
       setEnded('passed')
     } else {
+      play('try-again')
       setWrong(w)
       setMessage({ kind: 'fail', names: w.map((id) => shortName(placeLabel(id))), attempt: fails + 1 })
       setFails(fails + 1)
