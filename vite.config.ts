@@ -8,6 +8,8 @@ export default defineConfig({
   base: '/ba-quest-academy/',
   plugins: [react(), fontPreload()],
   test: {
+    // The name-list checks run thousands of names through a real database and are slow on CI.
+    testTimeout: 30_000,
     environment: 'jsdom',
     setupFiles: ['./src/test/setup.ts'],
     css: false,
