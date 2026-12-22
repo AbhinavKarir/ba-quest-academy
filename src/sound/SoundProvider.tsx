@@ -125,13 +125,13 @@ export function SoundProvider({ children }: { children: ReactNode }) {
     }
   }, [state.on, state.musicOn])
 
-  // Main buttons (src/ui/Button) make a soft tick.
+  // Every link and button makes a soft tick.
   useEffect(() => {
     // Decided before the button's own handler runs, because the press may disable the button;
     // played after it, so a result sound can take the tick's place.
     let live = false
     const before = (e: Event) => {
-      const el = (e.target as Element | null)?.closest?.('[data-click-sound]')
+      const el = (e.target as Element | null)?.closest?.('a[href], button, summary')
       live = !!el && el.getAttribute('aria-disabled') !== 'true'
     }
     const after = () => {

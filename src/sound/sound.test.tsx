@@ -298,19 +298,24 @@ describe('button tick', () => {
     render(
       <SoundProvider>
         <Probe />
-        <button data-click-sound {...extra}>go</button>
-        <button>plain</button>
+        <button {...extra}>go</button>
+        <a href="#/toolkit">Toolkit</a>
+        <p>plain</p>
       </SoundProvider>,
     )
   }
   const ticks = () => FakeAudio.instances.filter((a) => a.src.endsWith('click.mp3'))
 
-  it('main buttons tick; other buttons and disabled ones do not', () => {
+  it.each(['go', 'Toolkit'])('ticks on “%s”, a button or a link', (name) => {
+    renderButton()
+    fireEvent.click(screen.getByText(name))
+    expect(ticks()).toHaveLength(1)
+  })
+
+  it('the rest of the page is silent', () => {
     renderButton()
     fireEvent.click(screen.getByText('plain'))
     expect(ticks()).toHaveLength(0)
-    fireEvent.click(screen.getByText('go'))
-    expect(ticks()).toHaveLength(1)
   })
 
   it('a disabled button is silent', () => {
@@ -492,9 +497,10 @@ describe('provider lifecycle', () => {
         <button>outside</button>
       </SoundProvider>,
     )
+    const music = () => FakeAudio.instances.filter((a) => a.src.endsWith('ambient.mp3'))
     fireEvent.click(screen.getByText('inside'))
-    expect(FakeAudio.instances).toHaveLength(0)
+    expect(music()).toHaveLength(0)
     fireEvent.click(screen.getByText('outside'))
-    expect(FakeAudio.instances).toHaveLength(1)
+    expect(music()).toHaveLength(1)
   })
 })

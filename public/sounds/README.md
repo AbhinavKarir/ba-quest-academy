@@ -5,7 +5,7 @@ Sound is on for a new visitor and starts on their first click or key press (brow
 | File | Plays when | Length |
 | --- | --- | --- |
 | `ambient.mp3` | Background music, looping | 64 seconds, plus half a second of overlap at each end (see `LOOP_START` in `src/sound/sound.ts`) |
-| `click.mp3` | A main button is pressed | under 0.3 seconds |
+| `click.mp3` | A link or button is pressed | under 0.3 seconds |
 | `hint.mp3` | “More” opens on a coach card | 1 second |
 | `correct.mp3` | An answer or story is right | 1 second |
 | `try-again.mp3` | An answer or story is not right yet | 1 second |

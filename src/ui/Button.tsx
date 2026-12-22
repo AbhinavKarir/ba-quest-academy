@@ -34,7 +34,6 @@ export function Button(props: Props) {
     'aria-describedby': describedBy,
     'aria-label': ariaLabel,
     onClick: handle,
-    'data-click-sound': true,
   } as const
   if (props.as === 'a') {
     // An <a> without href is not a link to assistive tech, so a disabled one says so explicitly.

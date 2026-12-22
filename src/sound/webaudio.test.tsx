@@ -110,7 +110,7 @@ it('a button that its own press disables still ticks', () => {
     const { setMusicOn } = useSound()
     useEffect(() => setMusicOn(false), [setMusicOn])
     return (
-      <button data-click-sound aria-disabled={off || undefined} onClick={() => flushSync(() => setOff(true))}>
+      <button aria-disabled={off || undefined} onClick={() => flushSync(() => setOff(true))}>
         go
       </button>
     )
