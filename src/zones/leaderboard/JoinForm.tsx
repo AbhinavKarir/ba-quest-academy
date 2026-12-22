@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type FormEvent, type MutableRefObject, type RefObject } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState, type FormEvent, type MutableRefObject, type RefObject } from 'react'
 import { Link } from 'react-router-dom'
 import type { Identity } from '../../leaderboard/identity'
 import { joinAndBackfill } from '../../leaderboard/sync'
@@ -128,8 +128,9 @@ export function JoinForm({ pending, sendingRef, onJoined }: Props) {
     setCls(pending.cls ?? '')
   }
 
+  // A layout effect, so the error and the focus move arrive together, never one before the other.
   const focusNext = useRef<'nickname' | 'class' | null>(null)
-  useEffect(() => {
+  useLayoutEffect(() => {
     const target = focusNext.current
     if (!target) return
     focusNext.current = null
