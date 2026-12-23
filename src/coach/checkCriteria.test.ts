@@ -42,7 +42,7 @@ describe('checkCriteria', () => {
     expect(ids(GOOD + '\nAnd I get an email')).toEqual(['ac-one-outcome']);
   });
   it('And before Then does not count as an outcome', () => {
-    expect(ids('Given a\nAnd b\nWhen c\nAnd d\nThen e')).toEqual([]);
+    expect(ids('Given my card is active\nAnd I am abroad\nWhen I pay\nAnd I enter my PIN\nThen it is approved')).toEqual([]);
   });
   it('recognises bulleted and numbered criteria', () => {
     for (const b of ['- ', '* ', '\u2022 ', '1. ', '2) ', '10. ']) {
@@ -86,7 +86,7 @@ describe('checkCriteria', () => {
   });
   it('every ac-* rule example is a clean criterion set', () => {
     const acRules = RULES.filter((r) => r.id.startsWith('ac-'));
-    expect(acRules.length).toBe(3);
+    expect(acRules.length).toBe(4);
     for (const r of acRules) expect(checkCriteria(r.example), r.id).toEqual([]);
   });
 });
@@ -133,7 +133,7 @@ describe('performance', () => {
     expect(f.map((x) => x.ruleId)).toEqual(expect.arrayContaining(['ac-one-outcome', 'unambiguous']));
   });
   it('a 10,000+ character punctuation-run word is fast', () => {
-    const long = 'Given a\nWhen b\nThen ' + '.'.repeat(10000) + 'x, ' + ','.repeat(10000);
+    const long = 'Given my card is active\nWhen I pay\nThen ' + '.'.repeat(10000) + 'paid, ' + ','.repeat(10000);
     checkCriteria(long);
     const s = performance.now();
     const f = checkCriteria(long);
@@ -160,9 +160,9 @@ describe('wellFormedCriteria', () => {
   it('counts criteria with a sound Given/When/Then structure', () => {
     expect(wellFormedCriteria('')).toBe(0);
     expect(wellFormedCriteria('G')).toBe(0);
-    expect(wellFormedCriteria('Given x, When y, Then z')).toBe(1);
-    expect(wellFormedCriteria('Given x\nWhen y\nThen z\n\nG')).toBe(1);
-    expect(wellFormedCriteria('Given a\nWhen b\nThen c\n\nGiven d\nWhen e\nThen f')).toBe(2);
+    expect(wellFormedCriteria('Given I pay, When it clears, Then I see it')).toBe(1);
+    expect(wellFormedCriteria('Given I pay\nWhen it clears\nThen I see it\n\nG')).toBe(1);
+    expect(wellFormedCriteria('Given I pay\nWhen it clears\nThen I see it\n\nGiven I owe\nWhen it is late\nThen I am told')).toBe(2);
   });
 });
 
@@ -187,5 +187,67 @@ describe('placeholder', () => {
   it('criteria without angle-bracket tokens are unaffected', () => {
     expect(checkCriteria(GOOD)).toEqual([]);
     expect(ids('Given my balance is < 100, When a bill is due, Then I get a warning.')).toEqual([]);
+  });
+});
+
+describe('empty and broken criteria say what is missing', () => {
+  const ac = (t: string) => checkCriteria(t).find((f) => f.ruleId === 'ac-structure');
+  it.each([
+    ['Given, When, Then', 'This criterion has nothing after “Given”, “When” and “Then”.'],
+    ['Given a bill When pay Then', 'This criterion has nothing after “Then”.'],
+    ['Given x, When y, Then z', 'This criterion has nothing after “Given”, “When” and “Then”.'],
+    ['Given a bill is due, When I pay it.', 'This criterion is missing its Then.'],
+    ['Then it is paid', 'This criterion is missing its Given and When.'],
+    ['When I pay it, Given a bill is due, Then it shows as paid.', 'This criterion has its parts out of order.'],
+    ['It should be paid', 'This criterion is not in Given, When, Then form.'],
+  ])('%s', (text, message) => {
+    expect(ac(text)?.message).toBe(message);
+    expect(ac(text)?.fix.startsWith(message)).toBe(true);
+    expect(wellFormedCriteria(text)).toBe(0);
+  });
+  it('names each criterion by number when there are several', () => {
+    const text = [
+      'Given a bill is due, When I pay it, Then it shows as paid.',
+      'Given a bill is late, When I open it.',
+      'Given a bill is paid, When I open it, Then I see the date.',
+      'When I cancel, Given a payment is pending, Then it is not sent.',
+    ].join('\n');
+    expect(ac(text)?.message).toBe('Criterion 2 is missing its Then. Criterion 4 has its parts out of order.');
+    expect(wellFormedCriteria(text)).toBe(2);
+  });
+  it('a one-line When, Then after a finished criterion counts as the next one', () => {
+    expect(ac('Given a bill is due, When I pay it, Then it shows as paid.\nWhen I cancel, then it is not sent.')?.message).toBe('Criterion 2 is missing its Given.');
+  });
+  it('sums up when every criterion has the same problem, and stops listing after three', () => {
+    expect(ac('- The total drops\n\n- The coupon expires')?.message).toBe('None of these criteria are in Given, When, Then form.');
+    const text = `${GOOD}\n${'Given a bill is late\n'.repeat(5)}`;
+    expect(ac(text)?.message).toMatch(/^Criterion 2 .* Criterion 4 is missing its When and Then\. 2 more need the same check\.$/);
+  });
+  it('names the criterion that has two outcomes', () => {
+    expect(checkCriteria(`${GOOD}\n\n${GOOD}\nAnd I get an email`)[0].message).toContain('Criterion 2 has more than one outcome');
+  });
+  it('blank lines between the parts and bold keywords are fine', () => {
+    expect(checkCriteria('Given a valid coupon\n\nWhen I apply it\n\nThen the total drops by 10%')).toEqual([]);
+    expect(checkCriteria('**Given** a valid coupon\n**When** I apply it\n**Then** the total drops by 10%')).toEqual([]);
+  });
+});
+
+describe('ac-untestable', () => {
+  const g = (then: string) => `Given I am signed in, When I send money, Then ${then}`;
+  it.each(['it works.', 'everything works', 'the app works', 'the transfer should work', 'it is processed properly', 'it works as expected', 'the experience is good.', 'I am sent to a page that works correctly'])(
+    'flags "%s" and does not count it as sound',
+    (then) => {
+      expect(ids(g(then))).toContain('ac-untestable');
+      expect(wellFormedCriteria(g(then))).toBe(0);
+    },
+  );
+  it.each(['it works the same day.', 'my old password stops working', 'my balance shows $30', 'I see the works by that artist', 'the shop is open until 9 pm'])(
+    'leaves "%s" alone',
+    (then) => {
+      expect(ids(g(then))).toEqual([]);
+    },
+  );
+  it('reads only the result, not the Given or When', () => {
+    expect(ids('Given my card works properly, When I pay, Then I see a receipt.')).toEqual([]);
   });
 });

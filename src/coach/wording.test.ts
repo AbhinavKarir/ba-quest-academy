@@ -88,6 +88,33 @@ describe('atomic', () => {
   });
 });
 
+describe('atomic: two actions, not two nouns', () => {
+  it.each([
+    'see the date and amount of each payment',
+    'see my income and expenses for the month',
+    'search for flights by date and destination',
+    'choose a morning or evening appointment',
+    'see bus and train times together',
+    'update my phone and email address',
+    'see deposits and transfer fees',
+    'compare fixed and variable rates',
+  ])('"%s" is one feature', (m) => {
+    expect(find(story(m), 'atomic'), m).toBeUndefined();
+  });
+  it.each([
+    ['pay my bill and download my statement', 'and download'],
+    ['book a visit and message my doctor', 'and message'],
+    ['search and filter transactions', 'and filter'],
+    ['see my balance and then transfer my savings', 'and transfer'],
+    ['see my balance and i also want to pay a bill', 'and pay'],
+    ['rename our account, set a limit', ', set'],
+  ])('"%s" is two, and the card names the join', (m, join) => {
+    const f = find(story(m), 'atomic');
+    expect(f?.message).toContain(`“${join}”`);
+    expect(f?.fix).toContain(`“${join}”`);
+  });
+});
+
 describe('minimal', () => {
   it('brackets, e.g., see mockup, or two sentences give a likely finding', () => {
     for (const m of [
@@ -217,7 +244,7 @@ describe('metadata', () => {
 
 describe('performance', () => {
   it('10,000-character input finishes in under 50 ms', () => {
-    const long = ('As a customer, I want to ' + 'view stuff and things (see mockup) click. '.repeat(300)).slice(0, 10000);
+    const long = ('As a customer, I want to ' + 'view stuff and pay things (see mockup) click. '.repeat(300)).slice(0, 10000);
     expect(long.length).toBe(10000);
     checkStory(long); // warm-up
     const s = performance.now();

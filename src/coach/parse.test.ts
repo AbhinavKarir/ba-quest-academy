@@ -1,3 +1,4 @@
+import { checkStory } from './checkStory';
 import { describe, it, expect } from 'vitest';
 import { parseStory } from './parse';
 import { normalize } from './normalize';
@@ -147,5 +148,29 @@ describe('stub reasons', () => {
   });
   it('keeps a short real reason', () => {
     expect(parseStory('As a client, I want x, so that fraud stops').ends).toBe('fraud stops');
+  });
+});
+
+describe('ordinary openings', () => {
+  const REST = 'to dispute a charge, so that I get my money back.';
+  it.each([
+    `As a cardholder, I'd like ${REST}`,
+    `As a cardholder, I\u2019d like ${REST}`,
+    `As a cardholder, I wish ${REST}`,
+    `As a cardholder, I'd love ${REST}`,
+    `As the owner of a small shop, I want ${REST}`,
+    `User story: As a cardholder, I want ${REST}`,
+    `Story 2 - As a cardholder, I want ${REST}`,
+    `- As a cardholder, I want ${REST}`,
+    `1. As a cardholder, I want ${REST}`,
+    `"As a cardholder, I want ${REST}"`,
+    `\u201CAs a cardholder, I want ${REST}\u201D`,
+  ])('%s', (text) => {
+    expect(parseStory(text)).toMatchObject({ templateMatched: true, means: 'dispute a charge', ends: 'I get my money back', meansAction: true });
+    expect(checkStory(text, { template: 'connextra-with-ends' })).toEqual([]);
+  });
+  it('still needs a role and a want', () => {
+    expect(parseStory('User story: I want to pay.').templateMatched).toBe(false);
+    expect(parseStory('As the owner, pay a bill.').templateMatched).toBe(false);
   });
 });

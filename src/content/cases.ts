@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import type { Reference } from './schema';
 import { loadReferences } from './load';
+import { ExpectSchema } from './levelSchema';
 import { shortKey } from './levels';
 import { checkSource, parseWith, text } from './zoneShared';
 
@@ -18,6 +19,8 @@ export const CaseStudySchema = z
         prompt: text,
         kind: z.literal('story+criteria'),
         count: z.union([z.literal(2), z.literal(3)]),
+        /** What every story in the case has to be about. */
+        expect: ExpectSchema.optional(),
       })
       .strict(),
     model: z.array(z.object({ story: text, criteria: text, why: text }).strict()),

@@ -10,6 +10,7 @@ import { Button, Panel, SourceLink } from '../../ui'
 import { sourceLabel } from '../levels/sourceLabel'
 import { NotFound } from '../placeholder/Placeholder'
 import { evaluateDraft, findRepeats, type CaseDraft, type Repeat } from './evaluate'
+import { showAdvice } from '../practice/showAdvice'
 import { StoryEditor } from './StoryEditor'
 import { useCasePass } from './useCasePass'
 import styles from './Cases.module.css'
@@ -84,9 +85,12 @@ function CasePage({ data }: { data: CaseData }) {
           ? { question: questionRef, model: modelRef }[target].current
           : fields.current[target]
     el?.focus()
+    // The coach's advice for that box, so it is on screen as well.
+    const summaryId = el instanceof HTMLTextAreaElement ? el.getAttribute('aria-describedby') : null
+    if (summaryId) showAdvice(summaryId)
   })
 
-  const evals = drafts.map(evaluateDraft)
+  const evals = drafts.map((d) => evaluateDraft(d, data.task.expect))
 
   function check() {
     setTick((t) => t + 1)

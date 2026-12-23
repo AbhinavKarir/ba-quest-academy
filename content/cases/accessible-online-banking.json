@@ -27,7 +27,15 @@
   "task": {
     "prompt": "Write 3 user stories with acceptance criteria for the new dashboard. Balance Priya’s needs, Grace’s accessibility goal and Marc’s launch plans.",
     "kind": "story+criteria",
-    "count": 3
+    "count": 3,
+    "expect": {
+      "story": [
+        {"idea": "the dashboard or how someone uses it", "words": ["dashboard", "tile", "dashboard*", "tile*", "drag*", "keyboard*", "focus*", "banner*", "icon*", "account*", "control*", "reorder*", "rearrang*", "move*", "mouse", "screen reader*", "tap*", "target*", "savings", "campaign*", "click*", "button*", "tab", "pixel*"]}
+      ],
+      "criteria": [
+        {"idea": "the dashboard or how someone uses it", "words": ["dashboard", "tile", "dashboard*", "tile*", "drag*", "keyboard*", "focus*", "banner*", "icon*", "account*", "control*", "reorder*", "rearrang*", "move*", "mouse", "screen reader*", "tap*", "target*", "savings", "campaign*", "click*", "button*", "tab", "pixel*"]}
+      ]
+    }
   },
   "model": [
     {

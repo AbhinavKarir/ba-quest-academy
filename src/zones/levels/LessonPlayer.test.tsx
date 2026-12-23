@@ -44,7 +44,7 @@ const PASSING_L1_B = 'As a bakery owner, I want to see my account balance, so th
 const PASSING_L5 = 'As a credit card holder, I want to confirm that a flagged purchase was mine, so that my card keeps working.'
 const GWT = 'Given a purchase looks unusual, When the bank flags it, Then I get an alert'
 const PASSING_L1_HINT =
-  'As a business owner, I want to see my account balance and recent payments, so that I know if I can pay my supplier.'
+  'As a business owner, I want to see my account balance easily, so that I know if I can pay my supplier.'
 const CLEAN_L3 =
   'As a customer, I want to send money to a friend using their email address, so that I can pay them back for concert tickets.'
 const NOTE = 'Continue unlocks when your story passes the check.'
@@ -257,14 +257,14 @@ describe('LessonPlayer: task steps', () => {
       vi.advanceTimersByTime(5000)
     })
     // the live coach updates, but nothing is recorded until the learner checks.
-    expect(screen.getByTestId('coach-summary')).toHaveTextContent('Coach: nothing to fix')
+    expect(screen.getByTestId('coach-summary')).toHaveTextContent('Coach: structure passed')
     expectDisabled(continueBtn())
     expect(loadProgress().xp).toBe(0)
     expect(play).not.toHaveBeenCalled()
 
     fireEvent.click(checkBtn())
     expect(screen.getByText('+20')).toBeInTheDocument()
-    expect(screen.getByText('The coach found nothing to fix.')).toBeInTheDocument()
+    expect(screen.getByText('The structure is right. Read it once more: is it what this person needs?')).toBeInTheDocument()
     expectEnabled(continueBtn())
     expect(continueBtn()).not.toHaveAttribute('aria-describedby')
     expect(loadProgress().xp).toBe(20)
@@ -289,7 +289,7 @@ describe('LessonPlayer: task steps', () => {
     expectEnabled(continueBtn())
     fireEvent.change(screen.getByLabelText('Your story'), { target: { value: PASSING_L1 } })
     settle()
-    expect(screen.getByTestId('coach-summary')).toHaveTextContent('Coach: nothing to fix')
+    expect(screen.getByTestId('coach-summary')).toHaveTextContent('Coach: structure passed')
     expect(loadProgress().xp).toBe(20)
     expect(play).toHaveBeenCalledTimes(2)
   })
@@ -336,7 +336,7 @@ describe('LessonPlayer: task steps', () => {
     fireEvent.click(checkBtn())
     expect(screen.getByText('+20')).toBeInTheDocument()
     expect(screen.getByText('Nothing left that blocks you. The hints below are still worth a look.')).toBeInTheDocument()
-    expect(screen.queryByText('The coach found nothing to fix.')).toBeNull()
+    expect(screen.queryByText('The structure is right. Read it once more: is it what this person needs?')).toBeNull()
     expect(screen.getByTestId('coach-summary')).toHaveTextContent('Coach: 0 to fix, 1 worth a look')
   })
 
@@ -362,7 +362,7 @@ describe('LessonPlayer: task steps', () => {
     fireEvent.change(screen.getByLabelText('Your story'), { target: { value: 'As a business owner' } })
     settle()
     expect(screen.queryByText('Task passed.')).toBeNull()
-    expect(screen.queryByText('The coach found nothing to fix.')).toBeNull()
+    expect(screen.queryByText('The structure is right. Read it once more: is it what this person needs?')).toBeNull()
     expect(screen.getByText('Task done.')).toBeInTheDocument()
     expectEnabled(continueBtn())
     // Back to a passing story: no claim either way until checked; no "Task done." needed while it passes.
@@ -522,7 +522,7 @@ describe('LessonPlayer: task audit fixes', () => {
     expect(liveTexts()).toEqual([])
     fireEvent.change(screen.getByLabelText('Your story'), { target: { value: PASSING_L1 } })
     fireEvent.click(checkBtn())
-    expect(liveTexts()).toEqual(['+20Task passed.The coach found nothing to fix.'])
+    expect(liveTexts()).toEqual(['+20Task passed.The structure is right. Read it once more: is it what this person needs?'])
   })
 
   it('aria-invalid comes only from a Check, and an edit clears it (B13)', () => {

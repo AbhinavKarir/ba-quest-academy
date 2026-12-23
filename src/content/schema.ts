@@ -18,6 +18,8 @@ export const RuleDefSchema = z.object({
   words: z.array(text).optional(),
   /** atomic only: a comma followed by one of these verbs joins two actions ("rename it, set a limit"). */
   commaVerbs: z.array(text).optional(),
+  /** atomic only: verbs that are often nouns ("transfer"), so they need an object or another verb beside them. */
+  nounVerbs: z.array(text).optional(),
 });
 
 export type RuleDef = z.infer<typeof RuleDefSchema>;

@@ -1,5 +1,6 @@
 import { z, type ZodType } from 'zod';
 import { RULES } from '../coach/rules';
+import { ExpectSchema } from './levelSchema';
 import { shortKey } from './levels';
 import { checkUnique, IdText, parseWith, posInt, text } from './zoneShared';
 
@@ -13,6 +14,8 @@ export const FixChallengeSchema = z
     prompt: text,
     starter: text,
     mustClear: z.array(text).min(1, { message: 'must list at least 1 rule id when present' }).optional(),
+    /** What the rewrite has to be about. */
+    expect: ExpectSchema.optional(),
     explain: text,
   })
   .strict();

@@ -7,11 +7,12 @@
 .layout {
   display: grid;
   grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
-  /* DOM order is form, coach, backlog (phone reading order); on desktop the backlog sits under the form. */
+  /* DOM order is form, coach, INVEST, backlog (phone reading order); on desktop the last two sit under the form. */
   grid-template-areas:
     'form coach'
+    'invest coach'
     'backlog coach';
-  grid-template-rows: auto 1fr;
+  grid-template-rows: auto auto 1fr;
   column-gap: 48px;
   row-gap: 0;
   padding-top: 16px;
@@ -84,6 +85,7 @@
 }
 
 .invest {
+  grid-area: invest;
   margin: 20px 0 0;
   padding: 16px 18px 18px;
   border: 2px solid var(--line);
@@ -243,11 +245,13 @@
     grid-template-areas:
       'form'
       'coach'
+      'invest'
       'backlog';
     grid-template-rows: auto;
     row-gap: 32px;
   }
 
+  .invest,
   .backlog {
     margin-top: 0;
   }

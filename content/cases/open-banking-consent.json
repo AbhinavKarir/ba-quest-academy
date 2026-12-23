@@ -27,7 +27,15 @@
   "task": {
     "prompt": "Write 3 user stories with acceptance criteria for Northbank’s first consent release. Balance Amir’s wish for speed and proof, Lena’s clear consent and Raj’s short journey.",
     "kind": "story+criteria",
-    "count": 3
+    "count": 3,
+    "expect": {
+      "story": [
+        {"idea": "an app’s access to banking data", "words": ["app", "data", "apps", "access*", "consent*", "shar*", "connect*", "disconnect*", "withdraw*", "permission*", "revok*", "information"]}
+      ],
+      "criteria": [
+        {"idea": "an app’s access to banking data", "words": ["app", "data", "apps", "access*", "consent*", "shar*", "connect*", "disconnect*", "withdraw*", "permission*", "revok*", "information"]}
+      ]
+    }
   },
   "model": [
     {

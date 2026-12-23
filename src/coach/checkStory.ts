@@ -1,5 +1,5 @@
 import { normalize } from './normalize';
-import { parseStory } from './parse';
+import { parseStory, withoutLead } from './parse';
 import { getRule } from './rules';
 import { finding } from './finding';
 import { countWords, foundWords } from './wordMatch';
@@ -46,11 +46,50 @@ function hasSentenceBreak(text: string): boolean {
  * only when the next word is an action verb from atomic's own commaVerbs list, so "my balance, including
  * pending purchases" or "my statement, sorted by date" stay quiet. Split on commas only: linear.
  */
-function commaJoinsActions(means: string, verbs: string[]): boolean {
-  return means
+function commaJoinsActions(means: string, verbs: string[]): string | null {
+  const next = means
     .split(',')
     .slice(1)
-    .some((part) => verbs.includes(part.trim().split(' ')[0] ?? ''));
+    .map((part) => part.trim().split(' ')[0] ?? '')
+    .find((word) => verbs.includes(word));
+  return next === undefined ? null : `, ${next}`;
+}
+
+const JOIN = new Set(['and', 'or', '&', '/', 'plus', 'then']);
+// Words that can sit between the join and the second action: "and then pay", "and I also want to pay".
+const FILLER = new Set(['also', 'then', 'to', 'i', 'want', 'need', 'can', 'be', 'able']);
+// A word that is a verb or a noun ("transfer", "email") reads as an action before one of these.
+const DETERMINER = new Set([
+  'a', 'an', 'the', 'my', 'our', 'your', 'their', 'his', 'her', 'its', 'it', 'them', 'this', 'that', 'these', 'those',
+  'some', 'all', 'any', 'each', 'every', 'one', 'new', 'me', 'us',
+]);
+
+/**
+ * "rename our account and set a limit" joins two actions; "the date and amount of each payment"
+ * joins two nouns and stays quiet. A join counts when a verb that is rarely a noun follows it, or
+ * when a verb that can also be a noun follows it and has an object ("transfer my savings") or
+ * another verb just before the join ("search and filter"). Returns the words to point at.
+ * One pass over the words, with a skip over at most a few fillers: linear.
+ */
+function joinsActions(means: string, verbs: string[], nounVerbs: string[]): string | null {
+  const words = means
+    .replace(/as well as/g, ' and ')
+    .replace(/([&/])/g, ' $1 ')
+    .split(' ')
+    .map((w) => w.replace(/^[^a-z0-9&/]+|[^a-z0-9&/]+$/g, ''))
+    .filter((w) => w !== '');
+  const isVerb = (w: string | undefined) => w !== undefined && (verbs.includes(w) || nounVerbs.includes(w));
+  for (let i = 0; i < words.length; i++) {
+    if (!JOIN.has(words[i])) continue;
+    let j = i + 1;
+    while (j < words.length && j < i + 8 && FILLER.has(words[j])) j++;
+    const next = words[j];
+    if (next === undefined) continue;
+    const action =
+      verbs.includes(next) || (nounVerbs.includes(next) && (DETERMINER.has(words[j + 1]) || isVerb(words[i - 1])));
+    if (action) return `${words[i]} ${next}`;
+  }
+  return null;
 }
 
 // Parked item 4b: "screen 4", "wireframe #12", "ticket 481": a numbered outside reference.
@@ -84,9 +123,11 @@ function wordingFindings(story: string, means: string, ends: string | null): Fin
   const forVague = ends ? `${m} ${ends.toLowerCase()}` : m;
   const wordsOf = (id: string) => getRule(id).words ?? [];
 
-  if (foundWords(forAtomic, wordsOf('atomic')).length > 0 || commaJoinsActions(m, getRule('atomic').commaVerbs ?? [])) {
-    out.push(finding('atomic'));
-  }
+  const atomic = getRule('atomic');
+  const second =
+    joinsActions(forAtomic, atomic.words ?? [], atomic.nounVerbs ?? []) ??
+    commaJoinsActions(m, atomic.commaVerbs ?? []);
+  if (second) out.push(finding('atomic', second));
   const whole = story.toLowerCase();
   const minimal = BRACKETS.test(story) || hasSentenceBreak(story) || foundWords(whole, wordsOf('minimal')).length > 0;
   if (minimal) out.push(finding('minimal'));
@@ -110,7 +151,7 @@ function wordingFindings(story: string, means: string, ends: string | null): Fin
 
 /** Runs the structural rules. Rule text and severity come from content/rules.json. */
 export function checkStory(text: string, opts: CheckOptions = {}): Finding[] {
-  const clean = normalize(text);
+  const clean = withoutLead(normalize(text));
   if (clean === '') return [finding('empty')];
 
   const parsed = parseStory(text);

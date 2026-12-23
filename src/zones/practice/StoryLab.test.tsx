@@ -239,13 +239,13 @@ describe('StoryLab Daylight coach and accessibility', () => {
     expect(click).not.toHaveBeenCalled();
   });
 
-  it('heading reads waiting / nothing to fix / counts', () => {
+  it('heading reads waiting / structure passed / counts', () => {
     render(<StoryLab />);
     expect(screen.getByRole('heading', { level: 2, name: 'Coach: waiting for your story' })).toBeInTheDocument();
     fireEvent.change(storyBox(), { target: { value: GOOD_STORY } });
     fireEvent.change(criteriaBox(), { target: { value: GOOD_AC } });
     fireEvent.click(screen.getByRole('button', { name: 'Check' }));
-    expect(screen.getByTestId('coach-summary')).toHaveTextContent(/^Coach: nothing to fix$/);
+    expect(screen.getByTestId('coach-summary')).toHaveTextContent(/^Coach: structure passed$/);
     fireEvent.change(storyBox(), { target: { value: NO_SO_THAT } });
     fireEvent.click(screen.getByRole('button', { name: 'Check' }));
     expect(screen.getByTestId('coach-summary').textContent).toMatch(/^Coach: \d+ to fix, \d+ worth a look$/);

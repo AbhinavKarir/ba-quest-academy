@@ -11,6 +11,16 @@ export function countWords(s: string): number {
   return t === '' ? 0 : t.split(/\s+/).length;
 }
 
+/** One idea an answer has to touch (see coach/fit.ts). The first two words are shown to the learner. */
+const IdeaSchema = z
+  .object({ idea: text, words: z.array(z.string().regex(/^[a-z][a-z’ -]*\*?$/)).min(3) })
+  .strict()
+  .refine((i) => !i.words.slice(0, 2).some((w) => w.endsWith('*')), { message: 'must start with two plain words to show' });
+
+export const ExpectSchema = z
+  .object({ story: z.array(IdeaSchema).min(1), criteria: z.array(IdeaSchema).min(1).optional() })
+  .strict();
+
 const OptionSchema = z.object({ id: text, text }).strict();
 
 const BadgeSchema = z.object({ id: text, name: text, reason: text }).strict();
@@ -56,6 +66,8 @@ export const LevelTaskSchema = z.object({
   starter: text.optional(),
   /** Coach rule ids this task must clear, even hints. Checked against RULES by parseLevels. */
   mustClear: z.array(text).min(1, { message: 'must list at least 1 rule id when present' }).optional(),
+  /** What the answer has to be about, so a well-shaped but unrelated story does not pass. */
+  expect: ExpectSchema.optional(),
 }).strict();
 
 export type LevelTask = z.infer<typeof LevelTaskSchema>;

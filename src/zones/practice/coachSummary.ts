@@ -12,5 +12,5 @@ export function coachSummary(
   const gated = allHints.filter((f) => mustClear.includes(f.ruleId)).length;
   const hints = allHints.length - gated;
   const toFix = firm.length + likely.length + gated;
-  return toFix + hints === 0 ? 'Coach: nothing to fix' : `Coach: ${toFix} to fix, ${hints} worth a look`;
+  return toFix + hints === 0 ? 'Coach: structure passed' : `Coach: ${toFix} to fix, ${hints} worth a look`;
 }

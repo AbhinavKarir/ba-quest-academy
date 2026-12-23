@@ -1,6 +1,7 @@
 import { useEffect, useId, useMemo, useRef, useState } from 'react'
-import { checkCriteria, wellFormedCriteria } from '../../coach/checkCriteria'
+import { checkCriteria, criteriaGate } from '../../coach/checkCriteria'
 import { checkStory } from '../../coach/checkStory'
+import { checkFit } from '../../coach/fit'
 import { passes } from '../../coach/summary'
 import type { Finding } from '../../coach/types'
 import type { LevelTask } from '../../content/levels'
@@ -9,6 +10,7 @@ import type { Outcome } from '../../progress/game'
 import { useSound } from '../../sound/sound'
 import { Button } from '../../ui'
 import { CoachPanel } from '../practice/CoachPanel'
+import { showAdvice } from '../practice/showAdvice'
 import styles from './LessonPlayer.module.css'
 
 const DEBOUNCE_MS = 400
@@ -37,8 +39,8 @@ type Props = {
  * One writing task: the story box (and criteria box), the live coach and the Check button.
  * The live coach display updates after a pause in typing; a pass is recorded only when the learner
  * presses Check my story. It passes with nothing firm or likely left and none of the task's
- * mustClear findings. A story+criteria task also needs at least one well-formed
- * Given/When/Then criterion: until then the criteria structure finding blocks too.
+ * mustClear findings, and it has to be about the task (its `expect` ideas). A story+criteria task also
+ * needs at least one sound Given/When/Then criterion: until then the criteria findings block too.
  */
 export function TaskStep({
   task,
@@ -51,6 +53,7 @@ export function TaskStep({
   headingLevel = 3,
 }: Props) {
   const uid = useId()
+  const summaryId = `${uid}-coach`
   const { play } = useSound()
   const withCriteria = task.kind === 'story+criteria'
   const story = draft.story.trim()
@@ -58,16 +61,20 @@ export function TaskStep({
   const key = `${story}\u0000${criteria}`
   const blank = story === '' && criteria === ''
 
-  const storyFindings = useMemo(() => checkStory(story, { template: 'connextra-with-ends' }), [story])
-  const critFindings = useMemo(() => (withCriteria ? checkCriteria(criteria) : []), [criteria, withCriteria])
+  const gate = useMemo<string[]>(() => (withCriteria ? criteriaGate(criteria) : []), [withCriteria, criteria])
+  const storyFindings = useMemo(() => {
+    const found = checkStory(story, { template: 'connextra-with-ends' })
+    return [...found, ...checkFit(story, task.expect?.story, found, task.mustClear)]
+  }, [story, task.expect, task.mustClear])
+  const critFindings = useMemo(() => {
+    if (!withCriteria) return []
+    const found = checkCriteria(criteria)
+    return [...found, ...checkFit(criteria, task.expect?.criteria, found, gate)]
+  }, [criteria, withCriteria, task.expect, gate])
   const live = useMemo<Finding[]>(() => [...storyFindings, ...critFindings], [storyFindings, critFindings])
 
-  // What blocks this task: its own gate, plus the criteria structure while no criterion is sound.
-  const blocking = useMemo<string[]>(() => {
-    const ids = [...(task.mustClear ?? [])]
-    if (withCriteria && wellFormedCriteria(criteria) === 0) ids.push('ac-structure', 'ac-missing')
-    return ids
-  }, [task.mustClear, withCriteria, criteria])
+  // What blocks this task: its own gate, plus the criteria findings while no criterion is sound.
+  const blocking = useMemo<string[]>(() => [...(task.mustClear ?? []), ...gate], [task.mustClear, gate])
 
   // Done on an earlier visit: shown as "Done earlier." instead of a new award.
   const [doneBefore] = useState(done)
@@ -101,7 +108,17 @@ export function TaskStep({
   const doneButFailing =
     done && !untouched && display !== null && !passes(display.findings, blocking)
 
+  // After a Check has rendered, bring what it said into view: the result, or the first thing to fix.
+  const [checks, setChecks] = useState(0)
+  const resultRef = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    if (checks === 0) return
+    if (resultRef.current?.childElementCount) resultRef.current.scrollIntoView?.({ block: 'nearest' })
+    else showAdvice(summaryId)
+  }, [checks, summaryId])
+
   function check() {
+    setChecks((n) => n + 1)
     setEdited(true)
     setShown({ key, findings: live })
     const storyFails = !passes(storyFindings, blocking)
@@ -123,7 +140,6 @@ export function TaskStep({
   const storyId = `${uid}-story`
   const critId = `${uid}-criteria`
   const critNoteId = `${uid}-crit-note`
-  const summaryId = `${uid}-coach`
 
   return (
     <div className={styles.task}>
@@ -186,7 +202,7 @@ export function TaskStep({
           Check my story
         </Button>
       </div>
-      <div role="status" className={styles.statusSlot}>
+      <div role="status" ref={resultRef} className={styles.statusSlot}>
         {passed ? (
           <div className={styles.ok}>
             {passed.gained > 0 && <span className={styles.xp}>+{passed.gained}</span>}
@@ -195,7 +211,7 @@ export function TaskStep({
               <p className={styles.okSmall}>
                 {passed.hints
                   ? 'Nothing left that blocks you. The hints below are still worth a look.'
-                  : 'The coach found nothing to fix.'}
+                  : 'The structure is right. Read it once more: is it what this person needs?'}
               </p>
             </div>
           </div>

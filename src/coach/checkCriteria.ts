@@ -18,8 +18,10 @@ function keywordOf(word: string): Kind | 'cont' | null {
   return null;
 }
 
+type Clause = { kind: Kind; text: string };
+
 /**
- * Reads the keyword sequence of one criterion. A keyword counts when it
+ * Reads the clauses of one criterion. A keyword counts when it
  * starts a line, or follows a comma, semicolon or full stop (so one-line
  * "Given x, When y, Then z" works). And/But count only at the start of a line
  * and repeat the previous keyword. In a one-line criterion with no commas or
@@ -27,45 +29,79 @@ function keywordOf(word: string): Kind | 'cont' | null {
  * or Then right after a When, also counts; later When/Then words there are
  * read as plain words. Single pass, linear time.
  */
-function clauseKinds(lines: string[]): { kinds: Kind[]; leading: boolean } {
-  const kinds: Kind[] = [];
+function clausesOf(lines: string[]): { clauses: Clause[]; leading: boolean } {
+  const parts: { kind: Kind; words: string[] }[] = [];
   let leading = true; // does the criterion open with a keyword?
-  let first = true;
   const free = lines.length === 1 && !/[,;]/.test(lines[0]);
-  for (const line of lines) {
+  lines.forEach((line, n) => {
     const words = line.split(' ');
-    let atStart = true;
     for (let i = 0; i < words.length; i++) {
       const w = words[i];
-      const prev = words[i - 1] ?? '';
-      const boundary = i === 0 || /[,;.]$/.test(prev);
-      if (boundary) {
-        const k = keywordOf(w);
-        if (k === 'cont' && i === 0 && kinds.length > 0) kinds.push(kinds[kinds.length - 1]);
-        else if (k !== null && k !== 'cont') kinds.push(k);
-        else if (first && atStart && i === 0) leading = false;
-      } else if (free) {
-        const k = keywordOf(w);
-        const last = kinds[kinds.length - 1];
-        if ((k === 'when' && last === 'given') || (k === 'then' && last === 'when')) kinds.push(k);
+      const last = parts[parts.length - 1];
+      const k = keywordOf(w);
+      let kind: Kind | null = null;
+      if (i === 0 || /[,;.]$/.test(words[i - 1])) {
+        if (k === 'cont' && i === 0 && last) kind = last.kind;
+        else if (k !== null && k !== 'cont') kind = k;
+        else if (n === 0 && i === 0) leading = false;
+      } else if (free && ((k === 'when' && last?.kind === 'given') || (k === 'then' && last?.kind === 'when'))) {
+        kind = k;
       }
-      atStart = false;
+      if (kind) parts.push({ kind, words: [] });
+      else last?.words.push(w);
     }
-    first = false;
-  }
-  return { kinds, leading };
+  });
+  return { clauses: parts.map((p) => ({ kind: p.kind, text: p.words.join(' ') })), leading };
 }
 
-function structureOk(kinds: Kind[], leading: boolean): boolean {
-  if (!leading || !kinds.includes('given') || !kinds.includes('when') || !kinds.includes('then')) return false;
-  for (let i = 1; i < kinds.length; i++) if (RANK[kinds[i]] < RANK[kinds[i - 1]]) return false;
-  return true;
+// A clause says something when it holds a word of two or more characters, or a number.
+const SAYS_SOMETHING = /[\p{L}\p{N}]{2}|\p{N}/u;
+const NAMES: Record<Kind, string> = { given: 'Given', when: 'When', then: 'Then' };
+const KINDS: Kind[] = ['given', 'when', 'then'];
+
+function joinNames(names: string[]): string {
+  return names.length < 2 ? names.join('') : `${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}`;
+}
+
+const NOT_GWT = 'is not in Given, When, Then form.';
+
+/** What is wrong with one criterion's shape, as the end of "Criterion 2 ...", or null when it is sound. */
+function shapeProblem(lines: string[]): string | null {
+  const { clauses, leading } = clausesOf(lines);
+  if (clauses.length === 0) return NOT_GWT;
+  const missing = KINDS.filter((k) => !clauses.some((c) => c.kind === k)).map((k) => NAMES[k]);
+  if (missing.length > 0) return `is missing its ${joinNames(missing)}.`;
+  const empty = KINDS.filter((k) => clauses.some((c) => c.kind === k && !SAYS_SOMETHING.test(c.text)));
+  if (empty.length > 0) return `has nothing after ${joinNames(empty.map((k) => `“${NAMES[k]}”`))}.`;
+  const ordered = clauses.every((c, i) => i === 0 || RANK[c.kind] >= RANK[clauses[i - 1].kind]);
+  return leading && ordered ? null : 'has its parts out of order.';
+}
+
+// "Then it works", "Then everything will work": the whole result is that something works.
+const JUST_WORKS = /^(?:it|this|that|everything|all|the [a-z]+(?: [a-z]+)?) (?:just )?(?:works?|(?:will|should) work|is working)$/;
+// "Then the experience is good": the whole result is an opinion.
+const JUST_OPINION = /^[a-z ]{1,60} (?:is|are|looks?|feels?) (?:very |really |all )?(?:good|great|nice|fine|ok|okay|better|happy|satisfied|right)$/;
+
+/** The words in a criterion's result that nobody can mark pass or fail, or null. */
+function untestableWords(lines: string[]): string | null {
+  const { clauses } = clausesOf(lines);
+  // A checklist line has no Then, so the whole line is the result.
+  const results = clauses.length === 0 ? lines : clauses.filter((c) => c.kind === 'then').map((c) => c.text);
+  for (const result of results) {
+    const text = result.toLowerCase().replace(/[\s.,;:!]+$/, '');
+    if (JUST_WORKS.test(text) || JUST_OPINION.test(text)) return text;
+    const hit = foundWords(text, getRule('ac-untestable').words ?? [])[0];
+    if (hit) return hit;
+  }
+  return null;
 }
 
 // Leading list marker such as a dash, star, bullet, "1." or "2)". Anchored, so linear.
 const BULLET = /^(?:[-*\u2022]|\d{1,3}[.)])\s+/;
 // Jira-style label such as "AC1:" or "AC 2:" before the clause. Anchored, so linear.
 const AC_LABEL = /^ac ?\d{1,3}[:.)]?\s+/i;
+// "**Given** my card is active", as pasted from a ticket. Anchored, so linear.
+const BOLD_KEYWORD = /^[*_]{1,3}(given|when|then|and|but):?[*_]{1,3}:?/i;
 const KEYWORD_START = /^(?:given|when|then|and|but)\b/i;
 
 /** "Scenario: ..." lines and headings such as "Acceptance criteria:" are not clauses. */
@@ -80,21 +116,47 @@ function isHeading(line: string): boolean {
 function splitCriteria(text: string): string[][] {
   const out: string[][] = [];
   let cur: string[] = [];
+  let gap = false; // a blank line since the last clause
   const flush = () => {
     if (cur.length > 0) out.push(cur);
     cur = [];
+    gap = false;
   };
   for (const raw of text.split(/\r\n|\r|\n/)) {
-    const line = normalize(raw).replace(BULLET, '').replace(AC_LABEL, '');
-    if (line === '' || isHeading(line)) {
+    const line = normalize(raw).replace(BULLET, '').replace(AC_LABEL, '').replace(BOLD_KEYWORD, '$1');
+    if (line === '') {
+      gap = true;
+      continue;
+    }
+    if (isHeading(line)) {
       flush();
       continue;
     }
-    if (/^given\b/i.test(line)) flush();
+    // A blank line ends a criterion, unless the next line carries on one that has no Then yet.
+    const carriesOn = /^(?:when|then|and|but)\b/i.test(line) && !cur.some((l) => /\bthen\b/i.test(l));
+    // "When ..., then ..." on one line after a finished criterion is the next one, missing its Given.
+    const nextOne = /^when\b/i.test(line) && /\bthen\b/i.test(line) && cur.some((l) => /\bthen\b/i.test(l));
+    if (/^given\b/i.test(line) || nextOne || (gap && !carriesOn)) flush();
+    gap = false;
     cur.push(line);
   }
   flush();
   return out;
+}
+
+const SHAPES_SHOWN = 3;
+
+/** "Criterion 2 is missing its Then. Criterion 4 has its parts out of order." */
+function describeShapes(shapes: { name: string; problem: string }[], total: number): string {
+  if (total > 1 && shapes.length === total && shapes.every((s) => s.problem === shapes[0].problem)) {
+    return shapes[0].problem === NOT_GWT
+      ? 'None of these criteria are in Given, When, Then form.'
+      : `Every criterion ${shapes[0].problem}`;
+  }
+  const said = shapes.slice(0, SHAPES_SHOWN).map((s) => `${s.name} ${s.problem}`);
+  const left = shapes.length - said.length;
+  if (left > 0) said.push(`${left} more ${left === 1 ? 'needs' : 'need'} the same check.`);
+  return said.join(' ');
 }
 
 /** Checks acceptance criteria (Given/When/Then). Rule text comes from content/rules.json. */
@@ -102,34 +164,42 @@ export function checkCriteria(text: string): Finding[] {
   const criteria = splitCriteria(text);
   if (criteria.length === 0) return [finding('ac-missing')];
 
-  let badStructure = false;
-  let manyOutcomes = false;
-  for (const lines of criteria) {
-    const { kinds, leading } = clauseKinds(lines);
-    if (!structureOk(kinds, leading)) badStructure = true;
-    if (kinds.filter((k) => k === 'then').length >= 2) manyOutcomes = true;
-  }
+  // With several criteria, each card says which one it means.
+  const nameOf = (i: number) => (criteria.length === 1 ? 'This criterion' : `Criterion ${i + 1}`);
+  const shapes = criteria.flatMap((lines, i) => {
+    const problem = shapeProblem(lines);
+    return problem === null ? [] : [{ name: nameOf(i), problem }];
+  });
+  const many = criteria.flatMap((lines, i) =>
+    clausesOf(lines).clauses.filter((c) => c.kind === 'then').length >= 2 ? [nameOf(i)] : [],
+  );
 
   const out: Finding[] = [];
   // an unfilled template gap such as "<the event>" blocks (firm).
   const gap = firstPlaceholder(criteria.map((c) => c.join(' ')).join(' '));
   if (gap) out.push(finding('placeholder', gap));
-  if (badStructure) out.push(finding('ac-structure'));
-  if (manyOutcomes) out.push(finding('ac-one-outcome'));
+  if (shapes.length > 0) out.push(finding('ac-structure', describeShapes(shapes, criteria.length)));
+  if (many.length > 0) out.push(finding('ac-one-outcome', many[0]));
+  const untestable = criteria.map(untestableWords).find((w) => w !== null);
+  if (untestable) out.push(finding('ac-untestable', untestable));
   const vague = foundWords(criteria.map((c) => c.join(' ')).join(' ').toLowerCase(), getRule('unambiguous').words ?? []);
   if (vague.length > 0) out.push(finding('unambiguous', vague.join('\u201D, \u201C')));
   return out;
 }
 
 /**
- * How many criteria have a sound Given/When/Then structure (no ac-structure issue) and no unfilled
- * template gap. A lesson task with criteria needs at least one; the coach's
- * structure findings themselves stay hints.
+ * How many criteria are sound: every part of Given/When/Then filled in and in order, no unfilled
+ * template gap, and a result someone could check. A lesson task with criteria needs at least one;
+ * the coach's criteria findings themselves stay hints.
  */
 export function wellFormedCriteria(text: string): number {
-  return splitCriteria(text).filter((lines) => {
-    if (lines.some((l) => firstPlaceholder(l) !== null)) return false;
-    const { kinds, leading } = clauseKinds(lines);
-    return structureOk(kinds, leading);
-  }).length;
+  return splitCriteria(text).filter(
+    (lines) =>
+      !lines.some((l) => firstPlaceholder(l) !== null) && shapeProblem(lines) === null && untestableWords(lines) === null,
+  ).length;
+}
+
+/** The hints that block a task while it has no sound criterion yet. */
+export function criteriaGate(text: string): string[] {
+  return wellFormedCriteria(text) === 0 ? ['ac-structure', 'ac-missing', 'ac-untestable'] : [];
 }

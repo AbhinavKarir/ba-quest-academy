@@ -11,6 +11,7 @@ import { Button } from '../../ui';
 import { useAnnounce, useCopy } from '../../ui/useCopy';
 import { CoachPanel } from './CoachPanel';
 import { coachSummary } from './coachSummary';
+import { showAdvice } from './showAdvice';
 import { downloadText } from './download';
 import { PRIORITY_LABEL, toJiraCsv, toMarkdown, type LabStory } from './exportStory';
 import styles from './StoryLab.module.css';
@@ -148,7 +149,14 @@ export function StoryLab() {
     setForced(true);
     setInvalid({ story: !passes(byField.story), criteria: !passes(byField.criteria) });
     announce(coachSummary(live));
+    setChecks((n) => n + 1);
   };
+
+  // On a phone the coach sits under the form: bring its advice into view after a Check.
+  const [checks, setChecks] = useState(0);
+  useEffect(() => {
+    if (checks > 0) showAdvice(SUMMARY_ID);
+  }, [checks]);
 
   // Any edit ends a forced Check; emptying both boxes also drops old findings.
   const edit = (nextStory: string, nextCriteria: string) => {
@@ -319,32 +327,32 @@ export function StoryLab() {
           <p role="status" data-testid="lab-status" className={styles.added}>
             {copyStatus}
           </p>
-          <fieldset className={styles.invest}>
-            <legend className={styles.legend}>INVEST check</legend>
-            <p className={styles.note}>The coach can’t judge these. Tick what you believe is true.</p>
-            <ul className={styles.investList}>
-              {INVEST.map((i) => (
-                <li key={i.name}>
-                  <label className={styles.investItem}>
-                    <input
-                      type="checkbox"
-                      className={styles.checkbox}
-                      checked={invest.includes(i.name)}
-                      onChange={() => toggleInvest(i.name)}
-                    />
-                    <span>
-                      <b>{i.name}</b> <span className={styles.hint}>{i.hint}</span>
-                    </span>
-                  </label>
-                </li>
-              ))}
-            </ul>
-            <Button variant="secondary" onClick={() => setInvest([])}>
-              Clear the checklist
-            </Button>
-          </fieldset>
         </div>
         <CoachPanel findings={display ?? []} refs={refs} checked={display !== null} summaryId={SUMMARY_ID} />
+        <fieldset className={styles.invest}>
+          <legend className={styles.legend}>INVEST check</legend>
+          <p className={styles.note}>The coach can’t judge these. Tick what you believe is true.</p>
+          <ul className={styles.investList}>
+            {INVEST.map((i) => (
+              <li key={i.name}>
+                <label className={styles.investItem}>
+                  <input
+                    type="checkbox"
+                    className={styles.checkbox}
+                    checked={invest.includes(i.name)}
+                    onChange={() => toggleInvest(i.name)}
+                  />
+                  <span>
+                    <b>{i.name}</b> <span className={styles.hint}>{i.hint}</span>
+                  </span>
+                </label>
+              </li>
+            ))}
+          </ul>
+          <Button variant="secondary" onClick={() => setInvest([])}>
+            Clear the checklist
+          </Button>
+        </fieldset>
         <section aria-labelledby="backlog-h" className={styles.backlog}>
           <h2 id="backlog-h" className={styles.h2}>Backlog ({saved.length})</h2>
           {empty ? (
