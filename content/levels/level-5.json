@@ -36,18 +36,45 @@
       "id": "alert-sent",
       "prompt": "Mei is on vacation and uses her credit card abroad. Write her story about getting an alert when a purchase looks unusual, with a reason. Then add at least one Given/When/Then criterion a tester could check.",
       "kind": "story+criteria",
+      "expect": {
+        "story": [
+          {"idea": "an alert", "words": ["alert", "warning", "alert*", "warn*", "notif*", "text", "message", "email", "told", "tell", "know", "notice", "inform*", "flag*", "call"]},
+          {"idea": "an unusual purchase", "words": ["purchase", "charge", "purchases", "charges", "transaction*", "payment*", "spend*", "spent", "card", "fraud*", "activity", "unusual", "suspicious", "abroad"]}
+        ],
+        "criteria": [
+          {"idea": "the purchase or the alert", "words": ["purchase", "alert", "charge", "purchases", "charges", "transaction*", "payment*", "spend*", "spent", "card", "fraud*", "activity", "alert*", "notif*", "text", "message", "email", "warn*"]}
+        ]
+      },
       "starter": "As a credit card holder, I want an alert when a purchase looks unusual."
     },
     {
       "id": "confirm-it-was-me",
       "prompt": "Mei gets an alert for a purchase she did make. Write a story about telling the bank the purchase was hers, with a reason. Then add criteria for what should happen next.",
       "kind": "story+criteria",
+      "expect": {
+        "story": [
+          {"idea": "telling the bank the purchase was hers", "words": ["confirm", "approve", "confirm*", "approv*", "verif*", "tell*", "say*", "let", "recogni*", "authori*", "mine", "respond*", "reply*", "acknowledg*", "mark*", "legitimate", "genuine", "made", "valid*"]},
+          {"idea": "the purchase", "words": ["purchase", "charge", "purchases", "charges", "transaction*", "payment*", "spend*", "spent", "card", "fraud*", "activity", "alert*"]}
+        ],
+        "criteria": [
+          {"idea": "the purchase or the card", "words": ["purchase", "card", "charge", "purchases", "charges", "transaction*", "payment*", "spend*", "spent", "card", "fraud*", "activity", "alert*", "confirm*", "approv*"]}
+        ]
+      },
       "starter": "As a credit card holder, I want to confirm that a flagged purchase was mine."
     },
     {
       "id": "report-fraud",
       "prompt": "A week later, Mei gets an alert for a purchase she did not make. Write a story about reporting it as fraud, with a reason. Then add criteria, keeping one result in each criterion.",
       "kind": "story+criteria",
+      "expect": {
+        "story": [
+          {"idea": "reporting fraud", "words": ["report", "fraud", "report*", "fraud*", "disput*", "flag*", "tell*", "stolen", "unauthori*", "challeng*", "contest*", "did not make", "didn’t make", "block*", "freez*", "lock*", "scam*"]},
+          {"idea": "the purchase", "words": ["purchase", "charge", "purchases", "charges", "transaction*", "payment*", "spend*", "spent", "card", "fraud*", "activity", "alert*"]}
+        ],
+        "criteria": [
+          {"idea": "the purchase or the card", "words": ["purchase", "card", "charge", "purchases", "charges", "transaction*", "payment*", "spend*", "spent", "card", "fraud*", "activity", "alert*", "report*", "refund*", "block*", "case"]}
+        ]
+      },
       "starter": "As a credit card holder, I want to report a flagged purchase as fraud."
     }
   ],

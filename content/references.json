@@ -84,6 +84,13 @@
     "verified": true
   },
   {
+    "id": "canada2026acr",
+    "apa": "Employment and Social Development Canada. (2026, January 6). Summary of the changes to the Accessible Canada Regulations about digital accessibility. Government of Canada.",
+    "url": "https://www.canada.ca/en/employment-social-development/programs/accessible-canada/regulations-summary-act/amendment.html",
+    "openAccess": true,
+    "verified": true
+  },
+  {
     "id": "north2006",
     "apa": "Terhorst-North, D. (2006, September 20). Introducing BDD. Dan North & Associates. First published in Better Software, March 2006.",
     "url": "https://dannorth.net/blog/introducing-bdd/",

@@ -32,6 +32,11 @@
       "id": "write-preapproval-slice",
       "prompt": "Marco is self-employed and wants to know how much he can borrow before he bids on a condo. The draft below is the whole pre-approval epic. Write one thin slice for Marco: a single story he could use from start to finish, with a reason.",
       "kind": "story",
+      "expect": {
+        "story": [
+          {"idea": "how much Marco can borrow", "words": ["borrow", "mortgage", "borrow*", "mortgage*", "pre-approv*", "preapprov*", "loan*", "lend*", "budget*", "afford*", "income*", "qualif*", "estimate*", "how much", "amount", "credit", "document*"]}
+        ]
+      },
       "starter": "As a home buyer, I want to apply for a mortgage pre-approval, upload my documents, get a credit check and receive my letter online.",
       "mustClear": [
         "too-big"

@@ -31,6 +31,11 @@
       "id": "write-account-story",
       "prompt": "Jordan is a college student opening a first chequing account. The draft below is too big and has no reason. Rewrite it as one small story that is worth building on its own.",
       "kind": "story",
+      "expect": {
+        "story": [
+          {"idea": "a first bank account", "words": ["account", "debit card", "accounts", "chequ*", "deposit*", "statement*", "e-statement*", "card", "bank*"]}
+        ]
+      },
       "starter": "As a college student, I want to open a chequing account, get a debit card, set up direct deposit and turn on e-statements.",
       "mustClear": [
         "too-big"

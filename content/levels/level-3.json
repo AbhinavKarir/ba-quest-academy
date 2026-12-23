@@ -31,6 +31,11 @@
       "id": "clean-payment-story",
       "prompt": "Sam wants to pay a friend back for concert tickets. The draft below describes screen steps, points to a mockup and uses a vague word. Rewrite it as one clean story about what Sam needs.",
       "kind": "story",
+      "expect": {
+        "story": [
+          {"idea": "paying a friend back", "words": ["pay", "send", "pays", "sends", "sending", "paying", "repay*", "paid", "transfer*", "money", "e-transfer*", "settle*", "reimburs*", "owe*", "refund*"]}
+        ]
+      },
       "starter": "As a customer, I want to click the Send button and pick a contact from the dropdown (see mockup), so that I can pay people quickly.",
       "mustClear": [
         "atomic",

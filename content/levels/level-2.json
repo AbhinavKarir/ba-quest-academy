@@ -31,6 +31,12 @@
       "id": "write-alert-story",
       "prompt": "Raj pays his rent by pre-authorized debit from his chequing account. He wants a warning before his balance runs too low. Write his story with a reason that names what he gains.",
       "kind": "story",
+      "expect": {
+        "story": [
+          {"idea": "a warning", "words": ["alert", "warning", "warn*", "alert*", "notif*", "remind*", "text", "email", "message", "told", "tell", "know", "notice", "inform*", "flag*"]},
+          {"idea": "the balance running low", "words": ["balance", "money", "low", "fund", "funds", "account", "overdraw*", "overdraft*", "rent", "cash", "below", "under"]}
+        ]
+      },
       "starter": "As a renter, I want to set a low-balance alert so I can get an alert."
     }
   ],

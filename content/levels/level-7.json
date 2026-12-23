@@ -7,12 +7,13 @@
   "jobAnchor": "Spec-by-example, traceability",
   "lesson": [
     "This is the boss level. Most stories so far said what a customer can do. Non-functional requirements say how well the product must work, such as how accessible, secure or reliable it is.",
-    "You can still write them as stories with criteria a tester can check. Banks are federally regulated, so the Accessible Canada Act applies to them. In Ontario, the AODA requires covered organizations’ public websites to meet WCAG 2.0 Level AA, a set of accessibility guidelines, with some exceptions. A story can name one need, such as a keyboard-only customer, and its criteria say what must work.",
+    "You can still write them as stories with criteria a tester can check. Banks are federally regulated, so the Accessible Canada Act applies to them. From December 5, 2028, those with 100 or more employees must make new and updated web pages meet a national standard, CAN/ASC-EN 301 549, with some exceptions. A story can name one need, such as a keyboard-only customer, and its criteria say what must work.",
     "Canada’s consumer-driven banking law, also known as open banking, is not in force yet, and its rules are still proposed. Once in force, consumers could withdraw consent without a charge. A consent story’s criteria should show what happens after the customer withdraws.",
     "Traceability means linking each story to the rule or need behind it. The coach checks structure, not whether a story meets a law. In the task, you will write a consent story with criteria."
   ],
   "lessonSources": [
     "canada-aca",
+    "canada2026acr",
     "canada2026cdb"
   ],
   "examples": {
@@ -36,6 +37,15 @@
       "id": "withdraw-consent",
       "prompt": "Dana connected a budgeting app to her bank account but no longer uses it. Write her story about withdrawing the app’s access, with a clear reason. Then add criteria that show what happens after she withdraws consent.",
       "kind": "story+criteria",
+      "expect": {
+        "story": [
+          {"idea": "the app’s access to her data", "words": ["app", "access", "apps", "consent*", "shar*", "data", "connect*", "disconnect*", "permission*", "link*", "unlink*", "information"]},
+          {"idea": "stopping it", "words": ["stop", "withdraw", "withdraw*", "withdrew", "stop*", "remov*", "revok*", "disconnect*", "cancel*", "end", "ending", "unlink*", "cut", "delet*", "turn off", "take back", "take away", "block*", "opt out", "no longer"]}
+        ],
+        "criteria": [
+          {"idea": "the app’s access after she withdraws it", "words": ["app", "access", "apps", "data", "consent*", "shar*", "connect*", "disconnect*", "withdraw*", "permission*", "revok*"]}
+        ]
+      },
       "starter": "As a customer, I want to easily stop sharing my data with apps."
     }
   ],

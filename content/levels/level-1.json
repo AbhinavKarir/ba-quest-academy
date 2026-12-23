@@ -34,6 +34,11 @@
       "id": "write-balance-story",
       "prompt": "Priya runs a small bakery. Before she pays a supplier, she wants to know how much is in her business account. Write her story with a role, a means and a reason.",
       "kind": "story",
+      "expect": {
+        "story": [
+          {"idea": "how much money is in the account", "words": ["balance", "money", "fund", "funds", "account", "accounts", "cash", "amount", "afford", "how much"]}
+        ]
+      },
       "starter": "As a business owner, I want to see my account balance."
     }
   ],
