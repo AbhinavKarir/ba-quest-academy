@@ -2,6 +2,7 @@ import { StrictMode } from 'react';
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import { render, screen, fireEvent, act, within } from '@testing-library/react';
 import { StoryLab } from './StoryLab';
+import { COACH_PAUSE_MS } from './pause';
 import { loadProgress, PROGRESS_KEY, __resetProgressMemoryForTests } from '../../progress/store';
 import { loadReferences } from '../../content/load';
 
@@ -31,11 +32,11 @@ describe('StoryLab', () => {
     expect(screen.queryByText(/missing its \u2018so that\u2019/)).toBeNull();
   });
 
-  it('shows the so-that finding after the 400 ms debounce', () => {
+  it('shows the so-that finding after a pause in typing', () => {
     vi.useFakeTimers();
     render(<StoryLab />);
     fireEvent.change(storyBox(), { target: { value: NO_SO_THAT } });
-    act(() => { vi.advanceTimersByTime(399); });
+    act(() => { vi.advanceTimersByTime(COACH_PAUSE_MS - 1); });
     expect(screen.queryByText(/missing its \u2018so that\u2019/)).toBeNull();
     act(() => { vi.advanceTimersByTime(2); });
     expect(screen.getByText(/missing its \u2018so that\u2019/)).toBeInTheDocument();
@@ -153,9 +154,9 @@ describe('StoryLab fix round 1', () => {
     render(<StoryLab />);
     fireEvent.change(storyBox(), { target: { value: GOOD_STORY } });
     fireEvent.change(criteriaBox(), { target: { value: GOOD_AC } });
-    act(() => { vi.advanceTimersByTime(500); });
+    act(() => { vi.advanceTimersByTime(COACH_PAUSE_MS + 100); });
     fireEvent.click(screen.getByRole('button', { name: 'Add to backlog' }));
-    act(() => { vi.advanceTimersByTime(500); });
+    act(() => { vi.advanceTimersByTime(COACH_PAUSE_MS + 100); });
     expect(screen.queryByText(/Write a story to get feedback/)).toBeNull();
     expect(screen.getByTestId('findings')).toBeEmptyDOMElement();
   });
@@ -165,7 +166,7 @@ describe('StoryLab fix round 1', () => {
     render(<StoryLab />);
     fireEvent.change(storyBox(), { target: { value: GOOD_STORY } });
     fireEvent.change(criteriaBox(), { target: { value: GOOD_AC } });
-    act(() => { vi.advanceTimersByTime(500); });
+    act(() => { vi.advanceTimersByTime(COACH_PAUSE_MS + 100); });
     fireEvent.change(storyBox(), { target: { value: NO_SO_THAT } });
     const add = screen.getByRole('button', { name: 'Add to backlog' });
     expectDisabled(add);
@@ -177,7 +178,7 @@ describe('StoryLab fix round 1', () => {
   it('shows no findings under StrictMode with no input', () => {
     vi.useFakeTimers();
     render(<StrictMode><StoryLab /></StrictMode>);
-    act(() => { vi.advanceTimersByTime(500); });
+    act(() => { vi.advanceTimersByTime(COACH_PAUSE_MS + 100); });
     expect(screen.getByTestId('findings')).toBeEmptyDOMElement();
   });
 
@@ -209,7 +210,7 @@ describe('StoryLab fix round 1', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Check' }));
     expect(screen.getByText(/missing its \u2018so that\u2019/)).toBeInTheDocument();
     fireEvent.change(storyBox(), { target: { value: '' } });
-    act(() => { vi.advanceTimersByTime(500); });
+    act(() => { vi.advanceTimersByTime(COACH_PAUSE_MS + 100); });
     expect(screen.queryByText(/missing its \u2018so that\u2019/)).toBeNull();
     expect(screen.queryByText('Fix this before saving')).toBeNull();
   });
@@ -222,7 +223,7 @@ describe('StoryLab fix round 1', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Check' }));
     fireEvent.change(criteriaBox(), { target: { value: '' } });
     fireEvent.change(storyBox(), { target: { value: '   ' } });
-    act(() => { vi.advanceTimersByTime(500); });
+    act(() => { vi.advanceTimersByTime(COACH_PAUSE_MS + 100); });
     expect(screen.queryByText(/missing its \u2018so that\u2019/)).toBeNull();
   });
 });
@@ -245,6 +246,12 @@ describe('StoryLab Daylight coach and accessibility', () => {
     fireEvent.change(storyBox(), { target: { value: GOOD_STORY } });
     fireEvent.change(criteriaBox(), { target: { value: GOOD_AC } });
     fireEvent.click(screen.getByRole('button', { name: 'Check' }));
+    expect(screen.getByTestId('coach-summary')).toHaveTextContent(/^Coach: structure passed$/);
+    // One criterion for the normal case: the coach offers a next step, without calling it a problem.
+    expect(screen.getByText(/What should happen if something goes wrong/)).toBeInTheDocument();
+    fireEvent.change(criteriaBox(), { target: { value: `${GOOD_AC}\nGiven my phone is off, When the day ends, Then the alert is not lost` } });
+    fireEvent.click(screen.getByRole('button', { name: 'Check' }));
+    expect(screen.queryByText(/What should happen if something goes wrong/)).toBeNull();
     expect(screen.getByTestId('coach-summary')).toHaveTextContent(/^Coach: structure passed$/);
     fireEvent.change(storyBox(), { target: { value: NO_SO_THAT } });
     fireEvent.click(screen.getByRole('button', { name: 'Check' }));
@@ -602,7 +609,7 @@ describe('StoryLab audit fixes', () => {
     vi.useFakeTimers();
     render(<StoryLab />);
     fireEvent.change(storyBox(), { target: { value: NO_SO_THAT } });
-    act(() => { vi.advanceTimersByTime(500); });
+    act(() => { vi.advanceTimersByTime(COACH_PAUSE_MS + 100); });
     const summary = screen.getByTestId('coach-summary').textContent;
     expect(summary).toMatch(/^Coach: 1 to fix/);
     fireEvent.click(screen.getByRole('button', { name: 'Check' }));
@@ -630,7 +637,7 @@ describe('StoryLab audit fixes', () => {
     render(<StoryLab />);
     fireEvent.change(storyBox(), { target: { value: NO_SO_THAT } });
     fireEvent.change(criteriaBox(), { target: { value: GOOD_AC } });
-    act(() => { vi.advanceTimersByTime(500); });
+    act(() => { vi.advanceTimersByTime(COACH_PAUSE_MS + 100); });
     expect(storyBox()).not.toHaveAttribute('aria-invalid');
     fireEvent.click(screen.getByRole('button', { name: 'Check' }));
     expect(storyBox()).toHaveAttribute('aria-invalid', 'true');

@@ -8,8 +8,8 @@
   "lesson": [
     "This is the boss level. Most stories so far said what a customer can do. Non-functional requirements say how well the product must work, such as how accessible, secure or reliable it is.",
     "You can still write them as stories with criteria a tester can check. Banks are federally regulated, so the Accessible Canada Act applies to them. From December 5, 2028, those with 100 or more employees must make new and updated web pages meet a national standard, CAN/ASC-EN 301 549, with some exceptions. A story can name one need, such as a keyboard-only customer, and its criteria say what must work.",
-    "Canada’s consumer-driven banking law, also known as open banking, is not in force yet, and its rules are still proposed. Once in force, consumers could withdraw consent without a charge. A consent story’s criteria should show what happens after the customer withdraws.",
-    "Traceability means linking each story to the rule or need behind it. The coach checks structure, not whether a story meets a law. In the task, you will write a consent story with criteria."
+    "Canada has a consumer-driven banking law, also known as open banking, but its main rules, including those on consent, are not in force yet. Once they are, consumers could withdraw consent without a charge. A consent story’s criteria should show what happens after the customer withdraws.",
+    "Traceability means linking each story to the rule or need behind it. The coach checks structure, not whether a story meets a law. Now write a consent story with criteria."
   ],
   "lessonSources": [
     "canada-aca",
@@ -88,7 +88,7 @@
         }
       ],
       "answer": "b",
-      "explain": "Canada’s consumer-driven banking law says participating entities could not charge consumers to give, renew or withdraw consent. It is not in force yet and its rules are still proposed, so check the final version before relying on them."
+      "explain": "Canada’s consumer-driven banking law says participating entities could not charge consumers to give, renew or withdraw consent. Those rules are not in force yet and the regulations are still proposed, so check the final version before relying on them."
     },
     {
       "id": "missing-step",

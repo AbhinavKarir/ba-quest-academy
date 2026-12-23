@@ -23,6 +23,7 @@ export function CoachPanel({
   message,
   mustClear = [],
   summaryId,
+  tip,
   className,
 }: {
   findings: Finding[];
@@ -40,6 +41,8 @@ export function CoachPanel({
   mustClear?: readonly string[];
   /** id for the summary line, so the story and criteria boxes can point at it (aria-describedby). */
   summaryId?: string;
+  /** A next step, shown only when there is nothing to fix or look at. */
+  tip?: string;
   className?: string;
 }) {
   const { firm, likely, hints: allHints } = summarize(findings);
@@ -70,6 +73,11 @@ export function CoachPanel({
           />
         ))}
       </div>
+      {tip && checked && !message && findings.length === 0 && (
+        <p className={styles.tip}>
+          <strong>Next step</strong> {tip}
+        </p>
+      )}
       <p className={styles.note}>The coach checks structure, not business value.</p>
     </>
   );

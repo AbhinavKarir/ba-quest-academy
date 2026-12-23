@@ -308,7 +308,7 @@ describe('challenges', () => {
   it('MILESTONES are the three defined badges', () => {
     expect(MILESTONES.map((m) => [m.id, m.name, m.at])).toEqual([
       ['badge-challenger', 'Challenger', 5],
-      ['badge-all-challenges', 'Clean sweep', 'all'],
+      ['badge-all-challenges', 'Full set', 'all'],
       ['badge-case-study', 'Case closed', 'case'],
     ]);
   });
@@ -363,7 +363,7 @@ describe('challenges', () => {
     expect(o5.badgeEarned?.id).toBe('badge-challenger');
   });
 
-  it('finishing every challenge earns Clean sweep', () => {
+  it('finishing every challenge earns Full set', () => {
     let p = defaultProgress();
     const all = chals(6);
     let last = passChallenge(p, 'c1', all, NOW);

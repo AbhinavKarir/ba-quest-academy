@@ -28,7 +28,7 @@
     }
   },
   "research": {
-    "text": "In a small classroom study, researchers scored students’ user stories against INVEST. Testable, which acceptance criteria show, was the weakest of the six qualities.",
+    "text": "In a small study of 15 students, researchers scored user stories against INVEST. When the students wrote on their own, acceptance criteria were what they struggled with most, especially giving enough detail to test.",
     "sourceId": "brockenbrough2025"
   },
   "tasks": [

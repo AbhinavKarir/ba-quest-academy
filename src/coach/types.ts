@@ -18,7 +18,7 @@ export type ParsedStory = {
   role: string | null;
   means: string | null;
   ends: string | null;
-  /** How the reason was introduced: "so that", bare "so I/we/my/our", or no reason. */
+  /** How the reason was introduced: "so that", other words ("so I", "because", "in order to"), or no reason. */
   endsKind: 'so-that' | 'so' | null;
   templateMatched: boolean;
   /** True when the means starts with an action: "I can <verb>" or "I want/need/would like to <verb>". */

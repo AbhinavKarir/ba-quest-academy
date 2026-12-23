@@ -4,7 +4,7 @@
   "scenario": "Rearranging account tiles on a redesigned online banking dashboard",
   "brief": [
     "Northbank is a fictional bank redesigning its online banking dashboard so customers can put the accounts they use most at the top. The bank has set itself a goal of meeting WCAG 2.2 Level AA, a set of web accessibility guidelines, and the redesign must launch with a spring campaign.",
-    "Banks are federally regulated, so the Accessible Canada Act applies to them. In Ontario, the AODA requires covered organizations’ public websites to meet WCAG 2.0 Level AA, with some exceptions. WCAG 2.2, a W3C Recommendation since October 2023, adds newer success criteria, including Dragging Movements, Target Size (Minimum) and Focus Not Obscured (Minimum).",
+    "Banks are federally regulated, so the Accessible Canada Act applies to them. From December 5, 2028, those with 100 or more employees must make new and updated web pages meet a national accessibility standard, with some exceptions. WCAG 2.2, a W3C Recommendation since October 2023, adds newer success criteria, including Dragging Movements, Target Size (Minimum) and Focus Not Obscured (Minimum).",
     "In testing, tiles moved only by dragging, the move icons were small, and a campaign banner pinned to the bottom of the screen could cover the control with keyboard focus."
   ],
   "stakeholders": [
@@ -54,5 +54,5 @@
       "why": "Keeps Marc’s pinned banner and adds a close control, a trade-off to agree with him, while meeting Grace’s concern. WCAG 2.2 criterion 2.4.11 says a focused control must not be entirely hidden by content the site adds; these criteria go further and ask for it to be fully visible."
     }
   ],
-  "sources": ["canada-aca", "w3c2023wcag22", "ontario-aoda"]
+  "sources": ["canada-aca", "canada2026acr", "w3c2023wcag22"]
 }

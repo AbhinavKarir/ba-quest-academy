@@ -2,10 +2,9 @@ import { useEffect, useId, useState } from 'react'
 import type { Finding } from '../../coach/types'
 import type { Reference } from '../../content/schema'
 import { CoachPanel } from '../practice/CoachPanel'
+import { COACH_PAUSE_MS } from '../practice/pause'
 import type { CaseDraft, Evaluation } from './evaluate'
 import styles from './Cases.module.css'
-
-const DEBOUNCE_MS = 400
 
 type Props = {
   index: number
@@ -34,7 +33,7 @@ export function StoryEditor({ index, draft, onDraft, evaluation, refs, checkTick
   // After a pause in typing, show the findings. Display only.
   useEffect(() => {
     if (blank) return
-    const t = setTimeout(() => setShown({ key, findings: live }), DEBOUNCE_MS)
+    const t = setTimeout(() => setShown({ key, findings: live }), COACH_PAUSE_MS)
     return () => clearTimeout(t)
   }, [key, live, blank])
 

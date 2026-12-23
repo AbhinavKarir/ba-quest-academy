@@ -22,11 +22,41 @@
   {
     "id": "well-formed",
     "severity": "hint",
-    "criterion": "Well-formed",
+    "criterion": "Story shape",
     "message": "Does this follow ‘As a…, I want…, so that…’?",
     "why": "A familiar shape makes a story quick to read and shows who it is for, what they need and why. Teams can then compare stories easily.",
     "fix": "Start with ‘As a’ and name the person, then add ‘I want’ and the thing they need.",
     "example": "As a mortgage applicant, I want to upload my pay stubs online, so that I do not have to visit a branch.",
+    "sourceId": "lucassen2016"
+  },
+  {
+    "id": "slip",
+    "severity": "likely",
+    "criterion": "Small typing slip",
+    "message": "Did you mean “{hint}”? It says “{word}”.",
+    "why": "A story’s fixed words are what readers and tools look for first, so a slip there makes the whole story harder to read.",
+    "fix": "Change “{word}” to “{hint}”.",
+    "example": "As a customer, I want to check my balance, so that I do not overspend.",
+    "sourceId": "lucassen2016"
+  },
+  {
+    "id": "name-as-role",
+    "severity": "likely",
+    "criterion": "A role, not a name",
+    "message": "“{word}” is a name. What is their role here?",
+    "why": "A role tells the team which group of people the story is for. A name only helps readers who already know that person.",
+    "fix": "Swap “{word}” for the role, such as “a bakery owner” or “a renter”.",
+    "example": "As a bakery owner, I want to see my balance, so that I know I can pay my supplier.",
+    "sourceId": "lucassen2016"
+  },
+  {
+    "id": "role",
+    "severity": "hint",
+    "criterion": "A specific role",
+    "message": "Who is “{word}”? {hint}",
+    "why": "Different people need different things. A specific role helps the team picture who the story helps and decide what matters to them.",
+    "fix": "“{word}” doesn’t say who benefits. {hint}",
+    "example": "As a renter, I want to see when my rent payment leaves my account, so that I can keep enough money in it.",
     "sourceId": "lucassen2016"
   },
   {
@@ -45,14 +75,14 @@
     "criterion": "Has a reason (so that)",
     "message": "Write ‘so that’ to keep the standard shape.",
     "why": "Your story has a reason, which is good. Writing it with ‘so that’ every time makes the reason easy to spot and keeps every story in the same shape.",
-    "fix": "Change ‘so’ to ‘so that’ before the reason.",
+    "fix": "Start the reason with ‘so that’.",
     "example": "As a customer, I want to transfer funds to my savings account, so that I can save for a trip.",
     "sourceId": "lucassen2016refsq"
   },
   {
     "id": "uniform",
     "severity": "firm",
-    "criterion": "Uniform",
+    "criterion": "Uses the pattern",
     "message": "This story does not match the template this exercise uses.",
     "why": "When every story has the same shape, readers know where to look for the who, what and why. Mixed shapes make a set of stories harder to scan and compare.",
     "fix": "Rewrite it in the template this exercise uses, including the ‘so that’ part if the template has one.",
@@ -62,7 +92,7 @@
   {
     "id": "unique",
     "severity": "firm",
-    "criterion": "Unique",
+    "criterion": "Not a copy",
     "message": "This story is already in the backlog.",
     "why": "Duplicate stories waste effort and can cause the same work to be done twice, or the team to disagree about which copy is right.",
     "fix": "Delete the copy, or change this story so it covers something genuinely different.",
@@ -72,7 +102,7 @@
   {
     "id": "full-sentence",
     "severity": "hint",
-    "criterion": "Full sentence",
+    "criterion": "Says what they do",
     "message": "Is this a full sentence with an action in it?",
     "why": "A story that is just a few words or a noun phrase leaves readers guessing what the person actually does. A clear action makes the need easy to understand and test.",
     "fix": "Add an action word after ‘I want to’, such as ‘view’, ‘send’ or ‘set’, and say what it applies to.",
@@ -82,7 +112,7 @@
   {
     "id": "atomic",
     "severity": "hint",
-    "criterion": "Atomic",
+    "criterion": "One request at a time",
     "message": "Does “{word}” start a second feature? If so, give it its own story.",
     "why": "One story should describe one thing a person wants to do. When a story joins two actions with “and”, “or”, “then” or a comma, the team cannot finish, test or reprioritize them separately.",
     "fix": "“{word}” looks like the start of a second feature. Keep the most important action here and move the other into a story of its own.",
@@ -245,7 +275,7 @@
   {
     "id": "minimal",
     "severity": "likely",
-    "criterion": "Minimal",
+    "criterion": "No extra detail",
     "message": "Is there extra detail here that belongs somewhere else?",
     "why": "A story should hold only the role, the need and the reason. Notes in brackets, examples or two sentences make it long to read and hide the actual need.",
     "fix": "Move the extra detail into acceptance criteria or a note, and keep the story to one sentence.",
@@ -262,7 +292,7 @@
   {
     "id": "problem-oriented",
     "severity": "hint",
-    "criterion": "Problem-oriented",
+    "criterion": "The need, not the screen",
     "message": "Does this describe a screen or technology instead of the problem?",
     "why": "Naming a button, table or tool decides the solution before anyone understands the need. Stories that describe the problem leave the team free to find the best answer.",
     "fix": "Replace the interface or technology word with what the person is trying to get done.",
@@ -289,13 +319,33 @@
       "server",
       "click",
       "clicks",
-      "clicking"
+      "clicking",
+      "a tab",
+      "tabs",
+      "icon",
+      "icons",
+      "a dashboard",
+      "chatbot",
+      "chatbots",
+      "pop up",
+      "pop ups",
+      "popups",
+      "qr code",
+      "blockchain",
+      "react app",
+      "widget",
+      "widgets",
+      "toggle",
+      "slider",
+      "sidebar",
+      "pie chart",
+      "bar chart"
     ]
   },
   {
     "id": "unambiguous",
     "severity": "hint",
-    "criterion": "Unambiguous",
+    "criterion": "Clear words",
     "message": "Does “{word}” mean something specific? Two readers may understand it differently.",
     "why": "Vague words let each person picture something different, so the team may build the wrong thing or argue over whether it is done.",
     "fix": "Swap the vague word for something you could measure or check, such as a number, a time or a named item.",
@@ -317,7 +367,25 @@
       "etc",
       "anything",
       "everything",
-      "whatever"
+      "whatever",
+      "better",
+      "seamless",
+      "seamlessly",
+      "efficient",
+      "efficiently",
+      "smooth",
+      "smoothly",
+      "modern",
+      "nicer",
+      "various",
+      "convenient",
+      "conveniently",
+      "asap",
+      "as soon as possible",
+      "flexible",
+      "good service",
+      "good experience",
+      "great experience"
     ]
   },
   {
@@ -377,6 +445,16 @@
     ]
   },
   {
+    "id": "weak-reason",
+    "severity": "hint",
+    "criterion": "Real reason",
+    "message": "What does “{word}” mean in practice?",
+    "why": "A reason that could follow any story doesn’t help the team choose between ideas or know when they have solved the problem.",
+    "fix": "Swap “{word}” for what the person can now do, or what they avoid, such as a late fee or a wasted trip.",
+    "example": "As a renter, I want to schedule my rent payment, so that I avoid a late fee.",
+    "sourceId": "lucassen2016refsq"
+  },
+  {
     "id": "circular-reason",
     "severity": "hint",
     "criterion": "Real reason",
@@ -411,10 +489,10 @@
     "severity": "hint",
     "criterion": "Criteria structure",
     "message": "{word}",
-    "why": "Writing the starting point, the action and the result in that order lets anyone test the story the same way and spot what is missing.",
+    "why": "Writing the starting point, the action and the result in that order lets anyone test the story the same way and spot what is missing. Many teams also use a plain checklist, but the tasks here practise this form.",
     "fix": "{word} Write the Given (the starting situation), the When (what happens) and the Then (what you should see), in that order. You can use one line each or join them with commas.",
     "example": "Given my card is active, When a purchase over $500 is made abroad, Then I receive a fraud alert text within 1 minute.",
-    "sourceId": "brockenbrough2025"
+    "sourceId": "north2006"
   },
   {
     "id": "ac-one-outcome",
@@ -424,7 +502,7 @@
     "why": "When one criterion checks several results, a single failure is hard to pin down and the test is easy to argue about.",
     "fix": "{word} has more than one outcome. Keep one Then per criterion, with no And or But after it, and move each extra result into its own Given, When, Then criterion.",
     "example": "Given my card is active, When I lock it in the app, Then purchases are declined.",
-    "sourceId": "brockenbrough2025"
+    "sourceId": "wake2003"
   },
   {
     "id": "ac-untestable",
@@ -457,7 +535,7 @@
     "why": "Criteria say how the team will know the story is done, so without them everyone has to guess.",
     "fix": "Write a Given, When, Then line for the main thing the story should do.",
     "example": "Given I am signed in, When I open my chequing account, Then I see my last 10 transactions.",
-    "sourceId": "brockenbrough2025"
+    "sourceId": "jeffries2001"
   },
   {
     "id": "off-task",

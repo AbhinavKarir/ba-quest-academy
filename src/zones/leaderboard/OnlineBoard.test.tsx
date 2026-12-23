@@ -643,7 +643,7 @@ describe('OnlineBoard leave', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Leave the board' }))
     fireEvent.click(screen.getByRole('button', { name: 'Leave' }))
     const failed = await screen.findByText("The board can’t be reached, so you’re still on it. Try again later.")
-    expect(failed).toHaveFocus()
+    await waitFor(() => expect(failed).toHaveFocus())
     expect(screen.getByText('Your nickname stays on the board until leaving works or the site owner removes it.')).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Leave the board' })).toBeInTheDocument()
     fireEvent.click(screen.getByRole('button', { name: 'Forget on this device' }))

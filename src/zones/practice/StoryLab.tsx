@@ -11,13 +11,14 @@ import { Button } from '../../ui';
 import { useAnnounce, useCopy } from '../../ui/useCopy';
 import { CoachPanel } from './CoachPanel';
 import { coachSummary } from './coachSummary';
+import { COACH_PAUSE_MS } from './pause';
+import { nextStep } from './tips';
 import { showAdvice } from './showAdvice';
 import { downloadText } from './download';
 import { PRIORITY_LABEL, toJiraCsv, toMarkdown, type LabStory } from './exportStory';
 import styles from './StoryLab.module.css';
 
 const PRIORITIES: LabStory['priority'][] = ['Must', 'Should', 'Could', "Won't"];
-const DEBOUNCE_MS = 400;
 const OWN_ROLE = '__own';
 /** Roles as they appear in the levels (lower case, used after "As a"). */
 const ROLES = [
@@ -58,7 +59,7 @@ const SUMMARY_ID = 'lab-coach-summary';
 function labFindings(story: string, criteria: string, backlog: string[]): { story: Finding[]; criteria: Finding[] } {
   return {
     story: checkStory(story, { template: 'connextra-with-ends', backlog }),
-    criteria: checkCriteria(criteria),
+    criteria: checkCriteria(criteria, { ownStory: true }),
   };
 }
 
@@ -116,7 +117,7 @@ export function StoryLab() {
 
   useEffect(() => {
     if (blank) return;
-    const t = setTimeout(() => setShown(live), DEBOUNCE_MS);
+    const t = setTimeout(() => setShown(live), COACH_PAUSE_MS);
     return () => clearTimeout(t);
   }, [live, blank]);
 
@@ -328,7 +329,7 @@ export function StoryLab() {
             {copyStatus}
           </p>
         </div>
-        <CoachPanel findings={display ?? []} refs={refs} checked={display !== null} summaryId={SUMMARY_ID} />
+        <CoachPanel findings={display ?? []} refs={refs} checked={display !== null} summaryId={SUMMARY_ID} tip={nextStep(cleanCriteria)} />
         <fieldset className={styles.invest}>
           <legend className={styles.legend}>INVEST check</legend>
           <p className={styles.note}>The coach can’t judge these. Tick what you believe is true.</p>

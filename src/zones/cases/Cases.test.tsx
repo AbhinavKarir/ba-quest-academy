@@ -14,6 +14,7 @@ import {
 import { sourceLabel } from '../levels/sourceLabel'
 import { CaseList } from './CaseList'
 import { CaseStudy } from './CaseStudy'
+import { COACH_PAUSE_MS } from '../practice/pause'
 
 const play = vi.fn()
 vi.mock('../../sound/sound', async (importOriginal) => {
@@ -120,7 +121,7 @@ describe('CaseStudy page', () => {
     renderAt(`/cases/${open.id}`)
     fill(1, 'I want to see my balance', '')
     act(() => {
-      vi.advanceTimersByTime(500)
+      vi.advanceTimersByTime(COACH_PAUSE_MS + 100)
     })
     expect(within(editor(1)).getByTestId('coach-summary').textContent).toMatch(/to fix/)
     expect(within(editor(2)).getByTestId('coach-summary')).toHaveTextContent('Coach: waiting for your story')
@@ -227,7 +228,7 @@ describe('Check my stories', () => {
     expect(screen.getByText(/Badge earned: Case closed/)).toBeInTheDocument()
     expect(play).not.toHaveBeenCalledWith('badge')
     act(() => {
-      vi.advanceTimersByTime(600)
+      vi.advanceTimersByTime(COACH_PAUSE_MS + 100)
     })
     expect(play).toHaveBeenCalledWith('badge')
   })
@@ -273,7 +274,7 @@ describe('Check my stories: announcements and fields (B8, B12, B13)', () => {
     renderAt(`/cases/${open.id}`)
     fill(1, 'As a', '')
     act(() => {
-      vi.advanceTimersByTime(500)
+      vi.advanceTimersByTime(COACH_PAUSE_MS + 100)
     })
     const summary = within(editor(1)).getByTestId('coach-summary')
     expect(story(1)).toHaveAccessibleDescription(summary.textContent as string)

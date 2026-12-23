@@ -14,6 +14,7 @@ import {
 } from '../../progress/store'
 import { Shell } from '../../layout/Shell'
 import { LessonPlayer } from './LessonPlayer'
+import { COACH_PAUSE_MS } from '../practice/pause'
 import { LevelPath } from './LevelPath'
 
 const play = vi.fn()
@@ -103,7 +104,7 @@ function answerQuiz(level: Level) {
 
 function settle() {
   act(() => {
-    vi.advanceTimersByTime(400)
+    vi.advanceTimersByTime(COACH_PAUSE_MS)
   })
 }
 
@@ -648,7 +649,7 @@ describe('LessonPlayer: quiz and completion', () => {
     expect(play).toHaveBeenCalledWith('unlock')
     expect(play).not.toHaveBeenCalledWith('badge')
     act(() => {
-      vi.advanceTimersByTime(600)
+      vi.advanceTimersByTime(COACH_PAUSE_MS + 100)
     })
     expect(play).toHaveBeenCalledWith('badge')
     fireEvent.click(within(dialog).getByRole('button', { name: 'Start Level 2' }))
@@ -698,7 +699,7 @@ describe('LessonPlayer: quiz and completion', () => {
     expect(play).toHaveBeenCalledWith('unlock')
     view.unmount()
     act(() => {
-      vi.advanceTimersByTime(1000)
+      vi.advanceTimersByTime(COACH_PAUSE_MS + 100)
     })
     expect(play).not.toHaveBeenCalledWith('badge')
   })
@@ -716,7 +717,7 @@ describe('LessonPlayer: quiz and completion', () => {
     expect(screen.getByRole('link', { name: 'Back to your quest' })).toHaveAttribute('href', '#/levels')
     expect(play).toHaveBeenCalledWith('unlock')
     act(() => {
-      vi.advanceTimersByTime(600)
+      vi.advanceTimersByTime(COACH_PAUSE_MS + 100)
     })
     expect(play).toHaveBeenCalledWith('badge')
   })

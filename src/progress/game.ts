@@ -10,7 +10,7 @@ export type Milestone = { id: string; name: string; reason: string; at: number |
 /** Milestone badges for challenges and case studies, in the order they are reported. */
 export const MILESTONES: readonly Milestone[] = [
   { id: 'badge-challenger', name: 'Challenger', reason: 'You finished five challenges.', at: 5 },
-  { id: 'badge-all-challenges', name: 'Clean sweep', reason: 'You finished every challenge.', at: 'all' },
+  { id: 'badge-all-challenges', name: 'Full set', reason: 'You finished every challenge.', at: 'all' },
   { id: 'badge-case-study', name: 'Case closed', reason: 'You finished a case study.', at: 'case' },
 ];
 

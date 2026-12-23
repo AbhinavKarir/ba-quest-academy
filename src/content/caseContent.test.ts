@@ -70,7 +70,7 @@ describe('case study files', () => {
   it('each case cites exactly the sources it uses', () => {
     const byId = new Map(cases().map((c) => [c.id, c]));
     expect(byId.get('open-banking-consent')?.sources).toEqual(['canada2026cdb']);
-    expect(byId.get('accessible-online-banking')?.sources).toEqual(['canada-aca', 'w3c2023wcag22', 'ontario-aoda']);
+    expect(byId.get('accessible-online-banking')?.sources).toEqual(['canada-aca', 'canada2026acr', 'w3c2023wcag22']);
   });
 });
 

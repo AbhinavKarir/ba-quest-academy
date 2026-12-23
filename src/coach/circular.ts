@@ -14,10 +14,17 @@ const STOP = new Set([
   'he', 'she', 'his', 'her',
   'am', 'is', 'are', 'was', 'were', 'be', 'been', 'being', 'do', 'does', 'did', 'have', 'has', 'had',
   'can', 'cannot', 'could', 'will', 'would', 'shall', 'should', 'may', 'might', 'must',
-  'get', 'gets', 'got', 'able', 'want', 'need', 'like',
+  'get', 'gets', 'got', 'make', 'makes', 'able', 'want', 'need', 'like',
   'to', 'of', 'in', 'on', 'at', 'by', 'for', 'from', 'with', 'into', 'onto', 'about', 'so', 'as',
   'and', 'or', 'but', 'if', 'then', 'than', 'when', 'while', 'not', 'no', 'more', 'also', 'just',
 ]);
+
+// Different words for the same act, so "view my orders, so that I can see my orders" counts as a
+// repeat. Keys and values are stems.
+const SAME: Record<string, string> = {
+  view: 'see', look: 'see', check: 'see', know: 'see', display: 'see', show: 'see',
+  purchas: 'buy', payment: 'pay', delet: 'remov', fix: 'repair', begin: 'start', receiv: 'obtain', book: 'reserv',
+};
 
 const MIN_SHARE = 0.6;
 // one new content word makes a real reason, so a circular one adds none.
@@ -46,7 +53,8 @@ export function contentWords(text: string): string[] {
     .split(/[^a-z0-9']+/)
     .map((w) => w.replace(/'s$|'/g, ''))
     .filter((w) => w !== '' && !STOP.has(w))
-    .map(stem);
+    .map(stem)
+    .map((w) => SAME[w] ?? w);
 }
 
 /** True when the reason mostly restates the want. A reason with no content words is left alone. */

@@ -10,10 +10,10 @@ import type { Outcome } from '../../progress/game'
 import { useSound } from '../../sound/sound'
 import { Button } from '../../ui'
 import { CoachPanel } from '../practice/CoachPanel'
+import { COACH_PAUSE_MS } from '../practice/pause'
 import { showAdvice } from '../practice/showAdvice'
+import { nextStep } from '../practice/tips'
 import styles from './LessonPlayer.module.css'
-
-const DEBOUNCE_MS = 400
 
 export type PassCopy = { passed: string; done: string; stillDone: string }
 const DEFAULT_COPY: PassCopy = { passed: 'Task passed.', done: 'Done earlier.', stillDone: 'Task done.' }
@@ -96,7 +96,7 @@ export function TaskStep({
   // After a pause in typing, show the findings. Display only: nothing is recorded here.
   useEffect(() => {
     if (blank) return
-    const t = setTimeout(() => setShown({ key, findings: live }), DEBOUNCE_MS)
+    const t = setTimeout(() => setShown({ key, findings: live }), COACH_PAUSE_MS)
     return () => clearTimeout(t)
   }, [key, live, blank])
 
@@ -234,6 +234,7 @@ export function TaskStep({
         message={untouched ? 'Coach: edit your story to check it again' : undefined}
         mustClear={blocking}
         summaryId={summaryId}
+        tip={withCriteria ? nextStep(criteria) : undefined}
         headingLevel={headingLevel}
         plain
         className={styles.coach}

@@ -5,6 +5,7 @@ import { finding } from './finding';
 import { countWords, foundWords, trimTo } from './wordMatch';
 import { firstPlaceholder } from './placeholder';
 import { isCircularReason } from './circular';
+import { nameAsRole, readPastSlips } from './slips';
 import type { Finding } from './types';
 
 export type CheckOptions = {
@@ -46,13 +47,13 @@ function hasSentenceBreak(text: string): boolean {
  * only when the next word is an action verb from atomic's own commaVerbs list, so "my balance, including
  * pending purchases" or "my statement, sorted by date" stay quiet. Split on commas only: linear.
  */
-function commaJoinsActions(means: string, verbs: string[]): string | null {
+function commaJoinsActions(means: string, verbs: string[], nounVerbs: string[]): string | null {
   const next = means
     .split(',')
     .slice(1)
-    .map((part) => part.trim().split(' ')[0] ?? '')
-    .find((word) => verbs.includes(word));
-  return next === undefined ? null : `, ${next}`;
+    .map((part) => part.trim().split(' ', 2))
+    .find(([word, after]) => verbs.includes(word) || (nounVerbs.includes(word) && DETERMINER.has(after)));
+  return next === undefined ? null : `, ${next[0]}`;
 }
 
 const WORD_CHAR = /[a-z0-9&/]/;
@@ -116,6 +117,33 @@ function withoutMinimalReferences(whole: string, minimalWords: string[]): string
 // "Calendar year", "calendar month" and "calendar day(s)" are periods of time, not a screen widget.
 const CALENDAR_PERIOD = /\bcalendar (?=(?:year|month|day|week)s?\b)/g;
 
+// "so that yes", "so that it is good", "so that my life is nicer": nothing a team could act on.
+const EMPTY_REASON = /^(?:yes|no|ok|okay|good|it helps|it works|i can do (?:it|this|that)|because|reasons?|n\/a)$/;
+const OPINION_REASON =
+  /^(?:it|this|that|i|we|they|life|things|everything|(?:my|our|the|their) [a-z]+(?: [a-z]+)?|[a-z]+)(?: is| are| am|'s|'m|'re| feels?| gets?| becomes?| will be| can be)(?: (?:much|very|really|so|more|all))? (?:good|better|best|great|nice|nicer|fine|ok|okay|cool|happy|happier|satisfied|easier|smooth|smoother|cleaner|perfect|convenient)$/;
+
+function isWeakReason(ends: string): boolean {
+  const e = ends.toLowerCase();
+  return e.length <= 80 && (EMPTY_REASON.test(e) || OPINION_REASON.test(e));
+}
+
+// ", and I also want alerts" after the reason: a second request tacked on at the end.
+const SECOND_WANT = /\b(?:and|plus|also|then) i (?:also )?(?:want|need|would like|wish)\b/;
+
+// Roles that name no one in particular, and roles that build or run the product.
+const ANYONE = new Set(['user', 'users', 'end user', 'end-user', 'person', 'human', 'someone', 'people', 'app user', 'website user']);
+const BUILDERS = new Set([
+  'developer', 'dev', 'programmer', 'software developer', 'engineer', 'software engineer', 'tester', 'system', 'the system',
+  'database', 'server', 'app', 'website', 'product owner', 'business analyst', 'scrum master',
+]);
+
+function roleFinding(role: string): Finding | null {
+  const r = role.toLowerCase();
+  if (ANYONE.has(r)) return finding('role', role, `Say which ${/^(?:person|human|someone|people)$/.test(r) ? 'person' : 'user'}, such as a renter or a new customer.`);
+  if (BUILDERS.has(r)) return finding('role', role, 'Name the person who gets the benefit, such as a customer or a branch employee.');
+  return null;
+}
+
 function wordingFindings(story: string, means: string, ends: string | null): Finding[] {
   const out: Finding[] = [];
   const m = means.toLowerCase();
@@ -127,7 +155,8 @@ function wordingFindings(story: string, means: string, ends: string | null): Fin
   const atomic = getRule('atomic');
   const second =
     joinsActions(forAtomic, atomic.words ?? [], atomic.nounVerbs ?? []) ??
-    commaJoinsActions(m, atomic.commaVerbs ?? []);
+    commaJoinsActions(m, atomic.commaVerbs ?? [], atomic.nounVerbs ?? []) ??
+    (ends ? (SECOND_WANT.exec(ends.toLowerCase())?.[0].replace(/ i /, ' I ') ?? null) : null);
   if (second) out.push(finding('atomic', second));
   const whole = story.toLowerCase();
   const minimal = BRACKETS.test(story) || hasSentenceBreak(story) || foundWords(whole, wordsOf('minimal')).length > 0;
@@ -146,21 +175,30 @@ function wordingFindings(story: string, means: string, ends: string | null): Fin
   if (wordCount(means) >= TOO_BIG_WORDS || countWords(m, wordsOf('too-big')) >= TOO_BIG_VERBS) {
     out.push(finding('too-big'));
   }
-  if (ends && isCircularReason(means, ends)) out.push(finding('circular-reason'));
+  if (ends && isWeakReason(ends)) out.push(finding('weak-reason', ends));
+  else if (ends && isCircularReason(means, ends)) out.push(finding('circular-reason'));
   return out;
 }
 
 /** Runs the structural rules. Rule text and severity come from content/rules.json. */
 export function checkStory(text: string, opts: CheckOptions = {}): Finding[] {
-  const clean = withoutLead(normalize(text));
-  if (clean === '') return [finding('empty')];
+  const typed = withoutLead(normalize(text));
+  if (typed === '') return [finding('empty')];
 
-  const parsed = parseStory(text);
+  // Read past small typing slips, so the rules below judge the story that was meant.
+  const { text: clean, slip } = readPastSlips(typed);
+  const name = nameAsRole(typed);
+  const parsed = parseStory(clean);
   const out: Finding[] = [];
 
   // an unfilled template gap such as "<role>" blocks, whatever else the story gets right.
   const gap = firstPlaceholder(clean);
   if (gap) out.push(finding('placeholder', gap));
+
+  if (slip) out.push(finding('slip', slip.found, slip.meant));
+  if (name) out.push(finding('name-as-role', name));
+  const role = parsed.role ? roleFinding(parsed.role) : null;
+  if (role) out.push(role);
 
   // One card per defect: a reason finding replaces uniform, and uniform
   // (when a template is set) replaces the well-formed hint.

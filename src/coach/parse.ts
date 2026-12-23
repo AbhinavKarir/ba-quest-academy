@@ -10,6 +10,10 @@ const MEANS_MARK = / i(?: want| can| need| wish| would like| would love|'d like|
 const ENDS_MARK = /(?:, | )so that(?: |$)/i;
 // "so I can ...", "so we ...": a reason without "that" (gentler wording finding).
 const SO_MARK = /(?:, | )so (?:i|we|my|our) /i;
+// "in order to avoid a fee", "because I travel": a reason in other words (the same gentle finding).
+const OTHER_REASON = /(?:, | )(?:in order to|because) /i;
+// "I want my team to log their hours": someone else does the action. "access to my file" has none.
+const OTHERS_ACT = /^(?!(?:access|a link|the link) )[a-z'-]{1,30}(?: [a-z'-]{1,30}){0,5} to [a-z]{2}/i;
 
 function isTrim(c: string): boolean {
   return c === ' ' || c === '"' || c === '*' || c === ',' || c === '.' || c === '\t' || c === '\n';
@@ -81,6 +85,13 @@ export function parseStory(text: string): ParsedStory {
     const sep = soMatch[0].startsWith(',') ? 2 : 1;
     ends = clean(afterRole.slice(soMatch.index + sep + 3));
     endsKind = 'so';
+  } else {
+    const other = OTHER_REASON.exec(afterRole);
+    if (other) {
+      head = afterRole.slice(0, other.index);
+      ends = clean(afterRole.slice(other.index + other[0].length));
+      endsKind = 'so';
+    }
   }
   // A stub reason ("so that I", "so I can") is a reason not written yet: treat it as missing.
   // Not a word-count limit: a real short reason such as "fraud stops" stays.
@@ -102,9 +113,9 @@ export function parseStory(text: string): ParsedStory {
   const means = clean(hasTo ? body.slice(3) : body);
   if (!means) return emptyParse(raw);
 
-  // An action follows "I can", or "I want/need/would like to".
+  // An action follows "I can", or "I want/need/would like to", or "I want my team to".
   const opener = mark[0].trim().toLowerCase();
-  const meansAction = opener === 'i can' || hasTo;
+  const meansAction = opener === 'i can' || hasTo || OTHERS_ACT.test(body);
 
   return { raw, role, means, ends, endsKind, templateMatched: true, meansAction };
 }

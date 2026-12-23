@@ -233,6 +233,12 @@
   letter-spacing: 0;
 }
 
+.tip {
+  margin: 8px 0 0;
+  font-size: 16px;
+  line-height: 1.45;
+}
+
 .cards {
   display: grid;
   gap: 12px;

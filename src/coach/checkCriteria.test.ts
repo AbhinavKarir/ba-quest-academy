@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { checkCriteria, wellFormedCriteria } from './checkCriteria';
+import { checkCriteria, onlyNormalCase, wellFormedCriteria } from './checkCriteria';
 import { getRule, RULES } from './rules';
-import references from '../../content/references.json';
 
 const GOOD =
   'Given my card is active\nWhen a purchase over $500 is made abroad\nThen I receive a fraud alert text within 1 minute';
@@ -77,12 +76,11 @@ describe('checkCriteria', () => {
     expect(ids('Given a\n\nGiven b\n\nGiven c')).toEqual(['ac-structure']);
   });
   it('rule severities and sources', () => {
-    for (const id of ['ac-structure', 'ac-one-outcome', 'ac-missing']) {
+    const sources = { 'ac-structure': 'north2006', 'ac-one-outcome': 'wake2003', 'ac-missing': 'jeffries2001', 'ac-untestable': 'wake2003' };
+    for (const [id, source] of Object.entries(sources)) {
       expect(getRule(id).severity).toBe('hint');
-      expect(getRule(id).sourceId).toBe('brockenbrough2025');
+      expect(getRule(id).sourceId).toBe(source);
     }
-    const ref = references.find((r) => r.id === 'brockenbrough2025');
-    expect(ref?.url).toBe('https://doi.org/10.1145/3641555.3705183');
   });
   it('every ac-* rule example is a clean criterion set', () => {
     const acRules = RULES.filter((r) => r.id.startsWith('ac-'));
@@ -249,5 +247,55 @@ describe('ac-untestable', () => {
   );
   it('reads only the result, not the Given or When', () => {
     expect(ids('Given my card works properly, When I pay, Then I see a receipt.')).toEqual([]);
+  });
+});
+
+describe('a second result joined on one line', () => {
+  const g = (then: string) => `Given I bought a day pass, When I tap after midnight, Then ${then}`;
+  it.each([
+    'I pay a normal fare, and the pass shows as expired.',
+    'I pay a normal fare, and I get a text.',
+    'my balance shows $30, but no email is sent.',
+  ])('"%s" counts as two, like an And on its own line', (then) => {
+    expect(ids(g(then))).toEqual(['ac-one-outcome']);
+  });
+  it.each([
+    'I see the payee, the amount, and the date of the payment.',
+    'I see the payee and the amount.',
+    'I am not charged for any trip that day, even when I change buses.',
+    'I see my balance, and nothing else.',
+  ])('"%s" is one result', (then) => {
+    expect(ids(g(then))).toEqual([]);
+  });
+});
+
+describe('titles and mixed punctuation', () => {
+  it('reads a plain line above a Given as a title', () => {
+    expect(checkCriteria('Expired coupon\nGiven an expired coupon\nWhen I apply it\nThen I see a refusal message')).toEqual([]);
+    expect(checkCriteria('Acceptance criteria\nGiven a valid coupon, When I apply it, Then the total drops by 10%')).toEqual([]);
+  });
+  it('reads a capitalized When and Then after a comma earlier in the line', () => {
+    expect(checkCriteria('Given a valid coupon, my cart is over $50 When I apply it Then the total drops by 10%')).toEqual([]);
+  });
+});
+
+describe('the learner\u2019s own story (Story Lab)', () => {
+  const own = (t: string) => checkCriteria(t, { ownStory: true }).map((f) => f.ruleId);
+  const LIST = '- The reset link works for 1 hour\n- The new password must have at least 12 characters\n- An expired link shows a message';
+  it('accepts a plain checklist there, but not in a task that asks for Given, When, Then', () => {
+    expect(own(LIST)).toEqual([]);
+    expect(ids(LIST)).toEqual(['ac-structure']);
+    expect(wellFormedCriteria(LIST)).toBe(0);
+  });
+  it('does not take two words, or a story in the wrong box, for a checklist', () => {
+    expect(own('lorem ipsum')).toContain('ac-structure');
+    expect(own('As a customer, I want to pay a bill, so that I avoid a late fee.')).toContain('ac-structure');
+  });
+  it('knows when the only criterion covers the normal case', () => {
+    expect(onlyNormalCase('Given I have $50, When I send $20, Then my friend gets $20.')).toBe(true);
+    expect(onlyNormalCase('Given my link is older than 1 hour, When I open it, Then I see it has expired.')).toBe(false);
+    expect(onlyNormalCase('Given I have $50, When I send $20, Then my friend gets $20.\nGiven I have $5, When I send $20, Then I see a message.')).toBe(false);
+    expect(onlyNormalCase('')).toBe(false);
+    expect(own('Given I have $50, When I send $20, Then my friend gets $20.')).toEqual([]);
   });
 });

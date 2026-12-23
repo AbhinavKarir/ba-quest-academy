@@ -4,7 +4,7 @@
   "scenario": "Connecting a budgeting app to a bank account and withdrawing its access",
   "brief": [
     "Northbank is a fictional bank preparing for consumer-driven banking, also known as open banking, where customers choose to share their banking data with other services, such as budgeting apps. The business goal is a consent journey customers trust: they know what they share before they connect an app, and they can stop sharing whenever they want.",
-    "Canada’s Consumer-Driven Banking Act received royal assent in March 2026, but it is not in force yet and its regulations are still proposed. Once it is in force, the steps for giving and withdrawing consent would have to be clear and not misleading, and consumers could withdraw consent without a charge. Check the final rules before relying on them.",
+    "Canada’s Consumer-Driven Banking Act received royal assent in March 2026, but its main rules, including those on consent, are not in force yet and its regulations are still proposed. Once they are in force, the steps for giving and withdrawing consent would have to be clear and not misleading, and consumers could withdraw consent without a charge. Check the final rules before relying on them.",
     "The first release covers connecting an app, withdrawing its access and confirming that sharing has stopped."
   ],
   "stakeholders": [
