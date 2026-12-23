@@ -23,6 +23,13 @@ const ZONES = [
   { to: '/toolkit', name: 'Toolkit', blurb: 'Templates, a glossary, interview questions and a one-page cheat sheet.' },
 ]
 
+/** The story from the video, in its three parts. */
+const PARTS = [
+  ['Who', 'As a bus rider,'],
+  ['What', 'I want to see when my bus will arrive,'],
+  ['Why', 'so that I don’t miss it.'],
+]
+
 const MONTHS = [
   'January', 'February', 'March', 'April', 'May', 'June',
   'July', 'August', 'September', 'October', 'November', 'December',
@@ -82,18 +89,51 @@ export function Home() {
         </div>
       </Panel>
     </section>
-    <section aria-labelledby="home-video" className={styles.watch}>
-      <SiteVideo name="trailer" label="BA Quest Academy trailer" describedBy="home-video-text" />
+    <section aria-labelledby="home-story" className={styles.watch}>
+      <h2 id="home-story" className={styles.zonesTitle}>What is a user story?</h2>
+      <SiteVideo name="user-story" label="What is a user story?" describedBy="home-story-text" />
       <div className={styles.watchText}>
-        <h2 id="home-video" className={styles.zonesTitle}>See how it works</h2>
-        <p id="home-video-text" className={styles.watchBody}>
-          One small story walks through all seven levels. It finds its reason, washes off the clutter, gets through a
-          quality gate, proves that it works, is sliced into smaller pieces and handles a bank’s rules.
+        <p id="home-story-text" className={styles.watchBody}>
+          A user story is one short sentence about something a person needs. It says who wants it, what they want and
+          why. In the video, a rider asks a team for “a bus app”. The team has to guess, builds the wrong thing, and the
+          rider misses the bus. With who, what and why written down, the team builds an app that shows when the bus will
+          arrive.
         </p>
-        <p className={styles.watchNote}>1 min 20 s, about 8 MB. Music, no speech.</p>
-        <Button variant="secondary" as="a" href="#/guide">
-          How to use the site
-        </Button>
+        <dl className={styles.parts}>
+          {PARTS.map(([part, text]) => (
+            <div key={part}>
+              <dt>{part}</dt>
+              <dd>{text}</dd>
+            </div>
+          ))}
+        </dl>
+        <p className={styles.watchBody}>
+          Business analysts use user stories to help everyone agree on what to build. Level 1 shows you how to write one.
+        </p>
+        <p className={styles.watchNote}>1 min 8 s, about 4 MB. Music, no speech.</p>
+      </div>
+    </section>
+    <section aria-labelledby="home-video" className={styles.watch}>
+      <h2 id="home-video" className={styles.zonesTitle}>See how it works</h2>
+      <div className={styles.pair}>
+        <div>
+          <SiteVideo name="trailer" label="BA Quest Academy trailer" describedBy="home-video-text" />
+          <h3 className={styles.watchName}>The trailer</h3>
+          <p id="home-video-text" className={styles.watchBody}>
+            One small story walks through all seven levels. It finds its reason, washes off the clutter, gets through a
+            quality gate, proves that it works, is sliced into smaller pieces and handles a bank’s rules.
+          </p>
+          <p className={styles.watchNote}>1 min 20 s, about 8 MB. Music, no speech.</p>
+        </div>
+        <div>
+          <SiteVideo name="how-to-use" label="How to use BA Quest Academy" describedBy="home-guide-text" />
+          <h3 className={styles.watchName}>How to use the site</h3>
+          <p id="home-guide-text" className={styles.watchBody}>
+            A tour of the levels, the quiz, the Story Lab, the challenges and case studies, and where your progress is
+            kept. <Link to="/guide">Read it step by step</Link>
+          </p>
+          <p className={styles.watchNote}>3 min 50 s, about 18 MB. Music, no speech.</p>
+        </div>
       </div>
     </section>
     <section aria-labelledby="home-zones" className={styles.zones}>

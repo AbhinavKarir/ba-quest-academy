@@ -7,6 +7,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { __resetProgressMemoryForTests, loadProgress } from '../progress/store'
 import { SoundProvider } from '../sound/SoundProvider'
 import { useSound } from '../sound/sound'
+import { checkStory } from '../coach/checkStory'
 import { Home } from '../zones/home/Home'
 import { CHAPTERS, clock } from '../zones/site/chapters'
 import { Guide } from '../zones/site/Guide'
@@ -121,7 +122,24 @@ describe('where the videos are', () => {
     const v = screen.getByLabelText('BA Quest Academy trailer')
     const text = document.getElementById(v.getAttribute('aria-describedby')!)
     expect(text).toHaveTextContent(/walks through all seven levels/)
-    expect(screen.getByRole('link', { name: 'How to use the site' })).toHaveAttribute('href', '#/guide')
+    expect(screen.getByRole('link', { name: 'Read it step by step' })).toHaveAttribute('href', '/guide')
+  })
+
+  it('the home page explains a user story first, and every video has its description below it', () => {
+    const { container } = at(<Home />)
+    const videos = [...container.querySelectorAll('video')]
+    expect(videos.map((v) => v.getAttribute('aria-label'))).toEqual([
+      'What is a user story?',
+      'BA Quest Academy trailer',
+      'How to use BA Quest Academy',
+    ])
+    for (const v of videos) {
+      const text = document.getElementById(v.getAttribute('aria-describedby')!)!
+      expect(text.textContent!.length).toBeGreaterThan(80)
+      expect(v.compareDocumentPosition(text) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+    }
+    const parts = [...container.querySelectorAll('dd')].map((d) => d.textContent)
+    expect(checkStory(parts.join(' ')).filter((f) => f.severity !== 'hint')).toEqual([])
   })
 
   it('the guide writes out every chapter, and each button plays from its place', () => {
@@ -137,7 +155,7 @@ describe('where the videos are', () => {
     expect(CHAPTERS.map((c) => c.at)).toEqual([...CHAPTERS].map((c) => c.at).sort((a, b) => a - b))
   })
 
-  it.each(['trailer', 'how-to-use'])('%s: the files exist and are small enough for a phone', (name) => {
+  it.each(['user-story', 'trailer', 'how-to-use'])('%s: the files exist and are small enough for a phone', (name) => {
     expect(existsSync(`public/videos/${name}.jpg`)).toBe(true)
     expect(statSync(`public/videos/${name}.mp4`).size).toBeLessThan(20 * 1024 * 1024)
     expect(statSync(`public/videos/${name}.jpg`).size).toBeLessThan(150 * 1024)
