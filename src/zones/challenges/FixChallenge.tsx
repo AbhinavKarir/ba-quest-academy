@@ -35,6 +35,7 @@ export function FixChallenge({ challenge }: { challenge: FixChallengeData }) {
       prompt: challenge.prompt,
       starter: challenge.starter,
       mustClear: challenge.mustClear,
+      expect: challenge.expect,
     }),
     [challenge],
   )
