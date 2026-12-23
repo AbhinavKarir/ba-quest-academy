@@ -2,7 +2,7 @@ import { normalize } from './normalize';
 import { parseStory, withoutLead } from './parse';
 import { getRule } from './rules';
 import { finding } from './finding';
-import { countWords, foundWords } from './wordMatch';
+import { countWords, foundWords, trimTo } from './wordMatch';
 import { firstPlaceholder } from './placeholder';
 import { isCircularReason } from './circular';
 import type { Finding } from './types';
@@ -55,6 +55,7 @@ function commaJoinsActions(means: string, verbs: string[]): string | null {
   return next === undefined ? null : `, ${next}`;
 }
 
+const WORD_CHAR = /[a-z0-9&/]/;
 const JOIN = new Set(['and', 'or', '&', '/', 'plus', 'then']);
 // Words that can sit between the join and the second action: "and then pay", "and I also want to pay".
 const FILLER = new Set(['also', 'then', 'to', 'i', 'want', 'need', 'can', 'be', 'able']);
@@ -76,7 +77,7 @@ function joinsActions(means: string, verbs: string[], nounVerbs: string[]): stri
     .replace(/as well as/g, ' and ')
     .replace(/([&/])/g, ' $1 ')
     .split(' ')
-    .map((w) => w.replace(/^[^a-z0-9&/]+|[^a-z0-9&/]+$/g, ''))
+    .map((w) => trimTo(w, WORD_CHAR))
     .filter((w) => w !== '');
   const isVerb = (w: string | undefined) => w !== undefined && (verbs.includes(w) || nounVerbs.includes(w));
   for (let i = 0; i < words.length; i++) {

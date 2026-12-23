@@ -243,6 +243,15 @@ describe('metadata', () => {
 });
 
 describe('performance', () => {
+  it('a 10,000-character run of punctuation is fast', () => {
+    for (const run of ['.'.repeat(10000) + 'x', '-'.repeat(10000) + 'x', ',x'.repeat(5000), 'and '.repeat(2500)]) {
+      const long = `As a customer, I want to pay ${run} and view my bill, so that I save time.`;
+      checkStory(long);
+      const s = performance.now();
+      checkStory(long);
+      expect(performance.now() - s, run.slice(0, 4)).toBeLessThan(50);
+    }
+  });
   it('10,000-character input finishes in under 50 ms', () => {
     const long = ('As a customer, I want to ' + 'view stuff and pay things (see mockup) click. '.repeat(300)).slice(0, 10000);
     expect(long.length).toBe(10000);

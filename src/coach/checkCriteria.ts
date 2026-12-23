@@ -1,6 +1,6 @@
 import { normalize } from './normalize';
 import { finding } from './finding';
-import { foundWords } from './wordMatch';
+import { foundWords, trimTo } from './wordMatch';
 import { getRule } from './rules';
 import { firstPlaceholder } from './placeholder';
 import type { Finding } from './types';
@@ -77,6 +77,7 @@ function shapeProblem(lines: string[]): string | null {
   return leading && ordered ? null : 'has its parts out of order.';
 }
 
+const NOT_PUNCTUATION = /[^\s.,;:!]/;
 // "Then it works", "Then everything will work": the whole result is that something works.
 const JUST_WORKS = /^(?:it|this|that|everything|all|the [a-z]+(?: [a-z]+)?) (?:just )?(?:works?|(?:will|should) work|is working)$/;
 // "Then the experience is good": the whole result is an opinion.
@@ -88,7 +89,7 @@ function untestableWords(lines: string[]): string | null {
   // A checklist line has no Then, so the whole line is the result.
   const results = clauses.length === 0 ? lines : clauses.filter((c) => c.kind === 'then').map((c) => c.text);
   for (const result of results) {
-    const text = result.toLowerCase().replace(/[\s.,;:!]+$/, '');
+    const text = trimTo(result.toLowerCase(), NOT_PUNCTUATION);
     if (JUST_WORKS.test(text) || JUST_OPINION.test(text)) return text;
     const hit = foundWords(text, getRule('ac-untestable').words ?? [])[0];
     if (hit) return hit;

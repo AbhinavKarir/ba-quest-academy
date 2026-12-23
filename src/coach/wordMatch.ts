@@ -41,3 +41,14 @@ export function foundWords(text: string, words: string[]): string[] {
   return hits.sort((a, b) => a.at - b.at).map((h) => h.word);
 }
 
+/**
+ * Drops characters that fail `keep` from both ends. A loop, not a regex: `[.]+$` rescans every run
+ * of dots inside the text, which is slow on a long one.
+ */
+export function trimTo(text: string, keep: RegExp): string {
+  let i = 0;
+  let j = text.length;
+  while (i < j && !keep.test(text[i])) i++;
+  while (j > i && !keep.test(text[j - 1])) j--;
+  return text.slice(i, j);
+}
