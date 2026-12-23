@@ -1,3 +1,7 @@
+.frame {
+  position: relative;
+}
+
 .video {
   display: block;
   width: 100%;
@@ -11,4 +15,39 @@
 .video:focus-visible {
   outline: 3px solid var(--hint);
   outline-offset: 4px;
+}
+
+/* Covers the picture but not the browser's own controls along the bottom. */
+.cover {
+  position: absolute;
+  inset: 2px 2px 68px;
+  display: grid;
+  place-items: center;
+  padding: 34px 0 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.cover:focus-visible {
+  outline: 3px solid var(--hint);
+  outline-offset: -3px;
+}
+
+.play {
+  display: grid;
+  place-items: center;
+  width: 76px;
+  height: 76px;
+  color: var(--on-action);
+  background: var(--action);
+  border: 3px solid var(--line);
+  box-shadow: var(--shadow-btn);
+}
+
+@media (max-width: 700px) {
+  .play {
+    width: 60px;
+    height: 60px;
+  }
 }

@@ -93,6 +93,22 @@ describe('SiteVideo', () => {
     expect(FakeAudio.music?.playing).toBe(true)
   })
 
+  it('a large button starts it from the picture, hands focus to the video and goes away', () => {
+    render(ui())
+    const v = screen.getByLabelText('Trailer') as HTMLVideoElement
+    const play = vi.spyOn(v, 'play').mockImplementation(() => {
+      fireEvent.play(v)
+      return Promise.resolve()
+    })
+    const focus = vi.spyOn(v, 'focus')
+    fireEvent.click(screen.getByRole('button', { name: 'Play video: Trailer' }))
+    expect(play).toHaveBeenCalledOnce()
+    expect(focus).toHaveBeenCalledOnce()
+    expect(screen.queryByRole('button', { name: 'Play video: Trailer' })).toBeNull()
+    fireEvent.pause(v)
+    expect(screen.queryByRole('button', { name: 'Play video: Trailer' })).toBeNull()
+  })
+
   it('leaving the page in the middle gives the music back', async () => {
     const { rerender } = render(ui())
     fireEvent.click(document.body)

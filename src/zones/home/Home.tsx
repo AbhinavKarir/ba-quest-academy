@@ -91,7 +91,9 @@ export function Home() {
     </section>
     <section aria-labelledby="home-story" className={styles.watch}>
       <h2 id="home-story" className={styles.zonesTitle}>What is a user story?</h2>
-      <SiteVideo name="user-story" label="What is a user story?" describedBy="home-story-text" />
+      <div className={styles.big}>
+        <SiteVideo name="user-story" label="What is a user story?" describedBy="home-story-text" />
+      </div>
       <div className={styles.watchText}>
         <p id="home-story-text" className={styles.watchBody}>
           A user story is one short sentence about something a person needs. It says who wants it, what they want and
