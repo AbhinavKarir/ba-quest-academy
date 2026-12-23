@@ -19,6 +19,7 @@ const Toolkit = lazyPage(() => import('./zones/toolkit/Toolkit'), 'Toolkit')
 const Leaderboard = lazyPage(() => import('./zones/leaderboard/Leaderboard'), 'Leaderboard')
 const References = lazyPage(() => import('./zones/site/References'), 'References')
 const About = lazyPage(() => import('./zones/site/About'), 'About')
+const Guide = lazyPage(() => import('./zones/site/Guide'), 'Guide')
 const Privacy = lazyPage(() => import('./zones/site/Privacy'), 'Privacy')
 const Accessibility = lazyPage(() => import('./zones/site/Accessibility'), 'Accessibility')
 const Credits = lazyPage(() => import('./zones/site/Credits'), 'Credits')
@@ -44,6 +45,7 @@ export default function App() {
             <Route path="/leaderboard" element={<Leaderboard />} />
             <Route path="/references" element={<References />} />
             <Route path="/about" element={<About />} />
+            <Route path="/guide" element={<Guide />} />
             <Route path="/privacy" element={<Privacy />} />
             <Route path="/accessibility" element={<Accessibility />} />
             <Route path="/credits" element={<Credits />} />

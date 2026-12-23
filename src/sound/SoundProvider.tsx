@@ -12,6 +12,8 @@ export function SoundProvider({ children }: { children: ReactNode }) {
   const engineRef = useRef<ReturnType<typeof createEngine> | null>(null)
   // True once ambient has been started (by the toggle click or the first gesture).
   const startedRef = useRef(false)
+  // How many things (videos) want the music silent right now. The saved sound choice is untouched.
+  const heldRef = useRef(0)
 
   const engine = () => (engineRef.current ??= createEngine())
 
@@ -29,7 +31,7 @@ export function SoundProvider({ children }: { children: ReactNode }) {
       if (on && cur.musicOn) {
         // Turning sound on is itself a user gesture: ambient may start now.
         startedRef.current = true
-        engine().startAmbient(cur.music)
+        if (heldRef.current === 0) engine().startAmbient(cur.music)
       } else if (!on) {
         startedRef.current = false
         engineRef.current?.stopAmbient()
@@ -45,7 +47,7 @@ export function SoundProvider({ children }: { children: ReactNode }) {
       commit({ ...cur, musicOn })
       if (musicOn && cur.on) {
         startedRef.current = true
-        engine().startAmbient(cur.music)
+        if (heldRef.current === 0) engine().startAmbient(cur.music)
       } else if (!musicOn) {
         startedRef.current = false
         engineRef.current?.stopAmbient()
@@ -83,6 +85,18 @@ export function SoundProvider({ children }: { children: ReactNode }) {
     engine().playEffect(effect, cur.effects)
   }, [])
 
+  const hold = useCallback((on: boolean) => {
+    heldRef.current = Math.max(0, heldRef.current + (on ? 1 : -1))
+    if (on) {
+      engineRef.current?.stopAmbient()
+      return
+    }
+    const cur = stateRef.current
+    if (heldRef.current === 0 && startedRef.current && cur.on && cur.musicOn && !document.hidden) {
+      void engine().startAmbient(cur.music)
+    }
+  }, [])
+
   // Saved choice is ON on a fresh load: wait for the visitor's next click or keydown (the
   // gestures browsers accept for audio), then start ambient. "Started" is only recorded once
   // play() resolves; if the browser refuses, the listeners stay armed for the next gesture.
@@ -93,7 +107,7 @@ export function SoundProvider({ children }: { children: ReactNode }) {
     const start = (e: Event) => {
       // A press on the sound control itself (e.g. turning sound off) is not the "next action".
       if ((e.target as Element | null)?.closest?.('[data-sound-control]')) return
-      if (pending) return
+      if (pending || heldRef.current > 0) return
       if (!stateRef.current.on || !stateRef.current.musicOn || startedRef.current) {
         remove()
         return
@@ -110,6 +124,8 @@ export function SoundProvider({ children }: { children: ReactNode }) {
             return
           }
           startedRef.current = true
+          // A video may have started while the music was loading.
+          if (heldRef.current > 0) engineRef.current?.stopAmbient()
           remove()
         })
     }
@@ -151,7 +167,7 @@ export function SoundProvider({ children }: { children: ReactNode }) {
     const onVisibility = () => {
       if (!startedRef.current) return
       if (document.hidden) engineRef.current?.stopAmbient()
-      else void engineRef.current?.startAmbient(stateRef.current.music)
+      else if (heldRef.current === 0) void engineRef.current?.startAmbient(stateRef.current.music)
     }
     document.addEventListener('visibilitychange', onVisibility)
     return () => document.removeEventListener('visibilitychange', onVisibility)
@@ -167,8 +183,8 @@ export function SoundProvider({ children }: { children: ReactNode }) {
   )
 
   const value = useMemo<SoundApi>(
-    () => ({ ...state, setOn, setMusicOn, setEffectsOn, setMusic, setEffects, play }),
-    [state, setOn, setMusicOn, setEffectsOn, setMusic, setEffects, play],
+    () => ({ ...state, setOn, setMusicOn, setEffectsOn, setMusic, setEffects, play, hold }),
+    [state, setOn, setMusicOn, setEffectsOn, setMusic, setEffects, play, hold],
   )
 
   return <SoundContext.Provider value={value}>{children}</SoundContext.Provider>

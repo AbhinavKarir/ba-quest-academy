@@ -43,6 +43,10 @@ export function Accessibility() {
           </li>
           <li>When you move to a new page, focus moves to its heading.</li>
           <li>
+            The two videos never start by themselves. They have no speech, and what they show is also written on the page
+            next to them. The site’s music stops while one plays.
+          </li>
+          <li>
             After a check on a lesson task, a Fix the story challenge or a case study finds something to fix, focus moves
             to the first box that needs work, and the coach summary is read with it.
           </li>
@@ -100,6 +104,7 @@ export function Accessibility() {
             content as real text.
           </li>
           <li>Everything, drag and drop included, was checked in Chrome only, not in Safari or Firefox.</li>
+          <li>The videos have no audio description. The text beside them covers the same points.</li>
           <li>No formal audit by a person with a disability has been done yet.</li>
           <li>There has been no full screen reader pass yet.</li>
           <li>Forced colours (high contrast) mode was only imitated in Chrome, not tested on Windows.</li>

@@ -15,6 +15,8 @@ export type SoundApi = {
   setMusic(v: number): void
   setEffects(v: number): void
   play(effect: Effect): void
+  /** Silences the music while something else, such as a video, has the floor. Pair true with false. */
+  hold(on: boolean): void
 }
 
 /** Inert fallback so components render (off, silent) outside a SoundProvider. */
@@ -30,6 +32,7 @@ const INERT: SoundApi = {
   setMusic() {},
   setEffects() {},
   play() {},
+  hold() {},
 }
 
 export const SoundContext = createContext<SoundApi>(INERT)

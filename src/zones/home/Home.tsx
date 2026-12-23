@@ -7,7 +7,7 @@ import { loadSite } from '../../content/site'
 import { ctaFor } from '../../progress/cta'
 import { nextLevel } from '../../progress/game'
 import { useProgress } from '../../progress/useProgress'
-import { Button, CoachCard, LevelTile, Panel } from '../../ui'
+import { Button, CoachCard, LevelTile, Panel, SiteVideo } from '../../ui'
 import { usePageTitle } from '../../layout/usePageTitle'
 import { HeroFigure } from './HeroFigure'
 import styles from './Home.module.css'
@@ -81,6 +81,20 @@ export function Home() {
           ))}
         </div>
       </Panel>
+    </section>
+    <section aria-labelledby="home-video" className={styles.watch}>
+      <SiteVideo name="trailer" label="BA Quest Academy trailer" describedBy="home-video-text" />
+      <div className={styles.watchText}>
+        <h2 id="home-video" className={styles.zonesTitle}>See how it works</h2>
+        <p id="home-video-text" className={styles.watchBody}>
+          One small story walks through all seven levels. It finds its reason, washes off the clutter, gets through a
+          quality gate, proves that it works, is sliced into smaller pieces and handles a bank’s rules.
+        </p>
+        <p className={styles.watchNote}>1 min 20 s, about 8 MB. Music, no speech.</p>
+        <Button variant="secondary" as="a" href="#/guide">
+          How to use the site
+        </Button>
+      </div>
     </section>
     <section aria-labelledby="home-zones" className={styles.zones}>
       <h2 id="home-zones" className={styles.zonesTitle}>Zones</h2>

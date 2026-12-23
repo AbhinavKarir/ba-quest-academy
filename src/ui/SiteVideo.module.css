@@ -1,0 +1,14 @@
+.video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  background: var(--ink);
+  border: 2px solid var(--line);
+  box-shadow: var(--shadow-btn);
+}
+
+.video:focus-visible {
+  outline: 3px solid var(--hint);
+  outline-offset: 4px;
+}

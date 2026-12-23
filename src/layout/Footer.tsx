@@ -33,6 +33,7 @@ function keepNames(text: string) {
 }
 
 const SITE_LINKS = [
+  ['How to use the site', '/guide'],
   ['References', '/references'],
   ['About', '/about'],
   ['Privacy', '/privacy'],
