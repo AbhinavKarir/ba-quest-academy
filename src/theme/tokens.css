@@ -76,3 +76,22 @@
   --shadow-panel: 8px 8px 0 var(--shadow);
   --shadow-btn-hover: 6px 6px 0 var(--shadow);
 }
+
+/* Paper is always light, whatever the theme on screen. Three times :root outranks the dark blocks above. */
+@media print {
+  :root:root:root {
+    color-scheme: light;
+    --ground: #F7F2E8;
+    --panel: #FFFFFF;
+    --panel-2: #FFF9EE;
+    --line: #1F1F27;
+    --ink: #17171E;
+    --ink-soft: #45454F;
+    --action: #C2410C;
+    --hint: #1D4ED8;
+    --fix: #B45309;
+    --shadow: #17171E;
+    --track: #E7DFD0;
+    --on-action: #FFFFFF;
+  }
+}

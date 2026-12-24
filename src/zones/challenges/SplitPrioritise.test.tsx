@@ -45,8 +45,10 @@ describe('SplitChallenge', () => {
   const places = () => ['Unsorted', ...s.slices.map((x) => x.label)]
   const label = (sliceId: string) => s.slices.find((x) => x.id === sliceId)!.label
   const text = (cardId: string) => s.cards.find((c) => c.id === cardId)!.text
-  const select = (cardId: string) => screen.getByRole('combobox', { name: `Move to ${text(cardId)}` })
-  const moveBtn = (cardId: string) => screen.getByRole('button', { name: `Move ${text(cardId)}` })
+  const short = (place: string) => (place === 'Unsorted' ? 'Take out' : place.split(':')[0])
+  const btn = (cardId: string, place: string) => screen.getByRole('button', { name: `${short(place)}: ${text(cardId)}` })
+  const cardItem = (cardId: string) => document.querySelector<HTMLElement>(`[data-card-id="${cardId}"]`)!
+  const buttonsOf = (cardId: string) => [...cardItem(cardId).querySelectorAll('button')].map((b) => b.textContent)
   const region = (name: string) => screen.getByRole('region', { name })
   const checkBtn = () => screen.getByRole('button', { name: 'Check' })
   const mainStatus = () => screen.getByTestId('split-status')
@@ -58,17 +60,17 @@ describe('SplitChallenge', () => {
         p,
         within(region(p))
           .queryAllByRole('listitem')
-          .map((li) => li.getAttribute('data-card-id'))
+          .flatMap((li) => li.getAttribute('data-card-id') ?? [])
           .sort(),
       ]),
     )
   }
-  /** Keyboard path: choose a place in the card's select, then press its Move button. */
-  function bySelect(cardId: string, place: string) {
-    const value = [...select(cardId).querySelectorAll('option')].find((o) => o.textContent === place)!.value
-    fireEvent.change(select(cardId), { target: { value } })
-    fireEvent.click(moveBtn(cardId))
+  /** Keyboard and touch path: one press on the card's button for that place. */
+  function byButton(cardId: string, place: string) {
+    fireEvent.click(btn(cardId, place))
   }
+  /** Only the cards in a region (Unsorted also lists the slice names). */
+  const cardsIn = (place: string) => within(region(place)).queryAllByRole('listitem').filter((li) => li.hasAttribute('data-card-id'))
   function byDrop(cardId: string, place: string) {
     const store: Record<string, string> = {}
     const dataTransfer = {
@@ -86,7 +88,7 @@ describe('SplitChallenge', () => {
     fireEvent.dragEnd(li, { dataTransfer })
   }
   function placeAll(answer: Record<string, string[]>) {
-    for (const [sliceId, ids] of Object.entries(answer)) for (const id of ids) bySelect(id, label(sliceId))
+    for (const [sliceId, ids] of Object.entries(answer)) for (const id of ids) byButton(id, label(sliceId))
   }
   /** The real answer with the first card of slice 1 swapped into slice 2. */
   function wrongAnswer() {
@@ -106,49 +108,61 @@ describe('SplitChallenge', () => {
     expect(screen.getByText('Fictional sample scenario.')).toBeInTheDocument()
     expect(screen.getByText(s.epic)).toBeInTheDocument()
     expect(screen.queryByText(/Coming soon/)).not.toBeInTheDocument()
-    expect(within(region('Unsorted')).getAllByRole('listitem')).toHaveLength(s.cards.length)
+    expect(cardsIn('Unsorted')).toHaveLength(s.cards.length)
     for (const sl of s.slices) {
       expect(screen.getByRole('heading', { level: 3, name: sl.label })).toBeInTheDocument()
-      expect(within(region(sl.label)).queryAllByRole('listitem')).toHaveLength(0)
+      expect(cardsIn(sl.label)).toHaveLength(0)
     }
-    for (const c of s.cards) {
-      const sel = select(c.id)
-      expect([...sel.querySelectorAll('option')].map((o) => o.textContent)).toEqual(places())
-      expect((sel as HTMLSelectElement).selectedOptions[0].textContent).toBe('Unsorted')
-    }
+    for (const c of s.cards) expect(buttonsOf(c.id)).toEqual(['Slice 1', 'Slice 2', 'Slice 3'])
+    expect(within(screen.getByRole('list', { name: 'The slices' })).getAllByRole('listitem').map((li) => li.textContent)).toEqual(
+      s.slices.map((x) => x.label),
+    )
+    expect(screen.getByText(`${s.cards.length} cards left to sort.`)).toBeInTheDocument()
     expect(checkBtn()).toHaveAttribute('aria-disabled', 'true')
     expect(checkBtn()).toHaveAccessibleDescription('Place every card in a slice to check.')
   })
 
-  it('each card select has its own name (L1)', () => {
+  it('one press moves a card and says so, and the next unsorted card takes focus', () => {
     renderAt(`/challenges/${s.id}`)
-    for (const c of s.cards) expect(select(c.id)).toHaveAttribute('name', `slice-${c.id}`)
+    const [first, second] = s.cards
+    const target = s.slices[1]
+    byButton(first.id, target.label)
+    expect(cardsIn(target.label)).toHaveLength(1)
+    expect(mainStatus()).toHaveTextContent(`Moved ‘${first.text}’ to ${target.label}.`)
+    expect(mainStatus()).toHaveAttribute('role', 'status')
+    expect(document.activeElement).toBe(btn(second.id, s.slices[0].label))
+    expect(screen.getByText(`${s.cards.length - 1} cards left to sort.`)).toBeInTheDocument()
   })
 
-  it('choosing in the select moves nothing until Move; Move moves, announces and puts focus on that card’s select', () => {
+  it('a card in a slice offers the other slices and a way out, and keeps focus when it moves', () => {
     renderAt(`/challenges/${s.id}`)
     const card = s.cards[0].id
-    const target = s.slices[1]
-    expect(moveBtn(card).tagName).toBe('BUTTON')
-    expect(moveBtn(card)).toHaveAttribute('type', 'button')
-    const value = [...select(card).querySelectorAll('option')].find((o) => o.textContent === target.label)!.value
-    fireEvent.change(select(card), { target: { value } })
-    expect(within(region(target.label)).queryAllByRole('listitem')).toHaveLength(0)
-    expect(mainStatus()).toHaveTextContent('')
-    moveBtn(card).focus()
-    fireEvent.click(moveBtn(card))
-    expect(within(region(target.label)).getAllByRole('listitem')).toHaveLength(1)
-    expect(mainStatus()).toHaveTextContent(`Moved ‘${text(card)}’ to ${target.label}.`)
-    expect(mainStatus()).toHaveAttribute('role', 'status')
-    expect(document.activeElement).toBe(select(card))
-    expect((select(card) as HTMLSelectElement).selectedOptions[0].textContent).toBe(target.label)
-    bySelect(card, 'Unsorted')
+    byButton(card, s.slices[1].label)
+    expect(buttonsOf(card)).toEqual(['Slice 1', 'Slice 3', 'Take out'])
+    byButton(card, s.slices[2].label)
+    expect(cardItem(card)).toContainElement(document.activeElement as HTMLElement)
+    byButton(card, 'Unsorted')
     expect(mainStatus()).toHaveTextContent(`Moved ‘${text(card)}’ to Unsorted.`)
-    expect(within(region('Unsorted')).getAllByRole('listitem')).toHaveLength(s.cards.length)
-    expect(document.activeElement).toBe(select(card))
+    expect(cardsIn('Unsorted')).toHaveLength(s.cards.length)
+    expect(cardItem(card)).toContainElement(document.activeElement as HTMLElement)
   })
 
-  it('Review Focus 1: the same moves by select and by drag and drop give identical state and announcements', () => {
+  it('sorting every card takes one press each, then focus is on Check', () => {
+    renderAt(`/challenges/${s.id}`)
+    const place = (id: string) => label(Object.keys(s.answer).find((k) => s.answer[k].includes(id))!)
+    let presses = 0
+    for (const c of s.cards) {
+      byButton(c.id, place(c.id))
+      presses++
+    }
+    expect(presses).toBe(s.cards.length)
+    expect(document.activeElement).toBe(checkBtn())
+    expect(screen.queryByText(/left to sort/)).toBeNull()
+    fireEvent.click(checkBtn())
+    expect(mainStatus()).toHaveTextContent('Correct.')
+  })
+
+  it('Review Focus 1: the same moves by button and by drag and drop give identical state and announcements', () => {
     const [c0, c1, c2] = s.cards.map((c) => c.id)
     const [l0, l1, l2] = s.slices.map((x) => x.label)
     const moves: [string, string][] = [
@@ -159,7 +173,7 @@ describe('SplitChallenge', () => {
       [c1, 'Unsorted'], // back out of a slice
       [c1, l2],
     ]
-    const run = (how: typeof bySelect) => {
+    const run = (how: typeof byButton) => {
       const r = renderAt(`/challenges/${s.id}`)
       const said: string[] = []
       for (const [card, place] of moves) {
@@ -167,32 +181,32 @@ describe('SplitChallenge', () => {
         said.push(mainStatus().textContent ?? '')
       }
       const state = layout()
-      const values = s.cards.map((c) => (select(c.id) as HTMLSelectElement).value)
+      const values = s.cards.map((c) => buttonsOf(c.id))
       r.unmount()
       return { state, said, values }
     }
-    const viaSelect = run(bySelect)
+    const viaButton = run(byButton)
     const viaDrop = run(byDrop)
-    expect(viaDrop).toEqual(viaSelect)
-    expect(viaSelect.state[l2]).toEqual([c0, c1].sort())
-    expect(viaSelect.said[4]).toBe(`Moved ‘${text(c1)}’ to Unsorted.`)
+    expect(viaDrop).toEqual(viaButton)
+    expect(viaButton.state[l2]).toEqual([c0, c1].sort())
+    expect(viaButton.said[4]).toBe(`Moved ‘${text(c1)}’ to Unsorted.`)
   })
 
-  it('every card can be moved into every slice and back out using selects only', () => {
+  it('every card can be moved into every slice and back out using buttons only', () => {
     renderAt(`/challenges/${s.id}`)
     for (const c of s.cards) {
       for (const sl of s.slices) {
-        bySelect(c.id, sl.label)
-        expect(within(region(sl.label)).getAllByRole('listitem').map((li) => li.getAttribute('data-card-id'))).toContain(c.id)
+        byButton(c.id, sl.label)
+        expect(cardsIn(sl.label).map((li) => li.getAttribute('data-card-id'))).toContain(c.id)
       }
-      bySelect(c.id, 'Unsorted')
+      byButton(c.id, 'Unsorted')
     }
-    expect(within(region('Unsorted')).getAllByRole('listitem')).toHaveLength(s.cards.length)
+    expect(cardsIn('Unsorted')).toHaveLength(s.cards.length)
   })
 
   it('highlights a drop target while a card is dragged over it', () => {
     renderAt(`/challenges/${s.id}`)
-    const li = screen.getAllByRole('listitem')[0]
+    const li = cardItem(s.cards[0].id)
     const target = region(s.slices[0].label)
     const dataTransfer = { setData() {}, getData: () => '', effectAllowed: 'all', dropEffect: 'none', types: [] }
     fireEvent.dragStart(li, { dataTransfer })
@@ -202,24 +216,15 @@ describe('SplitChallenge', () => {
     expect(target).not.toHaveAttribute('data-drop-over')
   })
 
-  it('Move with the current place selected says the card is already there and moves nothing', () => {
+  it('a drag with focus inside the card keeps focus on the cards; without it focus is left alone', () => {
     renderAt(`/challenges/${s.id}`)
-    const card = s.cards[0].id
-    fireEvent.click(moveBtn(card))
-    expect(mainStatus()).toHaveTextContent(`‘${text(card)}’ is already in Unsorted.`)
-    expect(within(region('Unsorted')).getAllByRole('listitem')).toHaveLength(s.cards.length)
-  })
-
-  it('after a drag the select shows the new place, and focus inside the dragged card returns to its select', () => {
-    renderAt(`/challenges/${s.id}`)
-    const card = s.cards[1].id
-    // A pending choice that the drag overrides.
-    fireEvent.change(select(card), { target: { value: s.slices[2].id } })
-    select(card).focus()
-    byDrop(card, s.slices[0].label)
-    expect((select(card) as HTMLSelectElement).value).toBe(s.slices[0].id)
-    expect(document.activeElement).toBe(select(card))
-    expect(within(region(s.slices[0].label)).getAllByRole('listitem')).toHaveLength(1)
+    const [a, b, c] = s.cards.map((x) => x.id)
+    byDrop(a, s.slices[0].label)
+    expect(document.activeElement).toBe(document.body)
+    btn(b, s.slices[1].label).focus()
+    byDrop(b, s.slices[0].label)
+    expect(document.activeElement).toBe(btn(c, s.slices[0].label))
+    expect(cardsIn(s.slices[0].label)).toHaveLength(2)
   })
 
   it('names two wrong slices together', () => {
@@ -269,7 +274,7 @@ describe('SplitChallenge', () => {
     expect(screen.queryByRole('button', { name: 'Check' })).toBeNull()
     expect(screen.queryByRole('button', { name: /Show the answer/ })).toBeNull()
     expect(screen.queryByText('This slice has a card that belongs elsewhere.')).toBeNull()
-    s.cards.forEach((c) => expect(select(c.id)).toBeDisabled())
+    s.cards.forEach((c) => expect(buttonsOf(c.id)).toEqual([]))
     expect(loadProgress().xp).toBe(0)
     expect(loadProgress().challengesDone).toEqual([])
   })
@@ -279,7 +284,7 @@ describe('SplitChallenge', () => {
     placeAll(wrongAnswer())
     fireEvent.click(checkBtn())
     expect(screen.getByText('This slice has a card that belongs elsewhere.')).toBeInTheDocument()
-    bySelect(s.answer[s.slices[0].id][0], s.slices[0].label)
+    byButton(s.answer[s.slices[0].id][0], s.slices[0].label)
     expect(screen.queryByText('This slice has a card that belongs elsewhere.')).toBeNull()
   })
 
@@ -295,8 +300,7 @@ describe('SplitChallenge', () => {
     expect(loadProgress().xp).toBe(15)
     expect(loadProgress().challengesDone).toEqual([s.id])
     expect(screen.queryByRole('button', { name: 'Check' })).toBeNull()
-    s.cards.forEach((c) => expect(select(c.id)).toBeDisabled())
-    expect(screen.queryByRole('button', { name: /^Move / })).toBeNull()
+    s.cards.forEach((c) => expect(buttonsOf(c.id)).toEqual([]))
     screen.getAllByRole('listitem').forEach((li) => expect(li).toHaveAttribute('draggable', 'false'))
   })
 

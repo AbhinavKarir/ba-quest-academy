@@ -9,6 +9,7 @@ import { nextLevel } from '../../progress/game'
 import { useProgress } from '../../progress/useProgress'
 import { Button, CoachCard, LevelTile, Panel, SiteVideo } from '../../ui'
 import { usePageTitle } from '../../layout/usePageTitle'
+import { longDate } from '../work/longDate'
 import { HeroFigure } from './HeroFigure'
 import styles from './Home.module.css'
 
@@ -29,17 +30,6 @@ const PARTS = [
   ['What', 'I want to see when my bus will arrive,'],
   ['Why', 'so that I don’t miss it.'],
 ]
-
-const MONTHS = [
-  'January', 'February', 'March', 'April', 'May', 'June',
-  'July', 'August', 'September', 'October', 'November', 'December',
-]
-
-/** "2026-12-21" to "21 December 2026", built by hand so no locale can change it. */
-function formatDate(iso: string): string {
-  const [y, m, d] = iso.split('-').map(Number)
-  return `${d} ${MONTHS[m - 1]} ${y}`
-}
 
 export function Home() {
   usePageTitle(null)
@@ -156,7 +146,7 @@ export function Home() {
         ))}
       </ul>
       <p className={styles.updated}>
-        Last updated <time dateTime={lastUpdated}>{formatDate(lastUpdated)}</time>
+        Last updated <time dateTime={lastUpdated}>{longDate(lastUpdated)}</time>
       </p>
     </section>
     </>

@@ -12,17 +12,9 @@ export function startPlacement(c: SplitChallenge): Placement {
   return Object.fromEntries(c.cards.map((card) => [card.id, UNSORTED]))
 }
 
-/** Moves one card. Pure: the select and the drop both go through here, so they give the same state. */
+/** Moves one card. Pure: the buttons and the drop both go through here, so they give the same state. */
 export function moveCard(p: Placement, cardId: string, place: string): Placement {
   return { ...p, [cardId]: place }
-}
-
-/** A copy of `record` without `key`; the same object when the key is absent. No unused bindings. */
-export function omitKey<V>(record: Record<string, V>, key: string): Record<string, V> {
-  if (!Object.hasOwn(record, key)) return record
-  const copy = { ...record }
-  delete copy[key]
-  return copy
 }
 
 export function answerPlacement(c: SplitChallenge): Placement {

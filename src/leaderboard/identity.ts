@@ -94,6 +94,18 @@ export function saveIdentity(id: Identity, { memoryFallback = true }: { memoryFa
   }
 }
 
+/**
+ * Items that arrive from a backup were finished earlier, so the online board counts them in the all-time
+ * points only, never in this week's. Does nothing until the learner has joined the board.
+ */
+export function markAsEarlier(keys: string[]): void {
+  const id = loadIdentity()
+  // null already means "treat everything not yet confirmed as earlier".
+  if (!id || id.backfill === null) return
+  const synced = new Set(id.synced)
+  saveIdentity({ ...id, backfill: [...new Set([...id.backfill, ...keys.filter((k) => !synced.has(k))])] })
+}
+
 export function clearIdentity(): void {
   memory = null
   try {

@@ -1,4 +1,4 @@
-/* Split the epic: an Unsorted list, then one drop zone per slice. Every card has a Move to select. */
+/* Split the epic: an Unsorted list, then one drop zone per slice. Every card has a button per slice. */
 
 .wide {
   max-width: 1040px;
@@ -124,43 +124,37 @@
   overflow-wrap: anywhere;
 }
 
-.moveLabel {
-  font-size: var(--text-small);
-  font-weight: 700;
-  color: var(--ink-soft);
-}
-
-.moveRow {
+/* One tap per move. Buttons share the row and wrap when the text is enlarged. */
+.moves {
   display: flex;
+  flex-wrap: wrap;
   gap: 8px;
-  align-items: stretch;
 }
 
-.select {
-  flex: 1 1 auto;
-  width: 100%;
-  min-width: 0;
-  min-height: 48px;
-  padding: 0 12px;
-  font-family: var(--font-sans);
-  font-size: var(--text-small);
-  font-weight: 600;
-  color: var(--ink);
+/* The slice names, so a card's short button names make sense without scrolling to the slices. */
+.key {
+  margin: 0 0 16px;
+  padding: 10px 14px;
   background: var(--panel);
   border: 2px solid var(--line);
-  border-radius: 0;
-  cursor: pointer;
 }
 
-.select:focus-visible {
-  outline: 3px solid var(--hint);
-  outline-offset: 2px;
+.keyList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 24px;
+  font-size: var(--text-small);
+  font-weight: 700;
+  line-height: 1.4;
 }
 
-.select:disabled {
+.left {
+  margin: 4px 0 0;
+  font-size: var(--text-small);
   color: var(--ink-soft);
-  border-color: var(--ink-soft);
-  cursor: default;
 }
 
 .status:not(:empty) {
@@ -168,8 +162,10 @@
 }
 
 .moveButton {
-  flex: none;
-  padding: 0 18px;
+  flex: 1 1 auto;
+  padding: 0 10px;
+  font-size: var(--text-small);
+  white-space: nowrap;
   box-shadow: 3px 3px 0 var(--shadow);
 }
 
@@ -184,13 +180,16 @@
     grid-template-columns: 1fr;
   }
 
-  /* The Move button gets its own row under the select. */
-  .moveRow {
-    flex-wrap: wrap;
+  /* The names stay in view while the cards scroll under them. */
+  .key {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    margin: 0 -8px 14px;
+    padding: 8px 10px;
   }
 
-  .moveRow > .select,
-  .moveButton {
-    flex: 1 1 100%;
+  .keyList {
+    display: grid;
   }
 }

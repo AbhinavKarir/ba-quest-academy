@@ -244,6 +244,9 @@ function Player({ levels, level, progress, update }: PlayerProps) {
               <Button variant="primary" as="a" href="#/levels/expert">
                 Try expert mode
               </Button>
+              <Button variant="secondary" as="a" href="#/my-work">
+                Print your summary
+              </Button>
               <Button variant="secondary" as="a" href="#/levels">
                 Back to your quest
               </Button>

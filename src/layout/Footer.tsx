@@ -34,6 +34,7 @@ function keepNames(text: string) {
 
 const SITE_LINKS = [
   ['How to use the site', '/guide'],
+  ['My work', '/my-work'],
   ['References', '/references'],
   ['About', '/about'],
   ['Privacy', '/privacy'],

@@ -5,7 +5,7 @@ import { useSound } from '../../sound/sound'
 import { Button, Panel } from '../../ui'
 import { usePageTitle } from '../../layout/usePageTitle'
 import { ChallengeLinks } from './ChallengeLinks'
-import { UNSORTED, answerPlacement, moveCard, omitKey, startPlacement, wrongSlices } from './rules'
+import { UNSORTED, answerPlacement, moveCard, startPlacement, wrongSlices } from './rules'
 import { useChallengePass } from './useChallengePass'
 import styles from './Challenges.module.css'
 import split from './Split.module.css'
@@ -32,9 +32,10 @@ const WRONG_SLICE = 'This slice has a card that belongs elsewhere.'
 const DRAG_TYPE = 'text/plain'
 
 /**
- * Split the epic: sort story cards into slices. Every card has a "Move to" select and a Move
- * button (keyboard and touch path: the select only chooses, the button commits) and can also be
- * dragged with a pointer (native HTML drag and drop). Both paths call the same move(), so they give
+ * Split the epic: sort story cards into slices. Every card has one button per slice, so a tap (or
+ * Enter) moves it, and it can also be dragged with a pointer (native HTML drag and drop). While cards
+ * are being sorted, focus goes to the next unsorted card, so the next tap is in the same place; a card
+ * moved out of a slice keeps focus in its new list. Both paths call the same move(), so they give
  * the same state and the same announcement. Check: all right passes
  * (+15 once); otherwise each wrong slice says so. After two failed checks "Show the answer" places
  * every card and shows the explanation without XP.
@@ -45,8 +46,6 @@ export function SplitChallenge({ challenge }: { challenge: SplitChallengeData })
   const { play } = useSound()
   const { pass, badge } = useChallengePass()
   const [placement, setPlacement] = useState(() => startPlacement(challenge))
-  // A place chosen in a card's select but not yet committed with Move. Cleared by any move.
-  const [pending, setPending] = useState<Partial<Record<string, string>>>({})
   const [message, setMessageState] = useState<Message | null>(null)
   const seq = useRef(0)
   const [wrong, setWrong] = useState<string[]>([])
@@ -55,8 +54,10 @@ export function SplitChallenge({ challenge }: { challenge: SplitChallengeData })
   const [dragging, setDragging] = useState<string | null>(null)
   const [over, setOver] = useState<string | null>(null)
   const dragRef = useRef<string | null>(null)
-  const selects = useRef(new Map<string, HTMLSelectElement>())
-  const refocus = useRef<string | null>(null)
+  const board = useRef<HTMLDivElement>(null)
+  const checkRef = useRef<HTMLDivElement>(null)
+  /** The card whose first button takes focus after a move, or 'check' once every card is placed. */
+  const refocus = useRef<{ card: string } | 'check' | null>(null)
   const statusRef = useRef<HTMLDivElement>(null)
   const hintId = `${uid}-hint`
 
@@ -69,11 +70,17 @@ export function SplitChallenge({ challenge }: { challenge: SplitChallengeData })
   const placeLabel = (id: string) => places.find((p) => p.id === id)?.label ?? 'Unsorted'
   const unsorted = challenge.cards.filter((c) => placement[c.id] === UNSORTED).length
 
-  // A card chosen with its select moves to another list and remounts there: put focus back on it.
+  // A moved card remounts in another list, so its buttons are new: put focus where the learner goes next.
+  // The page does not scroll for the next unsorted card: it slides into the place of the one just moved.
   useEffect(() => {
-    if (!refocus.current) return
-    selects.current.get(refocus.current)?.focus()
+    const to = refocus.current
     refocus.current = null
+    if (!to) return
+    if (to === 'check') checkRef.current?.querySelector('button')?.focus()
+    else {
+      const card = board.current?.querySelector(`[data-card-id="${CSS.escape(to.card)}"]`)
+      card?.querySelector('button')?.focus({ preventScroll: true })
+    }
   }, [placement])
 
   // Check goes away once passed or revealed, so move focus to the result.
@@ -81,28 +88,20 @@ export function SplitChallenge({ challenge }: { challenge: SplitChallengeData })
     if (ended) statusRef.current?.focus()
   }, [ended])
 
-  function move(cardId: string, place: string, viaSelect: boolean) {
-    if (ended || placement[cardId] === place) return
+  function move(cardId: string, place: string, followFocus: boolean) {
+    const from = placement[cardId]
+    if (ended || from === place) return
     const card = challenge.cards.find((c) => c.id === cardId)
     if (!card || !places.some((p) => p.id === place)) return
-    if (viaSelect) refocus.current = cardId
+    if (followFocus) {
+      const waiting = challenge.cards.filter((c) => placement[c.id] === UNSORTED)
+      const at = waiting.findIndex((c) => c.id === cardId)
+      const next = waiting[at + 1] ?? waiting[at - 1]
+      refocus.current = from !== UNSORTED ? { card: cardId } : next ? { card: next.id } : 'check'
+    }
     setPlacement((p) => moveCard(p, cardId, place))
-    setPending((p) => omitKey(p, cardId))
     setWrong([])
     setMessage({ kind: 'move', text: `Moved ‘${card.text}’ to ${placeLabel(place)}.` })
-  }
-
-  /** The Move button: commits the place chosen in the card's select. */
-  function commit(cardId: string) {
-    if (ended) return
-    const card = challenge.cards.find((c) => c.id === cardId)
-    if (!card) return
-    const place = pending[cardId] ?? placement[cardId]
-    if (place === placement[cardId]) {
-      setMessage({ kind: 'move', text: `‘${card.text}’ is already in ${placeLabel(place)}.` })
-      return
-    }
-    move(cardId, place, true)
   }
 
   function check() {
@@ -125,7 +124,6 @@ export function SplitChallenge({ challenge }: { challenge: SplitChallengeData })
   function reveal() {
     if (ended) return
     setPlacement(answerPlacement(challenge))
-    setPending({})
     setWrong([])
     setMessage({ kind: 'reveal' })
     setEnded('revealed')
@@ -161,7 +159,7 @@ export function SplitChallenge({ challenge }: { challenge: SplitChallengeData })
         if (ended || !dragRef.current) return
         e.preventDefault()
         const id = e.dataTransfer?.getData(DRAG_TYPE) || dragRef.current
-        // Focus inside the dragged card (its select or Move button) follows the card to its new list.
+        // Only a drag that started with focus inside the card moves focus.
         const inCard = document.activeElement?.closest('li')?.getAttribute('data-card-id') === id
         move(id, place, inCard)
         endDrag()
@@ -183,11 +181,11 @@ export function SplitChallenge({ challenge }: { challenge: SplitChallengeData })
 
       <h2 className={`${styles.h2} ${split.sortHeading}`}>Sort the cards into slices</h2>
       <p className={styles.instruction}>
-        Use each card’s Move to list, or drag a card onto a slice. Each slice should be something the customer
-        can use from start to finish.
+        Press a slice on a card to move it there, or drag the card. Each slice should be something the customer can
+        use from start to finish.
       </p>
 
-      <div className={split.board} data-dragging={dragging ? 'true' : undefined}>
+      <div ref={board} className={split.board} data-dragging={dragging ? 'true' : undefined}>
         {places.map((place) => {
           const cards = challenge.cards.filter((c) => placement[c.id] === place.id)
           const headingId = `${uid}-h-${place.id}`
@@ -204,16 +202,22 @@ export function SplitChallenge({ challenge }: { challenge: SplitChallengeData })
               <h3 id={headingId} className={split.zoneTitle}>
                 {place.label}
               </h3>
+              {isUnsorted && cards.length > 0 && (
+                <div className={split.key}>
+                  <ul className={split.keyList} aria-label="The slices">
+                    {challenge.slices.map((sl) => (
+                      <li key={sl.id}>{sl.label}</li>
+                    ))}
+                  </ul>
+                  <p className={split.left}>{`${cards.length} ${cards.length === 1 ? 'card' : 'cards'} left to sort.`}</p>
+                </div>
+              )}
               {isWrong && <p className={split.wrongText}>{WRONG_SLICE}</p>}
               {cards.length === 0 ? (
                 <p className={split.empty}>{isUnsorted ? 'Every card is in a slice.' : 'No cards here yet.'}</p>
               ) : (
                 <ul className={split.cards}>
                   {cards.map((card) => {
-                    const selectId = `${uid}-sel-${card.id}`
-                    const textId = `${uid}-text-${card.id}`
-                    const labelId = `${uid}-label-${card.id}`
-                    const buttonId = `${uid}-move-${card.id}`
                     return (
                       <li
                         key={card.id}
@@ -224,47 +228,27 @@ export function SplitChallenge({ challenge }: { challenge: SplitChallengeData })
                         onDragStart={(e) => onDragStart(e, card.id)}
                         onDragEnd={endDrag}
                       >
-                        <p id={textId} className={split.cardText}>
-                          {card.text}
-                        </p>
-                        <label id={labelId} htmlFor={selectId} className={split.moveLabel}>
-                          Move to
-                        </label>
-                        <div className={split.moveRow}>
-                          <select
-                            id={selectId}
-                            name={`slice-${card.id}`}
-                            aria-labelledby={`${labelId} ${textId}`}
-                            ref={(el) => {
-                              if (el) selects.current.set(card.id, el)
-                              else selects.current.delete(card.id)
-                            }}
-                            className={split.select}
-                            value={pending[card.id] ?? placement[card.id]}
-                            disabled={ended !== null}
-                            onChange={(e) => {
-                              const value = e.target.value
-                              setPending((p) => ({ ...p, [card.id]: value }))
-                            }}
-                          >
-                            {places.map((p) => (
-                              <option key={p.id} value={p.id}>
-                                {p.label}
-                              </option>
-                            ))}
-                          </select>
-                          {!ended && (
-                            <button
-                              type="button"
-                              id={buttonId}
-                              aria-labelledby={`${buttonId} ${textId}`}
-                              className={`${ui.btn} ${split.moveButton}`}
-                              onClick={() => commit(card.id)}
-                            >
-                              Move
-                            </button>
-                          )}
-                        </div>
+                        <p className={split.cardText}>{card.text}</p>
+                        {!ended && (
+                          <div className={split.moves}>
+                            {[...challenge.slices, places[0]]
+                              .filter((p) => p.id !== place.id)
+                              .map((p) => {
+                                const name = p.id === UNSORTED ? 'Take out' : shortName(p.label)
+                                return (
+                                  <button
+                                    key={p.id}
+                                    type="button"
+                                    aria-label={`${name}: ${card.text}`}
+                                    className={`${ui.btn} ${split.moveButton}`}
+                                    onClick={() => move(card.id, p.id, true)}
+                                  >
+                                    {name}
+                                  </button>
+                                )
+                              })}
+                          </div>
+                        )}
                       </li>
                     )
                   })}
@@ -310,7 +294,7 @@ export function SplitChallenge({ challenge }: { challenge: SplitChallengeData })
       </div>
 
       {!ended && (
-        <div className={styles.actions}>
+        <div ref={checkRef} className={styles.actions}>
           <Button
             variant="primary"
             disabled={unsorted > 0}

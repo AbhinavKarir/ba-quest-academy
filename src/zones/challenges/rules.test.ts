@@ -6,7 +6,6 @@ import {
   checkPriorities,
   moveCard,
   mustPoints,
-  omitKey,
   startPlacement,
   wrongSlices,
   type Priority,
@@ -15,18 +14,6 @@ import {
 const all = loadChallenges()
 const split = all.find((c): c is SplitChallenge => c.kind === 'split')!
 const prio = all.find((c): c is PrioritiseChallenge => c.kind === 'prioritise')!
-
-describe('omitKey (parked item 6)', () => {
-  it('returns a copy without the key and leaves the input alone', () => {
-    const before = { a: 'x', b: 'y' }
-    expect(omitKey(before, 'a')).toEqual({ b: 'y' })
-    expect(before).toEqual({ a: 'x', b: 'y' })
-  })
-  it('returns the same object when the key is not there, so a state update can bail out', () => {
-    const before = { a: 'x' }
-    expect(omitKey(before, 'z')).toBe(before)
-  })
-})
 
 describe('split rules', () => {
   it('starts with every card unsorted', () => {

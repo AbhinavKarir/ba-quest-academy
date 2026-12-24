@@ -80,6 +80,7 @@ export function LevelPath() {
           </div>
           <p className={styles.small}>{`${done} of ${levels.length} levels done.`}</p>
           <p className={styles.small}>{`Streak: ${days} ${days === 1 ? 'day' : 'days'}.`}</p>
+          <a className={styles.workLink} href="#/my-work">Print or back up my work</a>
         </Panel>
       </aside>
     </div>

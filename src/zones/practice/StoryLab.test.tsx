@@ -3,7 +3,7 @@ import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import { render, screen, fireEvent, act, within } from '@testing-library/react';
 import { StoryLab } from './StoryLab';
 import { COACH_PAUSE_MS } from './pause';
-import { loadProgress, PROGRESS_KEY, __resetProgressMemoryForTests } from '../../progress/store';
+import { defaultProgress, loadProgress, PROGRESS_KEY, saveProgress, __resetProgressMemoryForTests } from '../../progress/store';
 import { loadReferences } from '../../content/load';
 
 const GOOD_STORY = 'As a customer, I want to set a low-balance alert, so that I avoid overdraft fees.';
@@ -559,10 +559,10 @@ describe('StoryLab copy', () => {
 describe('StoryLab status region', () => {
   afterEach(() => vi.unstubAllGlobals());
 
-  it('has two status regions (role line and the bottom line), both always rendered and empty at first', () => {
+  it('has three status regions (role line, the bottom line and the backlog’s), all always rendered and empty at first', () => {
     render(<StoryLab />);
     const regions = screen.getAllByRole('status');
-    expect(regions).toEqual([screen.getByTestId('lab-role-status'), screen.getByTestId('lab-status')]);
+    expect(regions).toEqual(['lab-role-status', 'lab-status', 'list-status'].map((id) => screen.getByTestId(id)));
     for (const r of regions) expect(r).toBeEmptyDOMElement();
   });
 
@@ -685,5 +685,135 @@ describe('StoryLab drafts', () => {
     expect(loadProgress().drafts).toEqual({});
     render(<StoryLab />);
     expect(storyBox()).toHaveValue('');
+  });
+});
+
+describe('StoryLab: edit and delete saved stories', () => {
+  const A = { story: GOOD_STORY, criteria: GOOD_AC, priority: 'Must' as const };
+  const B = { story: 'As a student, I want to see my card limit, so that I do not overspend.', criteria: '', priority: 'Should' as const };
+  const C = { story: 'As a saver, I want to set a savings goal, so that I can see how close I am.', criteria: '', priority: 'Could' as const };
+  const seed = (labStories = [A, B, C], drafts = {}) =>
+    saveProgress({ ...defaultProgress(), labStories, labBacklog: labStories.map((s) => s.story), drafts });
+  const button = (name: string) => screen.getByRole('button', { name });
+  const items = () =>
+    within(screen.getByRole('region', { name: /^Backlog/ })).queryAllByRole('listitem').map((li) => li.querySelector('span:nth-child(2)')!.textContent);
+  const saved = () => loadProgress();
+  const type = (el: HTMLElement, value: string) => fireEvent.change(el, { target: { value } });
+
+  it('Edit fills the form, Save changes replaces that story in place and focus returns to it', () => {
+    seed();
+    render(<StoryLab />);
+    fireEvent.click(button('Edit story 2'));
+    expect(storyBox()).toHaveValue(B.story);
+    expect(screen.getByLabelText('Priority')).toHaveValue('Should');
+    expect(screen.getByRole('heading', { name: 'Editing story 2' })).toBeInTheDocument();
+    expect(document.activeElement).toBe(storyBox());
+    expect(screen.queryByRole('button', { name: 'Add to backlog' })).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Delete story 2' })).toBeNull();
+    const next = 'As a student, I want to see my card limit, so that I stay on budget.';
+    type(storyBox(), next);
+    type(screen.getByLabelText('Priority'), 'Must');
+    fireEvent.click(button('Save changes'));
+    expect(items()).toEqual([A.story, next, C.story]);
+    expect(saved().labStories[1]).toEqual({ story: next, criteria: '', priority: 'Must' });
+    expect(saved().labBacklog).toEqual([A.story, next, C.story]);
+    expect(storyBox()).toHaveValue('');
+    expect(document.activeElement).toBe(button('Edit story 2'));
+  });
+
+  it('the coach still guards an edit, but the same words can always be kept, for example to change the priority', () => {
+    const weak = { story: 'As a student, I want to see my limit', criteria: '', priority: 'Should' as const };
+    seed([weak]);
+    render(<StoryLab />);
+    fireEvent.click(button('Edit story 1'));
+    expectEnabled(button('Save changes'));
+    type(storyBox(), 'As a student, I want');
+    expectDisabled(button('Save changes'));
+    expect(button('Save changes')).toHaveAccessibleDescription('Save changes unlocks when nothing is left to fix.');
+    fireEvent.click(button('Save changes'));
+    expect(saved().labStories).toEqual([weak]);
+  });
+
+  it('Cancel changes nothing and brings back the new story that was in the form', () => {
+    seed();
+    render(<StoryLab />);
+    type(storyBox(), 'As a newcomer, I want');
+    fireEvent.click(button('Edit story 1'));
+    expect(screen.getByText(/The new story you were writing comes back after/)).toBeInTheDocument();
+    type(storyBox(), 'something else');
+    // Switching to another story keeps the first new story safe too.
+    fireEvent.click(button('Edit story 3'));
+    fireEvent.click(button('Cancel'));
+    expect(storyBox()).toHaveValue('As a newcomer, I want');
+    expect(saved().labStories).toEqual([A, B, C]);
+    expect(button('Add to backlog')).toBeInTheDocument();
+  });
+
+  it('an unfinished edit survives leaving the page, apart from the new story', () => {
+    seed();
+    const first = render(<StoryLab />);
+    type(storyBox(), 'As a newcomer, I want');
+    fireEvent.click(button('Edit story 2'));
+    type(storyBox(), 'As a student, I want to see my limit today');
+    first.unmount();
+    expect(saved().labStories[1]).toEqual(B);
+    render(<StoryLab />);
+    expect(screen.getByRole('heading', { name: 'Editing story 2' })).toBeInTheDocument();
+    expect(storyBox()).toHaveValue('As a student, I want to see my limit today');
+    fireEvent.click(button('Cancel'));
+    expect(storyBox()).toHaveValue('As a newcomer, I want');
+    expect(Object.keys(saved().drafts)).toEqual(['lab']);
+  });
+
+  it('drops an edit draft whose story is gone', () => {
+    seed([A], { 'lab-edit:4': { story: 'old', criteria: '' }, 'lab-edit:x': { story: 'odd', criteria: '' } });
+    render(<StoryLab />);
+    expect(screen.queryByRole('heading', { name: /^Editing/ })).toBeNull();
+    expect(saved().drafts).toEqual({});
+  });
+
+  it('Delete removes one story, moves focus to Undo, and Undo puts it back in its place', () => {
+    seed();
+    render(<StoryLab />);
+    fireEvent.click(button('Delete story 2'));
+    expect(items()).toEqual([A.story, C.story]);
+    expect(saved().labStories).toEqual([A, C]);
+    const undo = button('Undo delete, put story 2 back');
+    expect(document.activeElement).toBe(undo);
+    fireEvent.click(undo);
+    expect(items()).toEqual([A.story, B.story, C.story]);
+    expect(saved().labBacklog).toEqual([A.story, B.story, C.story]);
+    expect(document.activeElement).toBe(button('Edit story 2'));
+    expect(screen.queryByRole('button', { name: /^Undo/ })).toBeNull();
+  });
+
+  it('deleting and restoring an earlier story keeps the edit on the right one', () => {
+    seed();
+    render(<StoryLab />);
+    fireEvent.click(button('Edit story 3'));
+    fireEvent.click(button('Delete story 1'));
+    expect(screen.getByRole('heading', { name: 'Editing story 2' })).toBeInTheDocument();
+    fireEvent.click(button('Undo delete, put story 1 back'));
+    expect(screen.getByRole('heading', { name: 'Editing story 3' })).toBeInTheDocument();
+    const next = 'As a saver, I want to set a savings goal, so that I know when I can book my trip.';
+    type(storyBox(), next);
+    fireEvent.click(button('Save changes'));
+    expect(items()).toEqual([A.story, B.story, next]);
+  });
+
+  it('works with an old save that has only plain stories', () => {
+    saveProgress({ ...defaultProgress(), labBacklog: [A.story, B.story] });
+    render(<StoryLab />);
+    fireEvent.click(button('Delete story 1'));
+    expect(saved().labBacklog).toEqual([B.story]);
+    expect(saved().labStories).toEqual([B]);
+  });
+
+  it('deleting the last story shows the empty list and disables the downloads', () => {
+    seed([A]);
+    render(<StoryLab />);
+    fireEvent.click(button('Delete story 1'));
+    expect(screen.getByText('No stories yet.')).toBeInTheDocument();
+    expectDisabled(button('Download Markdown'));
   });
 });

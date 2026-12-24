@@ -17,6 +17,7 @@ const CaseList = lazyPage(() => import('./zones/cases/CaseList'), 'CaseList')
 const CaseStudy = lazyPage(() => import('./zones/cases/CaseStudy'), 'CaseStudy')
 const Toolkit = lazyPage(() => import('./zones/toolkit/Toolkit'), 'Toolkit')
 const Leaderboard = lazyPage(() => import('./zones/leaderboard/Leaderboard'), 'Leaderboard')
+const MyWork = lazyPage(() => import('./zones/work/MyWork'), 'MyWork')
 const References = lazyPage(() => import('./zones/site/References'), 'References')
 const About = lazyPage(() => import('./zones/site/About'), 'About')
 const Guide = lazyPage(() => import('./zones/site/Guide'), 'Guide')
@@ -43,6 +44,7 @@ export default function App() {
             <Route path="/levels/expert" element={<ExpertMode />} />
             <Route path="/levels/:id" element={<LessonPlayer />} />
             <Route path="/leaderboard" element={<Leaderboard />} />
+            <Route path="/my-work" element={<MyWork />} />
             <Route path="/references" element={<References />} />
             <Route path="/about" element={<About />} />
             <Route path="/guide" element={<Guide />} />

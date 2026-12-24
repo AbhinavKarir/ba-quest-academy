@@ -45,6 +45,9 @@ export function PersonalBest() {
           ))}
         </ul>
       )}
+      <p className={styles.note}>
+        <a href="#/my-work">Print or back up my work</a>
+      </p>
     </section>
   )
 }

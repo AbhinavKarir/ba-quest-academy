@@ -29,7 +29,7 @@ export const PROGRESS_KEY = 'bqa.progress.v1';
 /** Sound is on for a new visitor (it starts on their first click or key press). */
 export const DEFAULT_SOUND: Progress['sound'] = { on: true, musicOn: true, effectsOn: true, music: 0.4, effects: 0.6 };
 
-const ProgressSchema = z.object({
+export const ProgressSchema = z.object({
   version: z.literal(1),
   xp: z.number().finite(),
   completedLevels: z.array(z.string()),

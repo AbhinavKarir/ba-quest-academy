@@ -20,11 +20,11 @@ describe('Shell', () => {
     expect(screen.getByText((_, el) => el?.tagName === 'P' && el.textContent === FOOTER_TEXT)).toBeInTheDocument()
   })
 
-  it('has a Site links list in the footer: How to use the site, References, About, Privacy, Accessibility, Credits, Send feedback by email', () => {
+  it('has a Site links list in the footer: How to use the site, My work, References, About, Privacy, Accessibility, Credits, Send feedback by email', () => {
     renderShell()
     const nav = screen.getByRole('navigation', { name: 'Site' })
     const items = within(nav).getAllByRole('listitem')
-    expect(items.map((li) => li.textContent)).toEqual(['How to use the site', 'References', 'About', 'Privacy', 'Accessibility', 'Credits', 'Send feedback by email'])
+    expect(items.map((li) => li.textContent)).toEqual(['How to use the site', 'My work', 'References', 'About', 'Privacy', 'Accessibility', 'Credits', 'Send feedback by email'])
     expect(within(nav).getByRole('link', { name: 'About' })).toHaveAttribute('href', '/about')
     expect(nav.textContent).not.toMatch(/·/)
     expect(nav.closest('footer')).not.toBeNull()

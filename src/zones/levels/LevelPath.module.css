@@ -154,6 +154,16 @@ a.row:hover .name {
   background: var(--action);
 }
 
+.workLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 4px;
+  color: var(--hint);
+  font-size: var(--text-small);
+  font-weight: 700;
+}
+
 .small {
   font-size: var(--text-small);
   color: var(--ink-soft);

@@ -108,3 +108,10 @@ select {
     scroll-behavior: auto !important;
   }
 }
+
+@media print {
+  html,
+  body {
+    background: none;
+  }
+}

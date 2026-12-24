@@ -4,6 +4,14 @@ export type LabStory = {
   priority: 'Must' | 'Should' | 'Could' | "Won't";
 };
 
+/** Older saves have labBacklog strings without labStories: show them as stories with no criteria. */
+export function withLegacy(p: { labBacklog: string[]; labStories: LabStory[] }): LabStory[] {
+  const extra = p.labBacklog
+    .slice(p.labStories.length)
+    .map((story): LabStory => ({ story, criteria: '', priority: 'Should' }));
+  return [...p.labStories, ...extra];
+}
+
 /**
  * The priority as a learner reads it. The stored value keeps its straight apostrophe ("Won't") so saved
  * progress still loads; only the shown text uses the curly one.
@@ -22,7 +30,8 @@ const JIRA_PRIORITY: Record<LabStory['priority'], string> = {
   "Won't": 'Lowest',
 };
 
-const criteriaLines = (criteria: string): string[] =>
+/** The criteria as lines, without bullets or numbers. */
+export const criteriaLines = (criteria: string): string[] =>
   criteria
     .split(/\r\n|\r|\n/)
     .map((l) => l.trim().replace(/^(?:[-*•]\s+|\d{1,3}[.)]\s+)/, '').trim())

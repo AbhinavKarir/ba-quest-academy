@@ -346,3 +346,22 @@
     font-size: 15px;
   }
 }
+
+/* Printed pages keep the content only. */
+@media print {
+  .header,
+  .footer,
+  .skip {
+    display: none;
+  }
+
+  .shell {
+    display: block;
+    min-height: 0;
+  }
+
+  .main {
+    max-width: none;
+    padding: 0;
+  }
+}

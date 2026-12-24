@@ -21,7 +21,14 @@ export function Privacy() {
           Your progress (XP, finished levels, challenges and case studies, badges, your streak and the date you last
           played, saved Story Lab stories and your sound choice) is saved in this browser, in its localStorage. It stays
           on your device, unless you join the online leaderboard: then the items you have finished, before and after
-          joining, are sent to it (see below). If you use a different browser or device, you start fresh.
+          joining, are sent to it (see below). If you use a different browser or device, you start fresh, unless you
+          bring a backup.
+        </p>
+        <p className={styles.p}>
+          You can download a backup and restore it on the <a href="#/my-work">My work</a> page. The file is made and read
+          in your browser and is never sent anywhere. It holds your progress and your writing in plain text, but not the
+          leaderboard’s secret code, so keep it as private as your notes. A name you type for the printed summary isn’t
+          saved.
         </p>
         <p className={styles.p}>
           Your light or dark choice (Appearance, at the bottom of every page) is kept there too, on its own, under
