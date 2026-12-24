@@ -98,6 +98,8 @@
 .cardItem {
   min-width: 0;
   display: grid;
+  /* Cards in a row share a height: the spare room goes to the text, not the buttons. */
+  grid-template-rows: 1fr auto;
   gap: 8px;
   padding: 12px;
   border: 2px solid var(--line);
