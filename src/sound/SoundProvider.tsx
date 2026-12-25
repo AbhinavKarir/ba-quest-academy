@@ -14,6 +14,9 @@ export function SoundProvider({ children }: { children: ReactNode }) {
   const startedRef = useRef(false)
   // How many things (videos) want the music silent right now. The saved sound choice is untouched.
   const heldRef = useRef(0)
+  const pendingRef = useRef(false)
+  const mountedRef = useRef(true)
+  const [waiting, setWaiting] = useState(false)
 
   const engine = () => (engineRef.current ??= createEngine())
 
@@ -31,6 +34,7 @@ export function SoundProvider({ children }: { children: ReactNode }) {
       if (on && cur.musicOn) {
         // Turning sound on is itself a user gesture: ambient may start now.
         startedRef.current = true
+        setWaiting(false)
         if (heldRef.current === 0) engine().startAmbient(cur.music)
       } else if (!on) {
         startedRef.current = false
@@ -47,6 +51,7 @@ export function SoundProvider({ children }: { children: ReactNode }) {
       commit({ ...cur, musicOn })
       if (musicOn && cur.on) {
         startedRef.current = true
+        setWaiting(false)
         if (heldRef.current === 0) engine().startAmbient(cur.music)
       } else if (!musicOn) {
         startedRef.current = false
@@ -97,37 +102,37 @@ export function SoundProvider({ children }: { children: ReactNode }) {
     }
   }, [])
 
-  // Saved choice is ON on a fresh load: wait for the visitor's next click or keydown (the
-  // gestures browsers accept for audio), then start ambient. "Started" is only recorded once
-  // play() resolves; if the browser refuses, the listeners stay armed for the next gesture.
+  // Starts the music for the first time. "Started" is only recorded once play() resolves; if the
+  // browser refuses, the next press may try again.
+  const begin = useCallback(async () => {
+    const cur = stateRef.current
+    if (pendingRef.current || startedRef.current || heldRef.current > 0 || !cur.on || !cur.musicOn) return
+    pendingRef.current = true
+    const ok = await engine().startAmbient(cur.music)
+    pendingRef.current = false
+    if (!ok) return
+    if (!mountedRef.current || !stateRef.current.on || !stateRef.current.musicOn) {
+      engineRef.current?.stopAmbient()
+      return
+    }
+    startedRef.current = true
+    setWaiting(false)
+    // A video may have started while the music was loading.
+    if (heldRef.current > 0) engineRef.current?.stopAmbient()
+  }, [])
+
+  // Saved choice is ON on a fresh load: start at once if the browser lets sites play sound. Most
+  // do not on a first visit, so then the music waits for the next click or keydown (the gestures
+  // browsers accept for audio) and the sound control shows a "Play music" button.
   useEffect(() => {
     if (!state.on || !state.musicOn || startedRef.current) return
-    let pending = false
     let active = true
-    const start = (e: Event) => {
-      // A press on the sound control itself (e.g. turning sound off) is not the "next action".
-      if ((e.target as Element | null)?.closest?.('[data-sound-control]')) return
-      if (pending || heldRef.current > 0) return
-      if (!stateRef.current.on || !stateRef.current.musicOn || startedRef.current) {
-        remove()
-        return
-      }
-      pending = true
-      void engine()
-        .startAmbient(stateRef.current.music)
-        .then((ok) => {
-          pending = false
-          if (!active) return
-          if (!ok) return // blocked: stay armed
-          if (!stateRef.current.on || !stateRef.current.musicOn) {
-            engineRef.current?.stopAmbient()
-            return
-          }
-          startedRef.current = true
-          // A video may have started while the music was loading.
-          if (heldRef.current > 0) engineRef.current?.stopAmbient()
-          remove()
-        })
+    const start = async (e: Event) => {
+      // A press inside the sound panel (e.g. turning sound off) is not a request for music.
+      const el = e.target as Element | null
+      if (el?.closest?.('[data-sound-control]') && !el.closest('[data-sound-start]')) return
+      await begin()
+      if (startedRef.current) remove()
     }
     const remove = () => {
       window.removeEventListener('click', start)
@@ -135,11 +140,18 @@ export function SoundProvider({ children }: { children: ReactNode }) {
     }
     window.addEventListener('click', start)
     window.addEventListener('keydown', start)
+    void engine()
+      .mayAutoplay(stateRef.current.music)
+      .then((ok) => {
+        if (!active || ok === null || startedRef.current || pendingRef.current) return
+        if (ok && !document.hidden) void begin()
+        else setWaiting(true)
+      })
     return () => {
       active = false
       remove()
     }
-  }, [state.on, state.musicOn])
+  }, [state.on, state.musicOn, begin])
 
   // Every link and button makes a soft tick.
   useEffect(() => {
@@ -174,17 +186,18 @@ export function SoundProvider({ children }: { children: ReactNode }) {
   }, [])
 
   // Release the ambient track if the provider unmounts.
-  useEffect(
-    () => () => {
+  useEffect(() => {
+    mountedRef.current = true
+    return () => {
+      mountedRef.current = false
       engineRef.current?.stopAmbient()
       startedRef.current = false
-    },
-    [],
-  )
+    }
+  }, [])
 
   const value = useMemo<SoundApi>(
-    () => ({ ...state, setOn, setMusicOn, setEffectsOn, setMusic, setEffects, play, hold }),
-    [state, setOn, setMusicOn, setEffectsOn, setMusic, setEffects, play, hold],
+    () => ({ ...state, waiting: waiting && state.on && state.musicOn, setOn, setMusicOn, setEffectsOn, setMusic, setEffects, play, hold }),
+    [state, waiting, setOn, setMusicOn, setEffectsOn, setMusic, setEffects, play, hold],
   )
 
   return <SoundContext.Provider value={value}>{children}</SoundContext.Provider>

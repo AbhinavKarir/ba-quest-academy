@@ -2,7 +2,9 @@ import { act, fireEvent, render, screen } from '@testing-library/react'
 import { useEffect, useState } from 'react'
 import { flushSync } from 'react-dom'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { DEFAULT_SOUND, loadProgress, saveProgress } from '../progress/store'
 import { SoundProvider } from './SoundProvider'
+import { SoundToggle } from './SoundToggle'
 import { createEngine, LOOP_END, LOOP_START, useSound } from './sound'
 
 /** Like a real context: it reports 'running' only some time after resume() is called. */
@@ -122,4 +124,68 @@ it('a button that its own press disables still ticks', () => {
   )
   act(() => void fireEvent.click(screen.getByText('go')))
   expect(made.filter((s) => s.endsWith('click.mp3'))).toHaveLength(1)
+})
+
+describe('starting by itself', () => {
+  const app = () =>
+    render(
+      <SoundProvider>
+        <SoundToggle />
+        <p>page</p>
+      </SoundProvider>,
+    )
+  const hint = () => screen.queryByRole('button', { name: 'Play music' })
+  const wait = (ms: number) => act(() => new Promise<void>((done) => setTimeout(done, ms)))
+
+  beforeEach(() => {
+    localStorage.clear()
+    vi.stubGlobal('fetch', vi.fn(() => Promise.resolve(new Response(new ArrayBuffer(8)))))
+  })
+
+  it('plays at once, with no button, where the browser allows it', async () => {
+    vi.stubGlobal('AudioContext', class extends FakeContext {
+      state = 'running'
+    })
+    app()
+    await wait(60)
+    expect(FakeContext.last.source.start).toHaveBeenCalledTimes(1)
+    expect(FakeContext.last.ramps.at(-1)).toBe(0.4)
+    expect(hint()).toBeNull()
+  })
+
+  it('downloads nothing and offers "Play music" where the browser refuses', async () => {
+    vi.stubGlobal('AudioContext', FakeContext)
+    app()
+    expect(hint()).toBeNull()
+    await wait(900)
+    expect(fetch).not.toHaveBeenCalled()
+    fireEvent.click(hint()!)
+    await wait(60)
+    expect(FakeContext.last.source.start).toHaveBeenCalledTimes(1)
+    expect(hint()).toBeNull()
+    expect(screen.getByRole('button', { name: 'Sound settings' })).toHaveFocus()
+  })
+
+  it('the Sound button starts it too, and turning sound off in the panel stops it', async () => {
+    vi.stubGlobal('AudioContext', FakeContext)
+    app()
+    await wait(900)
+    fireEvent.click(screen.getByRole('button', { name: 'Sound settings' }))
+    await wait(60)
+    expect(FakeContext.last.state).toBe('running')
+    fireEvent.click(screen.getByRole('button', { name: 'Sound' }))
+    await wait(20)
+    expect(FakeContext.last.state).toBe('suspended')
+    fireEvent.click(screen.getByText('page'))
+    await wait(60)
+    expect(FakeContext.last.state).toBe('suspended')
+  })
+
+  it('stays silent and offers nothing when music is switched off', async () => {
+    saveProgress({ ...loadProgress(), sound: { ...DEFAULT_SOUND, musicOn: false } })
+    vi.stubGlobal('AudioContext', FakeContext)
+    app()
+    await wait(900)
+    expect(hint()).toBeNull()
+  })
 })

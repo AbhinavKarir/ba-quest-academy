@@ -26,7 +26,7 @@ function SpeakerIcon({ muted }: { muted: boolean }) {
 }
 
 export function SoundToggle() {
-  const { on, setOn, musicOn, effectsOn, setMusicOn, setEffectsOn, music, effects, setMusic, setEffects } = useSound()
+  const { on, setOn, waiting, musicOn, effectsOn, setMusicOn, setEffectsOn, music, effects, setMusic, setEffects } = useSound()
   const [open, setOpen] = useState(false)
   const buttonRef = useRef<HTMLButtonElement>(null)
   const wrapRef = useRef<HTMLDivElement>(null)
@@ -67,6 +67,7 @@ export function SoundToggle() {
         aria-controls={panelId}
         aria-label="Sound settings"
         aria-describedby={stateId}
+        data-sound-start
         onClick={() => {
           if (!open) announcePanelOpen('sound')
           setOpen(!open)
@@ -76,6 +77,15 @@ export function SoundToggle() {
         <span className={styles.label} aria-hidden="true">Sound</span>
         <span id={stateId} hidden>{on ? 'Sound is on' : 'Sound is off'}</span>
       </button>
+      {/* The provider hears this press, like any other, and starts the music. */}
+      {waiting && !open && (
+        <button type="button" className={styles.hint} data-sound-start onClick={() => buttonRef.current?.focus()}>
+          <svg className={styles.icon} viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false">
+            <path d="M6 4l14 8-14 8z" fill="currentColor" />
+          </svg>
+          Play music
+        </button>
+      )}
       {open && (
         <div id={panelId} className={styles.panel} role="group" aria-label="Sound settings">
           {/* B9: one fixed name; aria-pressed carries the state, and the icon shows it. */}

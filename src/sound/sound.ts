@@ -10,6 +10,8 @@ export type SoundApi = {
   effectsOn: boolean
   setMusicOn(on: boolean): void
   setEffectsOn(on: boolean): void
+  /** The browser refused to start the music by itself: it waits for the visitor's first press. */
+  waiting: boolean
   music: number
   effects: number
   setMusic(v: number): void
@@ -27,6 +29,7 @@ const INERT: SoundApi = {
   effectsOn: true,
   setMusicOn() {},
   setEffectsOn() {},
+  waiting: false,
   music: 0.4,
   effects: 0.6,
   setMusic() {},
@@ -64,7 +67,17 @@ export const LOOP_START = 0.5
 export const LOOP_END = 64.5
 const FADE_S = 1.5
 
-type Ambient = { play(): Promise<boolean>; pause(): void; setVolume(v: number): void }
+type Ambient = {
+  play(): Promise<boolean>
+  pause(): void
+  setVolume(v: number): void
+  /** Web Audio only: does the browser let sound start without a press? Downloads nothing. */
+  allowed?(): Promise<boolean>
+}
+
+/** A context that may play wakes up by itself soon after it is made. One that may not stays asleep. */
+const WAKE_CHECKS = 8
+const WAKE_CHECK_MS = 100
 
 /** Gapless music through Web Audio. Null where the browser has none (the caller falls back). */
 function webAudioLoop(url: string, volume: number): Ambient | null {
@@ -106,6 +119,12 @@ function webAudioLoop(url: string, volume: number): Ambient | null {
     }
   }
   return {
+    async allowed() {
+      for (let i = 0; i < WAKE_CHECKS && ctx.state !== 'running'; i++) {
+        await new Promise((done) => setTimeout(done, WAKE_CHECK_MS))
+      }
+      return ctx.state === 'running'
+    },
     async play() {
       wanted = true
       try {
@@ -143,8 +162,8 @@ function webAudioLoop(url: string, volume: number): Ambient | null {
 }
 
 /**
- * Lazy audio engine. Nothing is constructed (so nothing is requested) until
- * startAmbient() or play() is called, and every failure is swallowed.
+ * Lazy audio engine. Nothing is requested until startAmbient() or playEffect() is called,
+ * and every failure is swallowed.
  */
 export function createEngine() {
   let ambient: Ambient | null = null
@@ -161,26 +180,36 @@ export function createEngine() {
     }
   }
 
+  /** The music player, made on first use. Null where there is no audio support at all. */
+  function getAmbient(volume: number): Ambient | null {
+    if (ambient) return ambient
+    ambient = webAudioLoop(soundUrl('ambient'), volume)
+    if (ambient) return ambient
+    const el = make('ambient', volume)
+    if (!el) return null
+    el.loop = true
+    ambient = {
+      play: () => swallow(el),
+      pause: () => el.pause(),
+      setVolume: (v) => {
+        el.volume = v
+      },
+    }
+    return ambient
+  }
+
   return {
+    /** True or false once the browser has shown whether music may start by itself; null if it cannot be asked. */
+    async mayAutoplay(volume: number): Promise<boolean | null> {
+      if (typeof AudioContext === 'undefined') return null
+      return (await getAmbient(volume)?.allowed?.()) ?? null
+    },
     /** Resolves true once ambient is really playing, false if it was blocked or failed (the caller may retry on a later gesture). */
     startAmbient(volume: number): Promise<boolean> {
-      if (!ambient) {
-        ambient = webAudioLoop(soundUrl('ambient'), volume)
-        if (!ambient) {
-          const el = make('ambient', volume)
-          if (!el) return Promise.resolve(false)
-          el.loop = true
-          ambient = {
-            play: () => swallow(el),
-            pause: () => el.pause(),
-            setVolume: (v) => {
-              el.volume = v
-            },
-          }
-        }
-      }
-      ambient.setVolume(volume)
-      return ambient.play()
+      const player = getAmbient(volume)
+      if (!player) return Promise.resolve(false)
+      player.setVolume(volume)
+      return player.play()
     },
     stopAmbient() {
       try {

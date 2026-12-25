@@ -55,6 +55,31 @@
   animation: pop var(--dur) var(--ease-out);
 }
 
+/* Shown while the browser holds the music back until the visitor's first press.
+   In the bottom corner, because under the bar it would cover page titles. */
+.hint {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 9;
+  width: max-content;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 14px;
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 16px;
+  white-space: nowrap;
+  color: var(--ink);
+  background: var(--panel);
+  border: 2px solid var(--line);
+  box-shadow: var(--shadow-btn);
+  cursor: pointer;
+  animation: pop var(--dur) var(--ease-out);
+}
+
 @keyframes pop {
   from {
     opacity: 0;
